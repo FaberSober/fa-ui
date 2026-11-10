@@ -72,24 +72,28 @@ const ThemeConfig = {
 export interface ThemeLayoutProps extends Fa.BaseChildProps {
   colorPrimary?: string;
   initThemeDark?: boolean;
+  overrideColorPrimary?: string;
+  overrideThemeDark?: boolean;
 }
 
 /**
  * @author xu.pengfei
  * @date 2022/9/21
  */
-export default function ThemeLayout({ children, colorPrimary, initThemeDark }: ThemeLayoutProps) {
+export default function ThemeLayout({ children, colorPrimary, initThemeDark, overrideColorPrimary, overrideThemeDark }: ThemeLayoutProps) {
   const [colorPrimaryInner, setColorPrimaryInner] = useLocalStorage<string>('colorPrimary', colorPrimary || DEFAULT_PRIMARY_COLOR);
   const [themeDark, setThemeDark] = useLocalStorage<boolean>('themeDark', document.body.getAttribute('data-theme') === 'dark' || initThemeDark);
+  const effectiveColor = overrideColorPrimary ?? colorPrimaryInner ?? DEFAULT_PRIMARY_COLOR;
+  const effectiveDark = overrideThemeDark ?? themeDark ?? false;
 
 
   useEffect(() => {
     const rootDom = document.getElementsByTagName('html')[0].style;
-    rootDom.setProperty('--primary-color', colorPrimaryInner!);
+    rootDom.setProperty('--primary-color', effectiveColor);
 
     // calculate primary color variants - use chroma-js
-    const colorPrimary = chroma(colorPrimaryInner!);
-    if (themeDark) {
+    const colorPrimary = chroma(effectiveColor);
+    if (effectiveDark) {
       rootDom.setProperty('--primary-color-dark100', colorPrimary.brighten(0.5).hex());
       rootDom.setProperty('--primary-color-dark200', colorPrimary.brighten(1.0).hex());
       rootDom.setProperty('--primary-color-dark300', colorPrimary.brighten(1.5).hex());
@@ -119,8 +123,8 @@ export default function ThemeLayout({ children, colorPrimary, initThemeDark }: T
       rootDom.setProperty('--primary-color-light600', colorPrimary.brighten(3).hex());
     }
 
-    changeTheme(themeDark);
-  }, [colorPrimaryInner, themeDark]);
+    changeTheme(effectiveDark);
+  }, [effectiveColor, effectiveDark]);
 
   function changeTheme(dark: boolean|undefined) {
     const themeData:any = dark ? 'dark' : 'light';
@@ -138,9 +142,9 @@ export default function ThemeLayout({ children, colorPrimary, initThemeDark }: T
   }
 
   const contextValue: ThemeLayoutContextProps = {
-    colorPrimary: colorPrimaryInner || DEFAULT_PRIMARY_COLOR,
+    colorPrimary: effectiveColor,
     setColorPrimary: (v) => setColorPrimaryInner(v),
-    themeDark: themeDark || false,
+    themeDark: effectiveDark,
     setThemeDark: (dark: boolean) => {
       setThemeDark(dark);
       changeTheme(dark);
