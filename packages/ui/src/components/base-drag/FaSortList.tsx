@@ -29,6 +29,9 @@ export interface FaSortListProps<T> {
   horizontal?: boolean;
   /** 父容器缩放比例，将视口中的排序位移换算为容器内位移。 */
   scale?: number;
+  /** 整行拖动时的启动距离，避免与点击冲突。 */
+  activationDistance?: number;
+  disabled?: boolean;
 }
 
 /**
@@ -50,15 +53,18 @@ export default function FaSortList<T>({
   vertical,
   horizontal,
   scale,
+  activationDistance,
+  disabled,
 }: FaSortListProps<T>) {
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, { activationConstraint: activationDistance === undefined ? undefined : { distance: activationDistance } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
   );
 
   function handleDragEnd(event: any) {
+    if (disabled) return;
     const { active, over } = event;
 
     if (over && active.id !== over.id) {
@@ -96,6 +102,7 @@ export default function FaSortList<T>({
             <FaSortItem
               key={getRowKey(item)}
               id={getRowKey(item)}
+              disabled={disabled}
               handle={handle}
               handleNode={handleNode}
               vertical={vertical}

@@ -18,6 +18,7 @@ export interface FaSortItemProps {
   /** 父容器缩放比例，碰撞检测仍使用原始视口坐标。 */
   scale?: number;
   dragging?: boolean;
+  disabled?: boolean;
   onClick?: (e: React.MouseEvent) => void;
 }
 
@@ -37,9 +38,10 @@ export default function FaSortItem({
   horizontal,
   scale = 1,
   dragging,
+  disabled,
   onClick,
 }: FaSortItemProps) {
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: id });
+  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: id, disabled });
   const translateX = (transform?.x || 0) / scale;
   const translateY = (transform?.y || 0) / scale;
 
@@ -47,7 +49,7 @@ export default function FaSortItem({
     // transform: CSS.Transform.toString(transform),
     transform: transform ? `translate3d(${translateX}px, ${translateY}px, 0)` : '',
     transition,
-    cursor: handle ? 'default' : 'grab',
+    cursor: handle || disabled ? 'default' : 'grab',
     display: 'flex',
     flexDirection: 'row',
     alignItems: 'center',
