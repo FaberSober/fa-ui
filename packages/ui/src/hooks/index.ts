@@ -20,3 +20,4 @@ export { useTableQueryParams }
 export type { UseTableQueryParamsProps }
 
 export * from './useApiLoading';
+export * from './usePersistedDrawerSize';
