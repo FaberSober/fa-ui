@@ -10,6 +10,7 @@ import type { TableRowSelection } from 'antd/es/table/interface';
 import TableColConfigModal, { type TableColConfigModalRef } from '../modal/TableColConfigModal';
 import { FaFlexRestLayout } from "@ui/components/base-layout";
 import ResizableHeaderCell, { DEFAULT_COLUMN_WIDTH } from './ResizableHeaderCell';
+import './BaseBizTable.css';
 
 function resolveTableScrollValue<T extends number | string | true | undefined>(
   config: FaberTable.TableScrollAxisConfig | undefined,
@@ -60,13 +61,16 @@ export default function BaseBizTable<RecordType extends object = any>({
   topBtns,
   topSecondBtns,
   scroll: tableScroll,
+  className,
+  size,
+  pagination,
   ...props
 }: FaberTable.BaseTableProps<RecordType>) {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const scrollLayoutKey = [
-    get(props, 'pagination.total'),
-    get(props, 'pagination.current'),
-    get(props, 'pagination.pageSize'),
+    get(pagination, 'total'),
+    get(pagination, 'current'),
+    get(pagination, 'pageSize'),
     scrollY,
     tableScroll?.x,
     tableScroll?.y,
@@ -92,7 +96,7 @@ export default function BaseBizTable<RecordType extends object = any>({
 
   useEffect(() => {
     setSelectedRowKeys([]);
-  }, [get(props, 'pagination.total'), get(props, 'pagination.current'), get(props, 'pagination.pageSize')]);
+  }, [get(pagination, 'total'), get(pagination, 'current'), get(pagination, 'pageSize')]);
 
   const handleColumnResize = useCallback((dataIndex: string | string[], width: number) => {
     const key = dataIndexToString(dataIndex);
@@ -167,7 +171,12 @@ export default function BaseBizTable<RecordType extends object = any>({
     const resizedColumns = parseColumns.map((column, index) => {
       const key = showRowNum && index === 0 ? null : dataIndexToString(column.dataIndex);
       const resizedWidth = key ? columnWidths[key] : undefined;
-      return resizedWidth ? {...column, width: resizedWidth} : column;
+      const sizedColumn = resizedWidth ? { ...column, width: resizedWidth } : column;
+      if (sizedColumn.tcType !== 'menu') return sizedColumn;
+      return {
+        ...sizedColumn,
+        className: [sizedColumn.className, 'fa-biz-table-actions'].filter(Boolean).join(' '),
+      };
     });
 
     const tableColumns = resizedColumns.map((nextColumn, index) => {
@@ -295,11 +304,11 @@ export default function BaseBizTable<RecordType extends object = any>({
     <div style={{ flex: 1, minHeight: 0, minWidth: 0, position:'relative', overflow: 'hidden' }}>
       <div className="fa-flex-column fa-full-content" style={{ minHeight: 0, minWidth: 0, overflow: 'hidden' }}>
         {showTopDiv && (
-          <div className='fa-flex-row-center'>
+          <div className='fa-flex-row-center fa-biz-table-toolbar'>
             {topBtns}
             {/* 多选删除 */}
             {selectedRowKeys.length > 0 && (
-              <div className='fa-flex-row-center' style={{height: 42, padding: '0 8px', gap: 8, lineHeight: '32px'}}>
+              <div className='fa-flex-row-center' style={{padding: '0 8px', gap: 'var(--fa-control-gap)', lineHeight: '32px'}}>
                 <div className="fa-text fa-mr12">
                   已选中&nbsp;<a>{selectedRowKeys.length}</a>&nbsp;条数据
                 </div>
@@ -316,7 +325,7 @@ export default function BaseBizTable<RecordType extends object = any>({
             )}
             {/* 高级组合查询 */}
             {selectedRowKeys.length === 0 && (
-              <div className='fa-flex-row-center fa-flex-1' style={{height: 42, padding: '0 8px', gap: 8}}>
+              <div className='fa-flex-row-center fa-flex-1' style={{padding: '0 8px', gap: 'var(--fa-control-gap)'}}>
                 {showComplexQuery && (
                   <ComplexQuery
                     columns={columns}
@@ -339,7 +348,7 @@ export default function BaseBizTable<RecordType extends object = any>({
                   )}
                 </div>
                 <div className="fa-text" style={{lineHeight: '32px', fontSize: 'var(--fa-biz-table-total-font-size, 0.85rem)'}}>
-                  共<a className="fa-biz-table-total-value" style={{fontWeight: 600, margin: '0 4px'}}>{props.pagination ? get(props, 'pagination.total') : props.dataSource?.length}</a>条数据
+                  共<a className="fa-biz-table-total-value" style={{fontWeight: 600, margin: '0 4px'}}>{pagination ? get(pagination, 'total') : props.dataSource?.length}</a>条数据
                 </div>
               </div>
             )}
@@ -377,7 +386,9 @@ export default function BaseBizTable<RecordType extends object = any>({
                 }
               },
             })}
-            size="small"
+            className={['fa-biz-table', size === 'small' && 'fa-biz-table-compact', className].filter(Boolean).join(' ')}
+            size={size ?? 'small'}
+            pagination={pagination === false ? false : { size: 'medium', ...pagination }}
             showSorterTooltip={false}
             {...props}
             components={{

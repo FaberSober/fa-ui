@@ -57,9 +57,9 @@ html {
     --focus-border: var(--primary-color);
 
     /* ==================== 圆角 ==================== */
-    --fa-border-radius: 6px;
+    --fa-border-radius: 4px;
     --fa-border-radius-sm: 4px;
-    --fa-border-radius-lg: 8px;
+    --fa-border-radius-lg: 4px;
 
     /* ==================== 阴影 ==================== */
     --fa-box-shadow:
@@ -110,13 +110,22 @@ html {
     --fa-line-height: 1.5;
 
     /* ==================== 组件尺寸 ==================== */
-    --fa-control-height-sm: 28px;
-    --fa-control-height: 32px;
-    --fa-control-height-lg: 40px;
+    --fa-control-height-sm: 24px;
+    --fa-control-height: 28px;
+    --fa-control-height-lg: 36px;
+    --fa-control-gap: 8px;
+    --fa-control-padding-inline: 12px;
+    --fa-control-icon-gap: 6px;
+    --fa-control-font-size: 13px;
+    --fa-control-icon-size: 14px;
 
-    --fa-menu-item-height: 36px;
-    --fa-table-header-height: 40px;
+    --fa-menu-item-height: 32px;
+    --fa-tab-item-height: 28px;
+    --fa-table-toolbar-height: 40px;
+    --fa-query-area-height: 44px;
+    --fa-table-header-height: 36px;
     --fa-table-row-height: 36px;
+    --fa-table-row-height-compact: 32px;
 
     /* ==================== 全局字体应用 ==================== */
     font-family: var(--s-font-family);

@@ -1,0 +1,31 @@
+.fa-biz-table-toolbar {
+  flex: none;
+  min-height: var(--fa-table-toolbar-height);
+  font-size: var(--fa-control-font-size);
+}
+
+.fa-biz-table .ant-table-thead > tr > th.ant-table-cell {
+  height: var(--fa-table-header-height);
+  padding: 5px var(--fa-control-padding-inline);
+}
+
+.fa-biz-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell {
+  height: var(--fa-table-row-height);
+  padding: 5px var(--fa-control-padding-inline);
+}
+
+.fa-biz-table.fa-biz-table-compact .ant-table-tbody > tr.ant-table-row > td.ant-table-cell {
+  height: var(--fa-table-row-height-compact);
+  padding-block: 3px;
+}
+
+.fa-biz-table .fa-biz-table-actions .ant-btn {
+  height: var(--fa-control-height-sm);
+  padding-block: 0;
+  gap: var(--fa-control-icon-gap);
+  font-size: var(--fa-font-size-xs);
+}
+
+.fa-biz-table .fa-biz-table-actions .ant-btn-icon-only {
+  width: var(--fa-control-height-sm);
+}

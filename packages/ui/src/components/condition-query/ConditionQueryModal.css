@@ -1,14 +1,14 @@
 .fa-condition-query-modal .ant-modal-container {
   padding: 0;
   border: 1px solid var(--fa-query-border);
-  border-radius: 12px;
+  border-radius: var(--fa-border-radius);
 }
 
 .fa-condition-query-modal .ant-modal-header {
   margin: 0;
   padding: 14px 96px 14px 12px;
   border-bottom: 1px solid var(--fa-query-border);
-  border-radius: 12px 12px 0 0;
+  border-radius: var(--fa-border-radius) var(--fa-border-radius) 0 0;
 }
 
 .fa-condition-query-title,

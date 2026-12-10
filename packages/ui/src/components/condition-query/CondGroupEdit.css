@@ -2,7 +2,7 @@
   container-type: inline-size;
   padding: 14px;
   border: 1px solid var(--fa-query-border, currentColor);
-  border-radius: 8px;
+  border-radius: var(--fa-border-radius);
   background: var(--fa-query-surface);
 }
 
