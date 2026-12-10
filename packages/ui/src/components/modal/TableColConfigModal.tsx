@@ -1,15 +1,15 @@
-import { FaSortList } from "@ui/components/base-drag";
-import { FaFlexRestLayout } from "@ui/components/base-layout";
+import { BorderlessTableOutlined, EyeOutlined, HolderOutlined, ReloadOutlined, SearchOutlined } from '@ant-design/icons';
+import { FaSortList } from '@ui/components/base-drag';
 import { FaberTable } from '@ui/components/base-table';
 import { dataIndexToString } from '@ui/components/base-table/utils';
 import { useApiLoading } from '@ui/hooks';
 import { configApi as api } from '@ui/services/base';
 import { Admin, Fa, FaEnums } from '@ui/types';
 import { showResponse } from '@ui/utils/utils';
-import { Alert, Button, Checkbox, Drawer, Input, InputNumber, Select, Space } from 'antd';
+import { Alert, Button, Checkbox, Drawer, Input, InputNumber, Select, Space, theme } from 'antd';
 import { DrawerProps } from "antd/es/drawer";
 import { find, isNil, sortBy } from 'lodash';
-import React, { ReactNode, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import React, { type CSSProperties, ReactNode, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import './TableColConfigModal.css';
 
 const DEFAULT_TABLE_SCROLL_CONFIG: FaberTable.TableScrollConfig = {
@@ -62,6 +62,16 @@ function parseTableConfigData<T>(
 }
 
 
+function isColumnChecked<T>(item: FaberTable.ColumnsProp<T>) {
+  return Boolean(item.tcRequired || item.tcChecked);
+}
+
+function getColumnLabel<T>(item: FaberTable.ColumnsProp<T>) {
+  return typeof item.title === 'string' || typeof item.title === 'number'
+    ? String(item.title)
+    : dataIndexToString(item.dataIndex);
+}
+
 export interface TableColConfigModalProps<T> extends DrawerProps {
   columns: FaberTable.ColumnsProp<T>[]; // 配置字段
   biz: string; // Config#biz业务模块
@@ -79,12 +89,15 @@ export interface TableColConfigModalRef {
  * 1. 操作一栏不进行排序，默认放在最后一排
  */
 function TableColConfigModalInner<T>(
-  {columns = [], biz, defaultScrollConfig, onConfigChange, children, ...restProps}: TableColConfigModalProps<T>,
+  {columns = [], biz, defaultScrollConfig, onConfigChange, children, rootClassName, rootStyle, ...restProps}: TableColConfigModalProps<T>,
   ref: React.ForwardedRef<TableColConfigModalRef>,
 ) {
   const initialScrollConfig = normalizeScrollConfig(defaultScrollConfig);
   const [config, setConfig] = useState<Admin.Config<FaberTable.TableConfigData<T>>>();
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const [onlySelected, setOnlySelected] = useState(false);
+  const {token} = theme.useToken();
   const [items, setItems] = useState<FaberTable.ColumnsProp<T>[]>(columns);
   const [scrollConfig, setScrollConfig] = useState<FaberTable.TableScrollConfig>(initialScrollConfig);
   const currentBizRef = useRef(biz);
@@ -342,25 +355,32 @@ function TableColConfigModalInner<T>(
     if (e) {
       e.stopPropagation();
     }
+    setSearch('');
+    setOnlySelected(false);
     setOpen(true);
     void fetchRemoteConfig();
   }
 
-  function handleReset() {
-    if (config && config.id) {
-      api.remove(config.id).then(() => {
-        const nextScrollConfig = normalizeScrollConfig(defaultScrollConfig);
-        setConfig(undefined);
-        configRef.current = undefined;
-        itemsRef.current = columns;
-        setItems(columns);
-        pendingWidthsRef.current.clear();
-        scrollConfigRef.current = nextScrollConfig;
-        setScrollConfig(nextScrollConfig);
-        loadedBizRef.current = biz;
-        onConfigChange({columns: [], scroll: undefined});
-      })
+  function handleClose() {
+    if (savingRef.current) return;
+    const saved = configRef.current?.data;
+    setItems(saved ? parseItemsSorted(columns, saved.columns) : columns);
+    updateScrollDraft(normalizeScrollConfig(saved?.scroll, defaultScrollConfig));
+    setOpen(false);
+  }
+
+  async function handleReset() {
+    if (config?.id) {
+      await api.remove(config.id);
+      setConfig(undefined);
+      configRef.current = undefined;
+      pendingWidthsRef.current.clear();
+      loadedBizRef.current = biz;
+      onConfigChange({columns: [], scroll: undefined});
     }
+    itemsRef.current = columns;
+    setItems(columns);
+    updateScrollDraft(normalizeScrollConfig(defaultScrollConfig));
   }
 
   /** 保存配置 */
@@ -368,24 +388,13 @@ function TableColConfigModalInner<T>(
     persistItems(items, scrollConfigRef.current, {close: true, notifyParent: true, showMessage: true});
   }
 
-  /** 处理Item勾选 */
-  function handleItemCheck(item: FaberTable.ColumnsProp<T>, checked: boolean) {
-    const newItems = items.map((i) => {
-      if (i.dataIndex === item.dataIndex) {
-        return {...i, tcChecked: checked};
-      }
-      return i;
-    });
-    setItems(newItems);
+  function updateScrollDraft(nextScrollConfig: FaberTable.TableScrollConfig) {
+    scrollConfigRef.current = nextScrollConfig;
+    setScrollConfig(nextScrollConfig);
   }
 
   function updateScrollConfig(axis: 'x' | 'y', nextAxis: FaberTable.TableScrollAxisConfig) {
-    const nextScrollConfig = {
-      ...scrollConfigRef.current,
-      [axis]: nextAxis,
-    };
-    scrollConfigRef.current = nextScrollConfig;
-    setScrollConfig(nextScrollConfig);
+    updateScrollDraft({...scrollConfigRef.current, [axis]: nextAxis});
   }
 
   function handleScrollModeChange(axis: 'x' | 'y', mode: FaberTable.TableScrollMode) {
@@ -404,120 +413,186 @@ function TableColConfigModalInner<T>(
   });
   const hasFixedColumns = columns.some((column) => column.fixed);
 
-  const loading = useApiLoading([ api.getUrl('save'), api.getUrl('update')]);
+  const configurableItems = items.filter((item) => item.tcType !== 'menu');
+  const selectedCount = configurableItems.filter(isColumnChecked).length;
+  const keyword = search.trim().toLowerCase();
+  const visibleItems = configurableItems.filter((item) => {
+    const name = getColumnLabel(item);
+    return name.toLowerCase().includes(keyword) && (!onlySelected || isColumnChecked(item));
+  });
+  const visibleKeys = new Set(visibleItems.map((item) => dataIndexToString(item.dataIndex)));
+  const checkableItems = visibleItems.filter((item) => !item.tcRequired);
+  const allChecked = checkableItems.length > 0 && checkableItems.every(isColumnChecked);
+  const someChecked = checkableItems.some(isColumnChecked);
+
+  const loading = useApiLoading([api.getUrl('save'), api.getUrl('update'), api.getUrl('remove')]);
   return (
     <span>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: 由传入的按钮触发打开抽屉，包装层只接收冒泡事件。 */}
       <span onClick={showModelHandler}>{children}</span>
       <Drawer
-        title="自定义表格字段"
+        title={
+          <span className="fa-table-col-title">
+            <BorderlessTableOutlined aria-hidden />
+            自定义表格字段
+            <output className="fa-table-col-count" aria-label={`已选 ${selectedCount} 项，共 ${configurableItems.length} 项`}>
+              {selectedCount} / {configurableItems.length}
+            </output>
+          </span>
+        }
         open={open}
-        onClose={() => setOpen(false)}
-        size={500}
+        onClose={handleClose}
+        placement="right"
+        size="min(500px, 100vw)"
+        closable={{placement: 'end'}}
         destroyOnHidden
-        extra={
-          <Space>
-            <Button size="small" onClick={handleReset} loading={loading}>
-              重置
+        rootClassName={['fa-table-col-drawer fa-ant-drawer-body0', rootClassName].filter(Boolean).join(' ')}
+        rootStyle={{
+          '--fa-col-border': token.colorBorderSecondary,
+          '--fa-col-text-secondary': token.colorTextSecondary,
+          '--fa-col-heading-bg': token.colorFillQuaternary,
+          '--fa-col-selected-bg': token.controlItemBgActive,
+          '--fa-col-surface': token.colorBgElevated,
+          '--fa-col-primary-text': token.colorPrimaryText,
+          ...rootStyle,
+        } as CSSProperties}
+        footer={
+          <div className="fa-table-col-footer">
+            <Button type="text" icon={<ReloadOutlined />} onClick={handleReset} loading={loading}>
+              恢复默认
             </Button>
-            <Button size="small" type="primary" onClick={handleSave} loading={loading} disabled={!scrollConfigValid}>
-              更新
-            </Button>
-          </Space>
+            <Space>
+              <Button onClick={handleClose}>取消</Button>
+              <Button type="primary" onClick={handleSave} loading={loading} disabled={!scrollConfigValid}>
+                应用更新
+              </Button>
+            </Space>
+          </div>
         }
         {...restProps}
       >
-        <div className="fa-full-content-p12 fa-flex-column">
-          <div style={{borderBottom: '1px solid #ccc', padding: '8px 0 12px'}}>
-            <div className="fa-table-col-thead-item fa-text">表格滚动</div>
-            <Space direction="vertical" size={8} style={{width: '100%', marginTop: 8}}>
-              {(['x', 'y'] as const).map((axis) => {
-                const axisConfig = scrollConfig[axis] || {mode: 'auto' as const};
-                return (
-                  <Space key={axis} size={8} style={{width: '100%'}}>
-                    <span style={{width: 64}}>{axis === 'x' ? '横向' : '纵向'}</span>
-                    <Select
+        <section className="fa-table-col-scroll-config" aria-label="表格滚动行为">
+          <div className="fa-table-col-section-title">表格滚动行为</div>
+          <div className="fa-table-col-axes">
+            {(['x', 'y'] as const).map((axis) => {
+              const axisConfig = scrollConfig[axis] || {mode: 'auto' as const};
+              const label = axis === 'x' ? '横向' : '纵向';
+              return (
+                <div className="fa-table-col-axis" key={axis}>
+                  <Select
+                    size="small"
+                    aria-label={`${label}滚动模式`}
+                    prefix={label}
+                    value={axisConfig.mode}
+                    options={[
+                      {label: '关闭', value: 'off'},
+                      {label: '自动计算', value: 'auto'},
+                      {label: '固定值', value: 'fixed'},
+                    ]}
+                    onChange={(value) => handleScrollModeChange(axis, value)}
+                  />
+                  {axisConfig.mode === 'fixed' && (
+                    <InputNumber
                       size="small"
-                      style={{width: 120}}
-                      value={axisConfig.mode}
-                      options={[
-                        {label: '关闭', value: 'off'},
-                        {label: '自动计算', value: 'auto'},
-                        {label: '固定值', value: 'fixed'},
-                      ]}
-                      onChange={(value) => handleScrollModeChange(axis, value as FaberTable.TableScrollMode)}
+                      aria-label={`${label}滚动固定值`}
+                      min={1}
+                      value={axisConfig.value}
+                      suffix="px"
+                      onChange={(value) => handleScrollValueChange(axis, value)}
                     />
-                    {axisConfig.mode === 'fixed' && (
-                      <InputNumber
-                        size="small"
-                        min={1}
-                        style={{width: 130}}
-                        value={axisConfig.value}
-                        addonAfter="px"
-                        onChange={(value) => handleScrollValueChange(axis, value)}
-                      />
-                    )}
-                  </Space>
-                );
-              })}
-            </Space>
-            {scrollConfig.x?.mode === 'off' && hasFixedColumns ? (
-              <Alert
-                type="warning"
-                showIcon
-                title="当前表格存在固定列，关闭横向滚动可能导致固定列布局异常。"
-                style={{marginTop: 8}}
-              />
-            ) : null}
+                  )}
+                </div>
+              );
+            })}
           </div>
-          <div className="fa-flex-row-center fa-text" style={{borderBottom: '1px solid #ccc', padding: '8px 0'}}>
-            <div className="fa-table-col-thead-item" style={{flex: 1, borderRight: '1px solid #ccc'}}>
-              字段
-            </div>
-            <div className="fa-table-col-thead-item" style={{width: 100}}>
-              宽度(px)
-            </div>
-            <div className="fa-table-col-thead-item" style={{width: 10}}/>
+          {scrollConfig.x?.mode === 'off' && hasFixedColumns && (
+            <Alert type="warning" showIcon title="当前表格存在固定列，关闭横向滚动可能导致固定列布局异常。" />
+          )}
+        </section>
+
+        <div className="fa-table-col-filters">
+          <Input
+            size="small"
+            aria-label="搜索字段名称"
+            placeholder="搜索字段名称"
+            prefix={<SearchOutlined />}
+            allowClear
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <Button size="small" icon={<EyeOutlined />} type={onlySelected ? 'primary' : 'default'} aria-pressed={onlySelected} onClick={() => setOnlySelected(!onlySelected)}>
+            仅看已选
+          </Button>
+        </div>
+
+        <div className="fa-table-col-list">
+          <div className="fa-table-col-header">
+            <Checkbox
+              aria-label="选择当前列表中的字段"
+              disabled={checkableItems.length === 0}
+              checked={allChecked}
+              indeterminate={!allChecked && someChecked}
+              onChange={({ target }) => {
+                setItems((current) => current.map((item) =>
+                  !item.tcRequired && visibleKeys.has(dataIndexToString(item.dataIndex)) ? {...item, tcChecked: target.checked} : item,
+                ));
+              }}
+            >
+              字段名称
+            </Checkbox>
+            <span>宽度 (px)</span>
+            <span>排序</span>
           </div>
-          <FaFlexRestLayout>
-            <FaSortList
-              list={items.filter((i) => i.tcType !== 'menu')}
-              rowKey="dataIndex"
-              renderItem={(item) => (
-                <div className="fa-table-col-item">
+          <FaSortList
+            list={visibleItems.map((item) => ({item, id: dataIndexToString(item.dataIndex)}))}
+            itemStyle={{backgroundColor: 'var(--fa-col-surface)'}}
+            renderItem={({ item }) => {
+              const label = getColumnLabel(item);
+              return (
+                <div className={`fa-table-col-item${isColumnChecked(item) ? ' is-selected' : ''}`}>
                   <Checkbox
                     disabled={item.tcRequired}
-                    checked={item.tcRequired || item.tcChecked}
-                    onChange={(e) => handleItemCheck(item, e.target.checked)}
-                  />
-                  <div
-                    style={{flex: 1, paddingLeft: 8, fontSize: '14px'}}
-                    onClick={() => handleItemCheck(item, !item.tcChecked)}
+                    checked={isColumnChecked(item)}
+                    title={label}
+                    onChange={({ target }) => {
+                      setItems((current) => current.map((column) => column === item ? {...column, tcChecked: target.checked} : column));
+                    }}
                   >
-                    <span>{item.title}</span>
-                  </div>
-                  {item.tcRequired ? <span style={{color: '#666', marginRight: 16}}>（必选）</span> : null}
-                  <div style={{width: 100, marginRight: 8}}>
-                    <Input
-                      // addonBefore="宽度"
-                      // addonAfter="px"
-                      size="small"
-                      value={item.width}
-                      placeholder="auto"
-                      onChange={(e) => {
-                        setItems(items.map(i => i.dataIndex === item.dataIndex ? { ...i, width: Number(e.target.value) } : i))
-                      }}
-                    />
-                  </div>
+                    <span className="fa-table-col-name">{item.title}</span>
+                    {item.tcRequired && <span className="fa-table-col-required">必选</span>}
+                  </Checkbox>
+                  <InputNumber
+                    aria-label={`${label}宽度`}
+                    size="small"
+                    min={1}
+                    controls={false}
+                    value={typeof item.width === 'number' && item.width > 0 ? item.width : null}
+                    placeholder="auto"
+                    onChange={(width) => {
+                      setItems((current) => current.map((column) => column === item ? {...column, width: width ?? undefined} : column));
+                    }}
+                  />
                 </div>
-              )}
-              itemStyle={{borderBottom: '1px solid #ccc'}}
-              onSortEnd={(l) => {
-                setItems([...l, ...items.filter((i) => i.tcType === 'menu')]);
-              }}
-              vertical
-              handle
-            />
-          </FaFlexRestLayout>
+              );
+            }}
+            onSortEnd={(sorted) => {
+              setItems((current) => {
+                let index = 0;
+                const fields = current.filter((item) => item.tcType !== 'menu');
+                const byKey = new Map(fields.map((item) => [dataIndexToString(item.dataIndex), item]));
+                return [
+                  ...fields.map((item) => {
+                    if (!visibleKeys.has(dataIndexToString(item.dataIndex))) return item;
+                    return byKey.get(sorted[index++]?.id) ?? item;
+                  }),
+                  ...current.filter((item) => item.tcType === 'menu'),
+                ];
+              });
+            }}
+            vertical
+            handle
+            handleNode={<HolderOutlined />}
+          />
         </div>
       </Drawer>
     </span>

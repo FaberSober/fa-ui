@@ -1,0 +1,16 @@
+.fa-condition-query-row {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.fa-condition-query-row:has(> .ant-picker-range) {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+}
+
+.fa-condition-query-row > .ant-picker-range {
+  /* 为两个完整的等宽时间值、分隔符和日期图标预留空间。 */
+  flex: 1 1 424px;
+  min-width: 0;
+}

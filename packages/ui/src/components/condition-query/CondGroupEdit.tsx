@@ -7,6 +7,7 @@ import { BaseTableUtils, FaberTable } from '@ui/components/base-table';
 import { v4 as uuidv4 } from 'uuid';
 import {optionsToLabel} from "@ui/utils/utils";
 import { needValue } from "@ui/components/condition-query/utils";
+import "./CondGroupEdit.css";
 
 export interface CondGroupEditProps<T> {
   condGroup: ConditionQuery.CondGroup;
@@ -145,7 +146,7 @@ export default function CondGroupEdit<T>({ condGroup, columns, onChange, onDelet
           // 是否展示右侧筛选值
           const showValue = needValue(opr)
           return (
-            <div key={id} style={{ marginBottom: 12, display: 'flex', flexDirection: 'row' }}>
+            <div key={id} className="fa-condition-query-row">
               {/* 筛选字段 */}
               <Select
                 style={{ width: 150, marginRight: 12, flexShrink: 0 }}

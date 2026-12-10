@@ -32,6 +32,7 @@ function resolveTableScrollValue<T extends number | string | true | undefined>(
  */
 export default function BaseBizTable<RecordType extends object = any>({
   showTableColConfigBtn = true,
+  columnConfigInToolbar = false,
   showComplexQuery = true,
   showCheckbox = true,
   showTopDiv = true,
@@ -277,6 +278,19 @@ export default function BaseBizTable<RecordType extends object = any>({
     };
   })();
 
+  const columnConfig = showTableColConfigBtn && (
+    <TableColConfigModal
+      ref={tableConfigRef}
+      columns={columns}
+      biz={biz}
+      defaultScrollConfig={defaultScrollConfig}
+      onConfigChange={handleTableColConfigChange}
+    >
+      <Button icon={<SettingOutlined />} type="text" aria-label="自定义表格字段" />
+    </TableColConfigModal>
+  );
+  const useToolbarForColumnConfig = columnConfigInToolbar && showTopDiv;
+
   return (
     <div style={{ flex: 1, minHeight: 0, minWidth: 0, position:'relative', overflow: 'hidden' }}>
       <div className="fa-flex-column fa-full-content" style={{ minHeight: 0, minWidth: 0, overflow: 'hidden' }}>
@@ -324,9 +338,14 @@ export default function BaseBizTable<RecordType extends object = any>({
                     </Button>
                   )}
                 </div>
-                <div className="fa-text" style={{lineHeight: '32px', fontSize: '0.85rem'}}>
-                  共<a style={{fontWeight: 600, margin: '0 4px'}}>{props.pagination ? get(props, 'pagination.total') : props.dataSource?.length}</a>条数据
+                <div className="fa-text" style={{lineHeight: '32px', fontSize: 'var(--fa-biz-table-total-font-size, 0.85rem)'}}>
+                  共<a className="fa-biz-table-total-value" style={{fontWeight: 600, margin: '0 4px'}}>{props.pagination ? get(props, 'pagination.total') : props.dataSource?.length}</a>条数据
                 </div>
+              </div>
+            )}
+            {useToolbarForColumnConfig && columnConfig && (
+              <div style={{marginInlineStart: 'auto', flexShrink: 0}}>
+                {columnConfig}
               </div>
             )}
           </div>
@@ -369,20 +388,11 @@ export default function BaseBizTable<RecordType extends object = any>({
               },
             }}
           />
-          {/* 表格自定义配置 */}
-          {showTableColConfigBtn ? (
+          {showTableColConfigBtn && !useToolbarForColumnConfig && (
             <div style={{position: 'absolute', right: 14, top: 4, zIndex: 9}}>
-              <TableColConfigModal
-                ref={tableConfigRef}
-                columns={columns}
-                biz={biz}
-                defaultScrollConfig={defaultScrollConfig}
-                onConfigChange={handleTableColConfigChange}
-              >
-                <Button icon={<SettingOutlined/>} type="text"/>
-              </TableColConfigModal>
+              {columnConfig}
             </div>
-          ) : null}
+          )}
         </FaFlexRestLayout>
       </div>
     </div>

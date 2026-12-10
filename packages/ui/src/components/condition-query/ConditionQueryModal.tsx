@@ -178,7 +178,7 @@ export default function ConditionQueryModal<T>({
         onOk={handleSave}
         confirmLoading={loading}
         onCancel={() => setOpen(false)}
-        width={750}
+        width={820}
         destroyOnHidden
       >
         <div>

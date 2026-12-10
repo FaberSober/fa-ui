@@ -1,0 +1,60 @@
+.fa-auth-del-btn.ant-btn {
+  --fa-del-text: var(--ant-color-error-text, #a5222c);
+  --fa-del-hover: #fff1f0;
+  --fa-del-active: #ffd8d7;
+  --fa-del-loading: #fff1f0;
+
+  --fa-del-padding-inline: 8px;
+
+  padding-inline: var(--fa-del-padding-inline);
+  gap: 4px;
+  color: var(--fa-del-text);
+  box-shadow: none;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+[data-theme='dark'] .fa-auth-del-btn.ant-btn {
+  --fa-del-text: #ffb4ab;
+  --fa-del-hover: #390f19;
+  --fa-del-active: #530815;
+  --fa-del-loading: #2c111b;
+}
+
+.fa-auth-del-btn.ant-btn:not(:disabled):not(.ant-btn-loading):hover {
+  color: var(--fa-del-text);
+  background: var(--fa-del-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fa-auth-del-btn.ant-btn:not(:disabled):not(.ant-btn-loading):active {
+  color: var(--fa-del-text);
+  background: var(--fa-del-active);
+  transform: translateY(1px);
+}
+
+.fa-auth-del-btn.ant-btn:focus-visible {
+  outline: 2px solid var(--fa-del-text);
+  outline-offset: 2px;
+}
+
+.fa-auth-del-btn.ant-btn:disabled {
+  color: color-mix(in srgb, var(--fa-del-text) 48%, transparent);
+  background: transparent;
+}
+
+.fa-auth-del-btn.ant-btn.ant-btn-loading {
+  color: var(--fa-del-text);
+  background: var(--fa-del-loading);
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-auth-del-btn.ant-btn {
+    transition: none;
+  }
+
+  .fa-auth-del-btn.ant-btn:not(:disabled):not(.ant-btn-loading):active {
+    transform: none;
+  }
+}

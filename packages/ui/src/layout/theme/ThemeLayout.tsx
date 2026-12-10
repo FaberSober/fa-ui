@@ -24,48 +24,136 @@ export const ThemeLayoutContext = createContext<ThemeLayoutContextProps>({
 
 const ThemeConfig = {
   light: {
-    'fa-bg-color': '#fff',
-    'fa-bg-color1': '#e1e1e1',
-    'fa-bg-color2': '#eee',
-    'fa-bg-selected': '#e3e3e3',
-    'fa-bg-color-hover': '#e1e1e1',
-    'fa-bg-color-highlight': '#3c4c68',
-    'fa-bg-grey': '#f7f7f7',
-    'fa-bg-grey2': '#e7e7e7',
-    'fa-bg-grey3': '#ebeef5',
-    'fa-bg-menu': '#F2F7FF',
-    'fa-hover-bg': '#e1e1e1',
-    'fa-text-color': '#353535',
-    'fa-text-color2': '#353535',
-    'fa-text-color-hover': '#353535',
-    'fa-text-color-light100': '#999',
-    'fa-text-color-disable': 'rgba(0, 0, 0, 0.25)',
-    'fa-subtitle-color': '#666',
-    'fa-border-color': '#f0f0f0',
-    'fa-box-shadow': '0 1px 2px -2px rgba(0, 0, 0, .08), 0 3px 6px 0 rgba(0, 0, 0, .06), 0 5px 12px 4px rgba(0, 0, 0, .04)',
-    'separator-border': '#eee',
+    // 品牌色
+    'primary-color': '#2563eb',
+    'primary-dark': '#1e40af',
+    'primary-hover': '#3b82f6',
+
+    // 基础背景
+    'fa-bg-color': '#ffffff',
+    'fa-bg-color1': '#f8fafc',
+    'fa-bg-color2': '#f1f5f9',
+
+    // 交互背景
+    'fa-bg-selected': '#e8efff',
+    'fa-bg-color-hover': '#f1f5f9',
+    'fa-bg-color-highlight': '#2563eb',
+    'fa-bg-color-highlight-hover': '#1d4ed8',
+    'fa-hover-bg': '#f1f5f9',
+
+    // 灰色层级
+    'fa-bg-grey': '#f8fafc',
+    'fa-bg-grey2': '#f1f5f9',
+    'fa-bg-grey3': '#e2e8f0',
+    'fa-bg-grey-darker': '#e2e8f0',
+
+    // 布局背景
+    'fa-bg-menu': '#e8efff',
+    'fa-bg-layout': '#f5f6fa',
+    'fa-bg-header': '#ffffff',
+    'fa-bg-sidebar': '#ffffff',
+    'fa-bg-elevated': '#ffffff',
+
+    // 表格背景
+    'fa-bg-table-header': '#f8fafc',
+    'fa-bg-table-row': '#ffffff',
+    'fa-bg-table-hover': '#f5f8ff',
+
+    // 文字颜色
+    'fa-text-color': '#1e293b',
+    'fa-text-color2': '#475569',
+    'fa-text-color-hover': '#0f172a',
+    'fa-text-color-highlight': '#ffffff',
+    'fa-text-color-selected': '#2563eb',
+    'fa-text-color-light100': '#64748b',
+    'fa-text-color-disable': '#94a3b8',
+    'fa-subtitle-color': '#64748b',
+
+    // 语义颜色
+    'fa-color-success': '#16a34a',
+    'fa-color-warning': '#d97706',
+    'fa-color-error': '#dc2626',
+    'fa-color-info': '#2563eb',
+
+    // 边框
+    'fa-border-color': '#e8ebf0',
+    'fa-border-dark-color': '#d5dae3',
+    'fa-border-darker-color': '#b8c0ce',
+    'separator-border': '#e8ebf0',
+
+    // 阴影
+    'fa-box-shadow':
+      '0 2px 8px rgba(15, 23, 42, 0.04), ' +
+      '0 8px 24px rgba(15, 23, 42, 0.06)',
+
+    'fa-box-shadow-b':
+      '0 4px 12px rgba(15, 23, 42, 0.08)',
   },
+
   dark: {
-    'fa-bg-color': '#151921',
-    'fa-bg-color1': '#1F1F1F',
-    'fa-bg-color2': '#2F2F2F',
-    'fa-bg-selected': '#3c4c68',
-    'fa-bg-color-hover': '#262b33',
-    'fa-bg-color-highlight': '#1c5e88',
-    'fa-bg-grey': '#2a2d2f',
-    'fa-bg-grey2': '#1F1F1F',
-    'fa-bg-grey3': '#333',
-    'fa-bg-menu': '#3c4c68',
-    'fa-hover-bg': '#1c5e88',
-    'fa-text-color': '#FFF',
-    'fa-text-color2': '#eee',
-    'fa-text-color-hover': '#FFF',
-    'fa-text-color-light100': '#aaa',
-    'fa-text-color-disable': 'rgba(255, 255, 255, 0.25)',
-    'fa-subtitle-color': '#A5C9E6',
-    'fa-border-color': '#2f3a4b',
-    'fa-box-shadow': '0 1px 2px -2px rgba(255, 255, 255, 0.2), 0 3px 6px 0 rgba(255, 255, 255, 0.3), 0 5px 12px 4px rgba(255, 255, 255, 0.2)',
-    'separator-border': '#0A3046',
+    // 品牌色
+    'primary-color': '#2563eb',
+    'primary-dark': '#1e40af',
+    'primary-hover': '#3b82f6',
+
+    // 基础背景
+    'fa-bg-color': '#101119',
+    'fa-bg-color1': '#171821',
+    'fa-bg-color2': '#1d1e28',
+
+    // 交互背景
+    'fa-bg-selected': '#16254d',
+    'fa-bg-color-hover': '#1b1e29',
+    'fa-bg-color-highlight': '#2563eb',
+    'fa-bg-color-highlight-hover': '#3b82f6',
+    'fa-hover-bg': '#1b1e29',
+
+    // 灰色层级
+    'fa-bg-grey': '#0f1017',
+    'fa-bg-grey2': '#171821',
+    'fa-bg-grey3': '#22242f',
+    'fa-bg-grey-darker': '#292b36',
+
+    // 布局背景
+    'fa-bg-menu': '#16254d',
+    'fa-bg-layout': '#0f1017',
+    'fa-bg-header': '#0c0d14',
+    'fa-bg-sidebar': '#101119',
+    'fa-bg-elevated': '#191a23',
+
+    // 表格背景
+    'fa-bg-table-header': '#1d1e28',
+    'fa-bg-table-row': '#101119',
+    'fa-bg-table-hover': '#1b1e29',
+
+    // 文字颜色
+    'fa-text-color': '#dde0ea',
+    'fa-text-color2': '#b5b9c9',
+    'fa-text-color-hover': '#f1f3f9',
+    'fa-text-color-highlight': '#ffffff',
+    'fa-text-color-selected': '#b5ccff',
+    'fa-text-color-light100': '#858b9d',
+    'fa-text-color-disable': '#5b6070',
+    'fa-subtitle-color': '#a1a5b5',
+
+    // 语义颜色
+    'fa-color-success': '#4ade80',
+    'fa-color-warning': '#fbbf24',
+    'fa-color-error': '#e99a9a',
+    'fa-color-info': '#60a5fa',
+
+    // 边框
+    'fa-border-color': '#292b36',
+    'fa-border-dark-color': '#363946',
+    'fa-border-darker-color': '#484c5b',
+    'separator-border': '#292b36',
+
+    // 阴影：暗色模式同样使用黑色阴影
+    'fa-box-shadow':
+      '0 2px 8px rgba(0, 0, 0, 0.24), ' +
+      '0 8px 24px rgba(0, 0, 0, 0.32)',
+
+    'fa-box-shadow-b': '0 4px 12px rgba(0, 0, 0, 0.35)',
   },
 }
 

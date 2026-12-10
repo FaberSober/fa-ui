@@ -1,39 +1,162 @@
 html {
-    /* 使用 tailwind-config/tailwind.config.js 中的theme配置 */
-    --primary-color: #3b82f6;
-    --primary-dark: #1e3a8a;
-    --fa-bg-color: #fff; /* 适配主题-背景色 */
-    --fa-bg-color-hover: #e1e1e1; /* 适配主题-背景色 */
-    --fa-bg-color2: #eee; /* 适配主题-背景色-2级 */
-    --fa-bg-color-highlight: #1c5e88; /* 适配主题-背景色-高亮 */
-    --fa-bg-color-highlight-hover: #1081c9; /* 适配主题-背景色-高亮-hover */
-    --fa-text-color: #353535; /* 适配主题-文字颜色 */
-    --fa-text-color2: #353535; /* 适配主题-文字颜色-2级 */
-    --fa-text-color-hover: #353535; /* 适配主题-文字颜色 */
-    --fa-text-color-highlight: #FFFFFF; /* 适配主题-文字颜色-高亮 */
-    --fa-text-color-light100: #999; /* 适配主题-文字颜色-已读类型 */
-    --fa-text-color-disable: rgba(0, 0, 0, 0.25); /* 适配主题-文字颜色 */
-    --fa-subtitle-color: #666; /* 适配主题-文字颜色-副标题 */
-    --fa-border-color: #F0F0F0; /* 适配主题-边框颜色 */
-    --fa-border-dark-color: #66666666; /* 适配主题-边框颜色 */
-    --fa-border-darker-color: #333; /* 适配主题-边框颜色 */
-    --fa-bg-grey: #f7f7f7; /* 适配主题-背景色-灰色 */
-    --fa-bg-grey2: #e7e7e7; /* 适配主题-背景色-灰色 */
-    --fa-bg-grey3: #ebeef5; /* 适配主题-背景色-灰色 */
-    --fa-bg-selected: #ddd; /* 适配主题-背景色-灰色 */
-    --separator-border: #eee; /* 适配主题-allocate-分割面板的分割线颜色 */
+    /* ==================== 品牌色 ==================== */
+    --primary-color: #2563eb;
+    --primary-dark: #1e40af;
+    --primary-hover: #3b82f6;
 
-    --fa-bg-grey-darker: #e1e1e1;
-    --fa-hover-bg: #e1e1e1;
-    --fa-transition: all ease-in-out 0.3s;
-    --fa-border-radius: 4px;
-    /* --fa-box-shadow: 0 2px 8px var(--fa-bg-color-hover); */
-    /* --fa-box-shadow-b: 0 2px 8px #eee; */
-    --fa-box-shadow: 0 1px 2px -2px rgba(0, 0, 0, .08), 0 3px 6px 0 rgba(0, 0, 0, .06), 0 5px 12px 4px rgba(0, 0, 0, .04);
-    --fa-box-shadow-b: 0 1px 2px -2px rgba(255, 255, 255, 0.2), 0 3px 6px 0 rgba(255, 255, 255, 0.3), 0 5px 12px 4px rgba(255, 255, 255, 0.2);
-    --focus-border: var(--primary-color) !important;
+    /* ==================== 背景色 ==================== */
+    --fa-bg-color: #ffffff;
+    --fa-bg-color1: #f8fafc;
+    --fa-bg-color2: #f1f5f9;
 
-    --s-font-family: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, SF Pro SC, SF Pro Display, SF Pro Icons, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Helvetica Neue, Helvetica, Arial, sans-serif;
+    --fa-bg-color-hover: #f1f5f9;
+    --fa-bg-color-highlight: #2563eb;
+    --fa-bg-color-highlight-hover: #1d4ed8;
+
+    --fa-bg-grey: #f8fafc;
+    --fa-bg-grey2: #f1f5f9;
+    --fa-bg-grey3: #e2e8f0;
+    --fa-bg-grey-darker: #e2e8f0;
+
+    --fa-bg-selected: #e8efff;
+    --fa-bg-menu: #e8efff;
+    --fa-hover-bg: #f1f5f9;
+
+    /* 新增：明确不同区域的背景色 */
+    --fa-bg-layout: #f5f6fa;
+    --fa-bg-header: #ffffff;
+    --fa-bg-sidebar: #ffffff;
+    --fa-bg-elevated: #ffffff;
+    --fa-bg-table-header: #f8fafc;
+    --fa-bg-table-row: #ffffff;
+    --fa-bg-table-hover: #f5f8ff;
+
+    /* ==================== 文字颜色 ==================== */
+    --fa-text-color: #1e293b;
+    --fa-text-color2: #475569;
+    --fa-text-color-hover: #0f172a;
+    --fa-text-color-highlight: #ffffff;
+    --fa-text-color-selected: #2563eb;
+
+    --fa-text-color-light100: #64748b;
+    --fa-text-color-disable: #94a3b8;
+    --fa-subtitle-color: #64748b;
+
+    /* ==================== 语义颜色 ==================== */
+    --fa-color-success: #16a34a;
+    --fa-color-warning: #d97706;
+    --fa-color-error: #dc2626;
+    --fa-color-info: #2563eb;
+
+    /* ==================== 边框颜色 ==================== */
+    --fa-border-color: #e8ebf0;
+    --fa-border-dark-color: #d5dae3;
+    --fa-border-darker-color: #b8c0ce;
+
+    --separator-border: #e8ebf0;
+    --focus-border: var(--primary-color);
+
+    /* ==================== 圆角 ==================== */
+    --fa-border-radius: 6px;
+    --fa-border-radius-sm: 4px;
+    --fa-border-radius-lg: 8px;
+
+    /* ==================== 阴影 ==================== */
+    --fa-box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.04),
+        0 8px 24px rgba(15, 23, 42, 0.06);
+
+    --fa-box-shadow-b:
+        0 4px 12px rgba(15, 23, 42, 0.08);
+
+    /* ==================== 动画 ==================== */
+    --fa-transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        box-shadow 0.15s ease;
+
+    /* ==================== 字体 ==================== */
+    --s-font-family:
+        "Inter",
+        "PingFang SC",
+        "Noto Sans SC",
+        "Microsoft YaHei",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --s-font-family-mono:
+        "JetBrains Mono",
+        "SF Mono",
+        Consolas,
+        monospace;
+
+    /* 字号 */
+    --fa-font-size-xs: 12px;
+    --fa-font-size-sm: 13px;
+    --fa-font-size: 14px;
+    --fa-font-size-lg: 16px;
+    --fa-font-size-xl: 18px;
+
+    /* 字重 */
+    --fa-font-weight-normal: 400;
+    --fa-font-weight-medium: 500;
+    --fa-font-weight-semibold: 600;
+    --fa-font-weight-bold: 700;
+
+    /* 行高 */
+    --fa-line-height: 1.5;
+
+    /* ==================== 组件尺寸 ==================== */
+    --fa-control-height-sm: 28px;
+    --fa-control-height: 32px;
+    --fa-control-height-lg: 40px;
+
+    --fa-menu-item-height: 36px;
+    --fa-table-header-height: 40px;
+    --fa-table-row-height: 40px;
+
+    /* ==================== 全局字体应用 ==================== */
+    font-family: var(--s-font-family);
+    font-size: var(--fa-font-size);
+    font-weight: var(--fa-font-weight-normal);
+    line-height: var(--fa-line-height);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--s-font-family);
+    color: var(--fa-text-color);
+    background-color: var(--fa-bg-layout);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* 日期、时间和数值控件共用等宽字体，文本输入继续继承正文。 */
+.ant-picker .ant-picker-input > input,
+.ant-picker-dropdown .ant-picker-date-panel .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-time-panel-cell-inner,
+.ant-input-number .ant-input-number-input {
+    font-family: var(--s-font-family-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 等宽字体工具类 */
+
+.fa-font-mono {
+    font-family: var(--s-font-family-mono);
+    font-size: var(--fa-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
 }
 
 html, body {

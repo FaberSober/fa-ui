@@ -41,7 +41,7 @@ export default function FaSortItem({
   disabled,
   onClick,
 }: FaSortItemProps) {
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: id, disabled });
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: id, disabled });
   const translateX = (transform?.x || 0) / scale;
   const translateY = (transform?.y || 0) / scale;
 
@@ -71,7 +71,7 @@ export default function FaSortItem({
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: useSortable 提供 role 和键盘属性，拖拽把手承接交互。
-    <div ref={setNodeRef} className={className} style={{ ...styleTrans, ...style }} onClick={onClick} {...(handle ? {} : listeners)} {...attributes}>
+    <div ref={setNodeRef} data-dragging={isDragging || undefined} className={className} style={{ ...styleTrans, ...style }} onClick={onClick} {...(handle ? {} : listeners)} {...attributes}>
       {children}
       {handle && (
         <div className="fa-drag-handle" style={handleStyle} {...listeners}>

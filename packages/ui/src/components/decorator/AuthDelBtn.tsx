@@ -1,29 +1,58 @@
-import React from 'react';
-import { ShiroPermissionContainer } from '@ui/components/auth';
-import { Popconfirm, Tooltip } from 'antd';
 import { DeleteOutlined } from '@ant-design/icons';
+import { ShiroPermissionContainer } from '@ui/components/auth';
+import { Button, Popconfirm } from 'antd';
+import { useRef, useState } from 'react';
+import './AuthDelBtn.css';
 
 export interface AuthDelBtnProps {
-  handleDelete: () => void;
+  /** 返回请求 Promise 时，按钮会等待请求结束。 */
+  handleDelete: () => unknown;
   permission?: string;
   showIcon?: boolean;
   text?: string;
   tooltip?: string;
+  disabled?: boolean;
 }
 
-/**
- * 删除确认按钮
- * @author xu.pengfei
- * @date 2022/12/5
- */
-export default function AuthDelBtn({ handleDelete, permission, showIcon = true, text = '删除', tooltip = '删除' }: AuthDelBtnProps) {
+/** 删除确认按钮。 */
+export default function AuthDelBtn({
+  handleDelete,
+  permission,
+  showIcon = true,
+  text = '删除',
+  disabled = false,
+}: AuthDelBtnProps) {
+  const [deleting, setDeleting] = useState(false);
+  const pending = useRef<Promise<unknown>>();
+
+  function confirmDelete() {
+    if (pending.current) return pending.current;
+    if (disabled) return;
+    setDeleting(true);
+    const request = Promise.resolve()
+      .then(handleDelete)
+      .finally(() => {
+        pending.current = undefined;
+        setDeleting(false);
+      });
+    pending.current = request;
+    return request;
+  }
+
   return (
     <ShiroPermissionContainer permission={permission}>
-      <Popconfirm title="确认删除?" onConfirm={() => handleDelete()} placement="topRight">
-        <a className="fa-link-btn" style={{ color: 'red' }}>
-          {showIcon && <DeleteOutlined /> }
-          {text}
-        </a>
+      <Popconfirm title="确认删除？" onConfirm={confirmDelete} placement="topRight" disabled={disabled || deleting}>
+        <Button
+          type="text"
+          danger
+          size="small"
+          className="fa-auth-del-btn"
+          disabled={disabled}
+          loading={deleting}
+          icon={showIcon && !deleting ? <DeleteOutlined /> : undefined}
+        >
+          {deleting ? '删除中' : text}
+        </Button>
       </Popconfirm>
     </ShiroPermissionContainer>
   );
