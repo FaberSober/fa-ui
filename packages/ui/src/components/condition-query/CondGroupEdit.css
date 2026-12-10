@@ -1,16 +1,73 @@
-.fa-condition-query-row {
+.fa-condition-query-group {
+  container-type: inline-size;
+  padding: 14px;
+  border: 1px solid var(--fa-query-border, currentColor);
+  border-radius: 8px;
+  background: var(--fa-query-surface);
+}
+
+.fa-condition-query-group-header {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--fa-query-muted);
+}
+
+.fa-condition-query-group-header > .ant-btn {
+  margin-inline-start: auto;
+}
+
+.fa-condition-query-modal .fa-condition-query-group-header .ant-segmented {
+  background: var(--fa-query-body);
+  border: 1px solid var(--fa-query-border);
+}
+
+.fa-condition-query-modal .fa-condition-query-group-header :is(.ant-segmented-item-selected, .ant-segmented-thumb) {
+  background: var(--fa-query-active);
+  color: var(--fa-query-active-text);
+}
+
+.fa-condition-query-row {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 106px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
-.fa-condition-query-row:has(> .ant-picker-range) {
-  flex-wrap: wrap;
-  align-items: center;
-  row-gap: 8px;
+.fa-condition-query-remove {
+  grid-column: 4;
 }
 
-.fa-condition-query-row > .ant-picker-range {
-  /* 为两个完整的等宽时间值、分隔符和日期图标预留空间。 */
-  flex: 1 1 424px;
+.fa-condition-query-value {
   min-width: 0;
+}
+
+.fa-condition-query-between {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: var(--fa-query-muted);
+}
+
+.fa-condition-query-group > .ant-btn-link {
+  color: var(--fa-query-accent);
+}
+
+@container (max-width: 700px) {
+  .fa-condition-query-row {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+  }
+
+  .fa-condition-query-remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .fa-condition-query-value {
+    grid-column: 1 / -1;
+  }
 }

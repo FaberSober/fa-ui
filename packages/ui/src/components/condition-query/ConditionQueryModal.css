@@ -1,0 +1,111 @@
+.fa-condition-query-modal .ant-modal-container {
+  padding: 0;
+  border: 1px solid var(--fa-query-border);
+  border-radius: 12px;
+}
+
+.fa-condition-query-modal .ant-modal-header {
+  margin: 0;
+  padding: 14px 96px 14px 12px;
+  border-bottom: 1px solid var(--fa-query-border);
+  border-radius: 12px 12px 0 0;
+}
+
+.fa-condition-query-title,
+.fa-condition-query-toolbar,
+.fa-condition-query-footer,
+.fa-condition-query-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fa-condition-query-title {
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.fa-condition-query-title > .anticon {
+  color: var(--fa-query-accent);
+}
+
+.fa-condition-query-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fa-query-accent-bg);
+  color: var(--fa-query-accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.fa-condition-query-modal .ant-modal-body {
+  padding: 12px;
+  background: var(--fa-query-body);
+}
+
+:where(:not(.fa-full-screen-modal-wrap)) > .fa-condition-query-modal .ant-modal-body {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.fa-condition-query-modal .ant-modal-body > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fa-condition-query-join {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--fa-query-muted);
+}
+
+.fa-condition-query-join::before,
+.fa-condition-query-join::after {
+  flex: 1;
+  border-top: 1px solid var(--fa-query-border);
+  content: '';
+}
+
+.fa-condition-query-join > span {
+  border: 1px solid var(--fa-query-border);
+  border-radius: 999px;
+  padding: 1px 10px;
+  background: var(--fa-query-body);
+}
+
+.fa-condition-query-toolbar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fa-condition-query-toolbar > .ant-btn {
+  margin-inline-end: auto;
+  color: var(--fa-query-accent);
+}
+
+.fa-condition-query-toolbar > .fa-condition-query-scene-name {
+  width: min(200px, 100%);
+}
+
+.fa-condition-query-modal .ant-modal-footer {
+  margin: 0;
+  padding: 12px;
+  border-top: 1px solid var(--fa-query-border);
+}
+
+.fa-condition-query-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.fa-condition-query-actions {
+  margin-inline-start: auto;
+}
+
+.fa-condition-query-actions > .ant-btn + .ant-btn {
+  margin-inline-start: 0;
+}

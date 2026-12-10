@@ -1,8 +1,8 @@
 import React from 'react';
 import ConditionQuery from '@ui/types/core/ConditionQuery';
-import { Button, Input, Radio, Select, Space } from 'antd';
+import { Button, Input, Segmented, Select } from 'antd';
 import { each, find, remove } from 'lodash';
-import { CloseCircleFilled, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
+import { CloseOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { BaseTableUtils, FaberTable } from '@ui/components/base-table';
 import { v4 as uuidv4 } from 'uuid';
 import {optionsToLabel} from "@ui/utils/utils";
@@ -10,6 +10,7 @@ import { needValue } from "@ui/components/condition-query/utils";
 import "./CondGroupEdit.css";
 
 export interface CondGroupEditProps<T> {
+  label?: string;
   condGroup: ConditionQuery.CondGroup;
   columns: FaberTable.ColumnsProp<T>[];
   onChange: (condGroup: ConditionQuery.CondGroup, triggerSave?: boolean) => void;
@@ -21,7 +22,7 @@ export interface CondGroupEditProps<T> {
  * @author xu.pengfei
  * @date 2022/7/15
  */
-export default function CondGroupEdit<T>({ condGroup, columns, onChange, onDelete }: CondGroupEditProps<T>) {
+export default function CondGroupEdit<T>({ label, condGroup, columns, onChange, onDelete }: CondGroupEditProps<T>) {
   /** 筛选字段变更 */
   function handleChangeKey(v: string, index: number) {
     const col: any = find(columns, (n) => BaseTableUtils.dataIndexToString(n.dataIndex) === v);
@@ -117,18 +118,23 @@ export default function CondGroupEdit<T>({ condGroup, columns, onChange, onDelet
   });
 
   return (
-    <div style={{ borderBottom: '1px dashed #ccc', marginBottom: 12 }}>
-      <Radio.Group
-        options={[
-          { label: '并', value: ConditionQuery.Type.AND },
-          { label: '或', value: ConditionQuery.Type.OR },
-        ]}
-        onChange={(e) => handleTypeChange(e.target.value)}
-        value={condGroup.type}
-        optionType="button"
-        buttonStyle="solid"
-        style={{ marginBottom: 12 }}
-      />
+    <section className="fa-condition-query-group" aria-label={label}>
+      <div className="fa-condition-query-group-header">
+        {label && <span>{label}</span>}
+        <Segmented
+          size="small"
+          aria-label={label ? `${label}逻辑关系` : '条件组逻辑关系'}
+          options={[
+            { label: '且 (AND)', value: ConditionQuery.Type.AND },
+            { label: '或 (OR)', value: ConditionQuery.Type.OR },
+          ]}
+          onChange={handleTypeChange}
+          value={condGroup.type}
+        />
+        <Button type="text" danger icon={<DeleteOutlined />} onClick={handleDelete}>
+          删除分组
+        </Button>
+      </div>
 
       <div>
         {condGroup.condList.map((cond, index) => {
@@ -149,7 +155,7 @@ export default function CondGroupEdit<T>({ condGroup, columns, onChange, onDelet
             <div key={id} className="fa-condition-query-row">
               {/* 筛选字段 */}
               <Select
-                style={{ width: 150, marginRight: 12, flexShrink: 0 }}
+                aria-label="筛选字段"
                 value={key}
                 onChange={(v) => handleChangeKey(v, index)}
                 placeholder="请选择筛选字段"
@@ -168,111 +174,110 @@ export default function CondGroupEdit<T>({ condGroup, columns, onChange, onDelet
               {/* 筛选操作符 */}
               <Select
                 options={options}
-                style={{ width: 100, marginRight: 12, flexShrink: 0 }}
+                aria-label="筛选操作符"
                 value={opr}
                 onChange={(v) => handleChangeOpt(v, index)}
               />
-              {/* 筛选值 */}
-              {/* 单值输入 */}
-              {(showValue && opr !== ConditionQuery.CondOpr.between) ? (
-                <>
-                  {/* 动态创建组件 */}
-                  {tcCondComponentElement && React.createElement(tcCondComponentElement, {
-                    index,
-                    value,
-                    onChange: (v:any, o:any) => {
-                      handleChangeValue(v, index, optionsToLabel(o))
-                    },
-                    style: { width: 400, marginRight: 12 },
-                    placeholder: '请输入筛选条件的值',
-                    mode: opr === ConditionQuery.CondOpr.in ? 'multiple' : undefined,
-                  })}
-                  {/* 指定组件 */}
-                  {tcCondComponent && (
-                    tcCondComponent({
-                      index,
-                      value,
-                      callback: (v, i, name) => handleChangeValue(v, i, name),
-                      style: { width: 400, marginRight: 12 },
-                      placeholder: '请输入筛选条件的值',
-                      mode: opr === ConditionQuery.CondOpr.in ? 'multiple' : undefined,
-                    })
-                  )}
-                  {/* 未指定组件，默认Input */}
-                  {tcCondComponent === undefined && tcCondComponentElement === undefined && (
-                    <Input
-                      style={{ width: 400, marginRight: 12 }}
-                      value={value}
-                      onChange={(e) => handleChangeValue(e.target.value, index)}
-                      placeholder={[ConditionQuery.CondOpr.in, ConditionQuery.CondOpr.notIn].includes(opr) ? '多个值用逗号分割' : '请输入筛选条件的值'}
-                    />
-                  )}
-                </>
-              ) : null}
-              {/* 双值输入 */}
-              {showValue && opr === ConditionQuery.CondOpr.between ? (
-                <>
-                  {/* 动态创建组件 */}
-                  {tcCondBetweenComponentElement && React.createElement(tcCondBetweenComponentElement, {
-                    index,
-                    value: [begin, end],
-                    onChange: (v:any, i:any, name:any) => {
-                      handleChangeBetweenValue(v[0], v[1], i, name);
-                    },
-                    style: { width: 400, marginRight: 12 },
-                  })}
-                  {/* 指定组件 */}
-                  {tcCondBetweenComponent && (
-                    tcCondBetweenComponent({
-                      index,
-                      value: [begin, end],
-                      callback: (v, i, name) => {
-                        handleChangeBetweenValue(v[0], v[1], i, name);
-                      },
-                      style: { width: 400, marginRight: 12 },
-                    })
-                  )}
-                  {/* 未指定组件，默认Input */}
-                  {tcCondBetweenComponent === undefined && tcCondBetweenComponentElement === undefined && (
+              {showValue && (
+                <div className="fa-condition-query-value">
+                  {/* 单值输入 */}
+                  {opr !== ConditionQuery.CondOpr.between ? (
                     <>
-                      <Input
-                        style={{ width: 175 }}
-                        value={begin}
-                        onChange={(e) => handleChangeBeginValue(e.target.value, index)}
-                        placeholder="起始值"
-                      />
-                      <span style={{ display: 'inline-block', width: 50, textAlign: 'center' }}>~</span>
-                      <Input
-                        style={{ width: 175, marginRight: 12 }}
-                        value={end}
-                        onChange={(e) => handleChangeEndValue(e.target.value, index)}
-                        placeholder="结束值"
-                      />
+                      {/* 动态创建组件 */}
+                      {tcCondComponentElement && React.createElement(tcCondComponentElement, {
+                        index,
+                        value,
+                        onChange: (v:any, o:any) => {
+                          handleChangeValue(v, index, optionsToLabel(o))
+                        },
+                        style: { width: '100%' },
+                        placeholder: '请输入筛选条件的值',
+                        mode: opr === ConditionQuery.CondOpr.in ? 'multiple' : undefined,
+                      })}
+                      {/* 指定组件 */}
+                      {tcCondComponent && (
+                        tcCondComponent({
+                          index,
+                          value,
+                          callback: (v, i, name) => handleChangeValue(v, i, name),
+                          style: { width: '100%' },
+                          placeholder: '请输入筛选条件的值',
+                          mode: opr === ConditionQuery.CondOpr.in ? 'multiple' : undefined,
+                        })
+                      )}
+                      {/* 未指定组件，默认Input */}
+                      {tcCondComponent === undefined && tcCondComponentElement === undefined && (
+                        <Input
+                          aria-label="筛选条件的值"
+                          value={value}
+                          onChange={(e) => handleChangeValue(e.target.value, index)}
+                          placeholder={[ConditionQuery.CondOpr.in, ConditionQuery.CondOpr.notIn].includes(opr) ? '多个值用逗号分割' : '请输入筛选条件的值'}
+                        />
+                      )}
                     </>
-                  )}
-                </>
-              ) : null}
+                  ) : null}
+                  {/* 双值输入 */}
+                  {opr === ConditionQuery.CondOpr.between ? (
+                    <>
+                      {/* 动态创建组件 */}
+                      {tcCondBetweenComponentElement && React.createElement(tcCondBetweenComponentElement, {
+                        index,
+                        value: [begin, end],
+                        onChange: (v:any, i:any, name:any) => {
+                          handleChangeBetweenValue(v[0], v[1], i, name);
+                        },
+                        style: { width: '100%' },
+                      })}
+                      {/* 指定组件 */}
+                      {tcCondBetweenComponent && (
+                        tcCondBetweenComponent({
+                          index,
+                          value: [begin, end],
+                          callback: (v, i, name) => {
+                            handleChangeBetweenValue(v[0], v[1], i, name);
+                          },
+                          style: { width: '100%' },
+                        })
+                      )}
+                      {/* 未指定组件，默认Input */}
+                      {tcCondBetweenComponent === undefined && tcCondBetweenComponentElement === undefined && (
+                        <div className="fa-condition-query-between">
+                          <Input
+                            aria-label="起始值"
+                            value={begin}
+                            onChange={(e) => handleChangeBeginValue(e.target.value, index)}
+                            placeholder="起始值"
+                          />
+                          <span aria-hidden="true">→</span>
+                          <Input
+                            aria-label="结束值"
+                            value={end}
+                            onChange={(e) => handleChangeEndValue(e.target.value, index)}
+                            placeholder="结束值"
+                          />
+                        </div>
+                      )}
+                    </>
+                  ) : null}
+                </div>
+              )}
               {/* 删除按钮 */}
               <Button
                 onClick={() => handleRemoveCond(cond.id)}
-                icon={<CloseCircleFilled />}
-                type="link"
-                style={{ color: '#999' }}
+                icon={<CloseOutlined />}
+                className="fa-condition-query-remove"
+                type="text"
+                aria-label="删除筛选条件"
+                title="删除筛选条件"
               />
             </div>
           );
         })}
       </div>
 
-      <Space style={{ marginBottom: 12 }}>
-        <a onClick={handleAddCondition}>
-          <PlusOutlined /> 添加筛选条件
-        </a>
-        <a onClick={handleDelete} style={{ color: '#F50' }}>
-          <DeleteOutlined />
-          删除分组
-        </a>
-      </Space>
-    </div>
+      <Button type="link" icon={<PlusOutlined />} onClick={handleAddCondition}>
+        添加筛选条件
+      </Button>
+    </section>
   );
 }

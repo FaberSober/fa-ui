@@ -1,17 +1,18 @@
-import React, { ReactNode, useState } from 'react';
+import React, { ReactNode, useRef, useState } from 'react';
 import { trim } from 'lodash';
 import { v4 as uuidv4 } from 'uuid';
-import { Checkbox, Divider, Input, message } from 'antd';
+import { Button, Checkbox, Divider, Input, message, theme } from 'antd';
 import { DragModal } from '@ui/components/base-modal';
 import ConditionQuery from '@ui/types/core/ConditionQuery';
-import {configApi, configSceneApi} from '@ui/services/base';
+import {configSceneApi} from '@ui/services/base';
 import { Admin } from '@ui/types';
 import { showResponse } from '@ui/utils/utils';
 import { FaberTable } from '@ui/components/base-table';
 import CondGroupShow from '@ui/components/condition-query/CondGroupShow';
 import CondGroupEdit from '@ui/components/condition-query/CondGroupEdit';
-import { PlusOutlined } from '@ant-design/icons';
+import { CheckOutlined, FilterOutlined, PlusCircleOutlined, UndoOutlined } from '@ant-design/icons';
 import { needValue } from "@ui/components/condition-query/utils";
+import "./ConditionQueryModal.css";
 
 export interface ConditionQueryModalProps<T> {
   showSuffix?: boolean;
@@ -62,8 +63,30 @@ export default function ConditionQueryModal<T>({
   const [defaultScene] = useState(false); // 是否设置为默认场景
   const [sceneName, setSceneName] = useState<string | undefined>(record?.name);
 
+  const { token } = theme.useToken();
+  const snapshot = useRef({ condGroupList, saveAsScene, sceneName });
+  const inEdit = record !== undefined;
+  const conditionCount = condGroupList.reduce((count, group) => count + group.condList.length, 0);
+
+  function handleOpen() {
+    snapshot.current = { condGroupList, saveAsScene, sceneName };
+    setOpen(true);
+  }
+
+  function handleCancel() {
+    if (loading) return;
+    setCondGroupList(snapshot.current.condGroupList);
+    setSaveAsScene(snapshot.current.saveAsScene);
+    setSceneName(snapshot.current.sceneName);
+    setOpen(false);
+  }
+
   /** 处理-增加item */
   async function handleSave() {
+    if (inEdit && conditionCount === 0) {
+      message.error('请添加至少一项筛选条件');
+      return;
+    }
     // 校验筛选条件
     for (let j = 0; j < condGroupList.length; j += 1) {
       const { condList } = condGroupList[j];
@@ -101,7 +124,7 @@ export default function ConditionQueryModal<T>({
     }
 
     // 判断是否保存为场景
-    if (condGroupList.length > 0 && saveAsScene) {
+    if (conditionCount > 0 && saveAsScene) {
       if (sceneName === undefined || trim(sceneName) === '') {
         message.error('请输入场景名称');
         return;
@@ -129,7 +152,7 @@ export default function ConditionQueryModal<T>({
     }
 
     if (onConditionChange) {
-      onConditionChange(condGroupList, saveAsScene);
+      onConditionChange(condGroupList, conditionCount > 0 && saveAsScene);
     }
     setOpen(false);
   }
@@ -155,11 +178,10 @@ export default function ConditionQueryModal<T>({
     setCondGroupList(condGroupList.filter((c) => c.id !== condGroup.id));
   }
 
-  const inEdit = record !== undefined;
   return (
     <span>
       <div style={{ display: 'flex', alignItems: 'center' }}>
-        <span onClick={() => setOpen(true)}>{children}</span>
+        <span onClick={handleOpen}>{children}</span>
         {/* 高级筛选结果展示 */}
         {showSuffix ? (
           <div style={{ display: 'flex', flexWrap: 'wrap' }}>
@@ -173,62 +195,94 @@ export default function ConditionQueryModal<T>({
         ) : null}
       </div>
       <DragModal
-        title="高级筛选"
+        className="fa-condition-query-modal"
+        title={
+          <div className="fa-condition-query-title">
+            <FilterOutlined />
+            <span>高级筛选</span>
+            <span className="fa-condition-query-count">
+              {condGroupList.length} 个条件组 · {conditionCount} 项条件
+            </span>
+          </div>
+        }
         open={open}
         onOk={handleSave}
         confirmLoading={loading}
-        onCancel={() => setOpen(false)}
-        width={820}
-        destroyOnHidden
+        onCancel={handleCancel}
+        width={848}
+        style={{
+          '--fa-query-surface': token.colorBgElevated,
+          '--fa-query-body': token.colorFillQuaternary,
+          '--fa-query-border': token.colorBorderSecondary,
+          '--fa-query-muted': token.colorTextSecondary,
+          '--fa-query-accent': token.colorPrimaryText,
+          '--fa-query-accent-bg': token.colorPrimaryBg,
+          '--fa-query-active': token.colorPrimary,
+          '--fa-query-active-text': token.colorTextLightSolid,
+        } as React.CSSProperties}
+        footer={(_, { OkBtn, CancelBtn }) => (
+          <div className="fa-condition-query-footer">
+            <Button
+              type="text"
+              icon={<UndoOutlined />}
+              disabled={loading || condGroupList.length === 0}
+              onClick={() => setCondGroupList([])}
+            >
+              清空条件
+            </Button>
+            <div className="fa-condition-query-actions">
+              <CancelBtn />
+              <OkBtn />
+            </div>
+          </div>
+        )}
+        okText={inEdit ? '保存场景' : `应用筛选 (${conditionCount})`}
+        okButtonProps={{ icon: <CheckOutlined /> }}
+        cancelText="取消"
+        cancelButtonProps={{ disabled: loading }}
       >
         <div>
-          {condGroupList.map((condGroup) => {
-            return (
+          {condGroupList.map((condGroup, index) => (
+            <React.Fragment key={condGroup.id}>
+              {index > 0 && (
+                <div className="fa-condition-query-join">
+                  <span>且 (AND)</span>
+                </div>
+              )}
               <CondGroupEdit
-                key={condGroup.id}
+                label={`条件组 ${index + 1}`}
                 condGroup={condGroup}
                 columns={columns}
                 onChange={handleCondGroupChange}
                 onDelete={() => handleDeleteCondGroup(condGroup)}
               />
-            );
-          })}
+            </React.Fragment>
+          ))}
 
-          <div style={{ marginBottom: 12 }}>
-            <a onClick={handleAddCondGroup}>
-              <PlusOutlined /> 添加条件分组
-            </a>
-          </div>
-          {/*<Alert type="info" description="1. IN查询用英文逗号(,)进行分隔查询；" style={{ marginTop: 8 }} />*/}
-
-          {/* 保存为场景 */}
-          <div style={{ display: 'flex', alignItems: 'center', height: 40, marginTop: 12 }}>
-            {!inEdit && (
-              <Checkbox
-                disabled={record !== undefined}
-                checked={saveAsScene}
-                onChange={(e) => setSaveAsScene(e.target.checked)}
-              >
-                保存为场景
-              </Checkbox>
-            )}
-            {saveAsScene || inEdit ? (
+          <div className="fa-condition-query-toolbar">
+            <Button type="dashed" icon={<PlusCircleOutlined />} onClick={handleAddCondGroup}>
+              添加条件分组
+            </Button>
+            {(inEdit || (saveAsScene && conditionCount > 0)) && (
               <Input
+                className="fa-condition-query-scene-name"
+                aria-label="场景名称"
                 value={sceneName}
                 onChange={(e) => setSceneName(e.target.value)}
-                style={{ width: 200 }}
                 placeholder="请输入场景名称"
                 maxLength={30}
               />
-            ) : null}
+            )}
+            {!inEdit && (
+              <Checkbox
+                checked={saveAsScene}
+                disabled={conditionCount === 0}
+                onChange={(e) => setSaveAsScene(e.target.checked)}
+              >
+                保存为常用筛选场景
+              </Checkbox>
+            )}
           </div>
-          {/*{(saveAsScene || inEdit) ? (*/}
-          {/*  <div style={{ marginTop: 12 }}>*/}
-          {/*    <Checkbox checked={defaultScene} onChange={e => setDefaultScene(e.target.checked)}>*/}
-          {/*      设置为默认*/}
-          {/*    </Checkbox>*/}
-          {/*  </div>*/}
-          {/*) : null}*/}
         </div>
       </DragModal>
     </span>

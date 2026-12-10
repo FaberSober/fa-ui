@@ -116,7 +116,7 @@ html {
 
     --fa-menu-item-height: 36px;
     --fa-table-header-height: 40px;
-    --fa-table-row-height: 40px;
+    --fa-table-row-height: 36px;
 
     /* ==================== 全局字体应用 ==================== */
     font-family: var(--s-font-family);

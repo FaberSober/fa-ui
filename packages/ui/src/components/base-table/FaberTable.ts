@@ -12,7 +12,7 @@ namespace FaberTable {
     index: number;
     value: any;
     callback: (value: string, index: number, name?: string) => void;
-    style: { width: 400; marginRight: 12 };
+    style: { width: string | number; marginRight?: number };
     placeholder: '请输入筛选条件的值';
     mode?: string | undefined;
   }
@@ -26,7 +26,7 @@ namespace FaberTable {
       index: number,
       name?: [beginName: string | undefined, endName: string | undefined],
     ) => void;
-    style: { width: 400; marginRight: 12 };
+    style: { width: string | number; marginRight?: number };
   }
 
   /**
