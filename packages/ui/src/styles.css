@@ -222,6 +222,49 @@ ul {
     width: 100%;
 }
 
+.ant-form-inline :is(.ant-input-affix-wrapper:has(> input.ant-input), input.ant-input:not(.ant-input-affix-wrapper > input)) {
+    min-height: var(--fa-inline-input-height, var(--ant-control-height, var(--fa-control-height)));
+}
+
+.ant-form-inline :is(.ant-input-affix-wrapper-sm, input.ant-input-sm) {
+    --fa-inline-input-height: var(--ant-control-height-sm, var(--fa-control-height-sm));
+}
+
+.ant-form-inline :is(.ant-input-affix-wrapper-lg, input.ant-input-lg) {
+    --fa-inline-input-height: var(--ant-control-height-lg, var(--fa-control-height-lg));
+}
+
+.ant-form-inline .ant-input-affix-wrapper:has(> input.ant-input) {
+    align-items: center;
+}
+
+.ant-form-inline input.ant-input {
+    line-height: normal;
+}
+
+:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn {
+    line-height: var(--fa-inline-btn-line-height, var(--ant-button-content-line-height, var(--fa-line-height)));
+}
+
+:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn-sm {
+    --fa-inline-btn-line-height: var(--ant-button-content-line-height-sm, var(--fa-line-height));
+}
+
+:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn-lg {
+    --fa-inline-btn-line-height: var(--ant-button-content-line-height-lg, var(--fa-line-height));
+}
+
+:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn > .ant-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+}
+
+/* 补偿中文字形相对行框的上偏，让文字与图标视觉对齐。 */
+:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn > span:not(.ant-btn-icon) {
+    translate: 0 0.065em;
+}
+
 .ant-input-number-group-wrapper {
     width: 100%;
 }

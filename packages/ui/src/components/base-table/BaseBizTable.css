@@ -23,7 +23,7 @@
   height: var(--fa-control-height-sm);
   padding-block: 0;
   gap: var(--fa-control-icon-gap);
-  font-size: var(--fa-font-size-xs);
+  font-size: var(--fa-control-font-size-sm, var(--fa-font-size-xs));
 }
 
 .fa-biz-table .fa-biz-table-actions .ant-btn-icon-only {

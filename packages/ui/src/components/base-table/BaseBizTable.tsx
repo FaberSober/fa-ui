@@ -171,7 +171,10 @@ export default function BaseBizTable<RecordType extends object = any>({
     const resizedColumns = parseColumns.map((column, index) => {
       const key = showRowNum && index === 0 ? null : dataIndexToString(column.dataIndex);
       const resizedWidth = key ? columnWidths[key] : undefined;
-      const sizedColumn = resizedWidth ? { ...column, width: resizedWidth } : column;
+      const width = resizedWidth ?? column.width;
+      const sizedColumn = column.minWidth === undefined
+        ? { ...column, width }
+        : { ...column, width: Math.max(width ?? column.minWidth, column.minWidth) };
       if (sizedColumn.tcType !== 'menu') return sizedColumn;
       return {
         ...sizedColumn,
@@ -194,12 +197,12 @@ export default function BaseBizTable<RecordType extends object = any>({
         onHeaderCell: (headerColumn: any, headerIndex?: number) => ({
           ...onHeaderCell?.(headerColumn, headerIndex),
           width: nextColumn.width,
-          onResize: resizeRight ? (nextWidth: number) => handleColumnResize(nextColumn.dataIndex, nextWidth) : undefined,
-          onResizeStop: (nextWidth: number) => handleColumnResizeStop(nextColumn.dataIndex, nextWidth),
+          onResize: resizeRight ? (nextWidth: number) => handleColumnResize(nextColumn.dataIndex, Math.max(nextWidth, nextColumn.minWidth ?? 0)) : undefined,
+          onResizeStop: (nextWidth: number) => handleColumnResizeStop(nextColumn.dataIndex, Math.max(nextWidth, nextColumn.minWidth ?? 0)),
           resizeLeft: resizeLeft ? {
             width: previousColumn.width,
-            onResize: (nextWidth: number) => handleColumnResize(previousColumn.dataIndex, nextWidth),
-            onResizeStop: (nextWidth: number) => handleColumnResizeStop(previousColumn.dataIndex, nextWidth),
+            onResize: (nextWidth: number) => handleColumnResize(previousColumn.dataIndex, Math.max(nextWidth, previousColumn.minWidth ?? 0)),
+            onResizeStop: (nextWidth: number) => handleColumnResizeStop(previousColumn.dataIndex, Math.max(nextWidth, previousColumn.minWidth ?? 0)),
           } : undefined,
         } as any),
       };

@@ -56,8 +56,8 @@ const columns = [
   { dataIndex: 'extra', width: 100, fixed: 'right', tcChecked: true },
 ];
 
-function render(props = {}, widths = {}) {
-  states = [undefined, undefined, widths];
+function render(props = {}, widths = {}, config) {
+  states = [config, undefined, widths];
   stateIndex = 0;
   refs = [];
   const tree = BaseBizTable({ biz: 'test', columns, showTopDiv: false, ...props });
@@ -112,4 +112,19 @@ assert.equal(typeof normal.columns[1].onHeaderCell(normal.columns[1]).onResize, 
 assert.equal(render({ showTableColConfigBtn: false }).columns[2].onHeaderCell, undefined);
 const rowNum = render({ showRowNum: true, columns: columns.slice(2) });
 assert.equal(rowNum.columns[1].onHeaderCell(rowNum.columns[1]).resizeLeft, undefined, 'does not resize the generated row number');
+
+const pendingActionsColumn = { ...columns[2], tcType: 'menu', width: 168, minWidth: 168 };
+const narrowConfig = [{ dataIndex: 'opr', width: 120 }];
+assert.equal(render({ columns: [pendingActionsColumn] }, {}, narrowConfig).columns[0].width, 168);
+const actionTable = render({ columns: [pendingActionsColumn] }, { opr: 100 }, narrowConfig);
+const actionColumn = actionTable.columns[0];
+assert.equal(actionColumn.width, 168, 'an old or locally resized width cannot clip pending actions');
+const actionHeader = actionColumn.onHeaderCell(actionColumn);
+refs[1].current = { updateColumnWidth: (...args) => saved.push(args) };
+actionHeader.onResize(110);
+actionHeader.onResizeStop(110);
+assert.equal(states[2].opr, 168);
+assert.deepEqual(saved.at(-1), ['opr', 168]);
+const widerActionTable = render({ columns: [pendingActionsColumn] }, {}, [{ dataIndex: 'opr', width: 200 }]);
+assert.equal(widerActionTable.columns[0].width, 200, 'preserves a wider saved operation column');
 console.log('Column resize: fixed boundary, callbacks, persistence, pointer capture, keyboard and minimum width checks passed');
