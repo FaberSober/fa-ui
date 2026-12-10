@@ -242,6 +242,10 @@ ul {
     line-height: normal;
 }
 
+.ant-form-inline .ant-picker-input > input {
+    translate: 0 1px;
+}
+
 :is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn {
     line-height: var(--fa-inline-btn-line-height, var(--ant-button-content-line-height, var(--fa-line-height)));
 }

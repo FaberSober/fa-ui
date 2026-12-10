@@ -1,5 +1,5 @@
 .fa-table-col-drawer {
-  --fa-col-gutter: 20px;
+  --fa-col-gutter: 12px;
   --fa-col-width: min(88px, 24vw);
   --fa-col-handle: 36px;
 }
