@@ -9,6 +9,7 @@ export interface AuthDelBtnProps {
   handleDelete: () => unknown;
   permission?: string;
   showIcon?: boolean;
+  confirmTitle?: string;
   text?: string;
   tooltip?: string;
   disabled?: boolean;
@@ -19,6 +20,7 @@ export default function AuthDelBtn({
   handleDelete,
   permission,
   showIcon = true,
+  confirmTitle = '确认删除？',
   text = '删除',
   disabled = false,
 }: AuthDelBtnProps) {
@@ -41,7 +43,7 @@ export default function AuthDelBtn({
 
   return (
     <ShiroPermissionContainer permission={permission}>
-      <Popconfirm title="确认删除？" onConfirm={confirmDelete} placement="topRight" disabled={disabled || deleting}>
+      <Popconfirm title={confirmTitle} onConfirm={confirmDelete} placement="topRight" disabled={disabled || deleting}>
         <Button
           type="text"
           danger

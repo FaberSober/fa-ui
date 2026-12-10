@@ -34,6 +34,7 @@ function resolveTableScrollValue<T extends number | string | true | undefined>(
 export default function BaseBizTable<RecordType extends object = any>({
   showTableColConfigBtn = true,
   columnConfigInToolbar = false,
+  scrollbarPosition,
   showComplexQuery = true,
   showCheckbox = true,
   showTopDiv = true,
@@ -273,16 +274,19 @@ export default function BaseBizTable<RecordType extends object = any>({
     }
   }
 
+  const bottomScrollbar = scrollbarPosition === 'bottom' && !props.virtual && !props.sticky && (
+    tableScrollConfig?.y ? tableScrollConfig.y.mode === 'auto' : scrollY === undefined && tableScroll?.y === undefined
+  );
   const resolvedTableScroll = (() => {
     const fallbackX = tableScroll?.x ?? scrollWidthX;
     const fallbackY = scrollY ?? tableScroll?.y ?? innerScrollY;
     if (!tableScrollConfig) {
-      return {...tableScroll, x: fallbackX, y: fallbackY};
+      return {...tableScroll, x: fallbackX, y: bottomScrollbar ? '100%' : fallbackY};
     }
 
     const {x: _tableScrollX, y: _tableScrollY, ...otherScroll} = tableScroll || {};
     const x = resolveTableScrollValue(tableScrollConfig.x, scrollWidthX, fallbackX);
-    const y = resolveTableScrollValue(tableScrollConfig.y, innerScrollY, fallbackY);
+    const y = bottomScrollbar ? '100%' : resolveTableScrollValue(tableScrollConfig.y, innerScrollY, fallbackY);
     return {
       ...otherScroll,
       ...(x !== undefined ? {x} : {}),
@@ -328,7 +332,7 @@ export default function BaseBizTable<RecordType extends object = any>({
             )}
             {/* 高级组合查询 */}
             {selectedRowKeys.length === 0 && (
-              <div className='fa-flex-row-center fa-flex-1' style={{padding: '0 8px', gap: 'var(--fa-control-gap)'}}>
+              <div className='fa-flex-row-center fa-flex-1 fa-biz-table-query' style={{gap: 'var(--fa-control-gap)'}}>
                 {showComplexQuery && (
                   <ComplexQuery
                     columns={columns}
@@ -389,7 +393,12 @@ export default function BaseBizTable<RecordType extends object = any>({
                 }
               },
             })}
-            className={['fa-biz-table', size === 'small' && 'fa-biz-table-compact', className].filter(Boolean).join(' ')}
+            className={[
+              'fa-biz-table',
+              size === 'small' && 'fa-biz-table-compact',
+              bottomScrollbar && 'fa-biz-table-scroll-bottom',
+              className,
+            ].filter(Boolean).join(' ')}
             size={size ?? 'small'}
             pagination={pagination === false ? false : { size: 'medium', ...pagination }}
             showSorterTooltip={false}

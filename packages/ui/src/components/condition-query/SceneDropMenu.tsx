@@ -125,7 +125,15 @@ const SceneDropMenu = React.forwardRef<HTMLElement, SceneDropMenuProps<any>>(fun
           if (open) void refreshConfigList();
         }}
       >
-        <Button loading={sceneLoading} icon={<DownOutlined />} type="text" className="fa-condition-query-button" style={{ paddingInline: 'var(--fa-condition-query-button-padding, 1px)' }}>{label}</Button>
+        <Button
+          loading={sceneLoading}
+          icon={<DownOutlined />}
+          type="text"
+          className="fa-condition-query-button fa-condition-query-scene"
+          style={{ paddingInline: 'var(--fa-condition-query-button-padding, 1px)' }}
+        >
+          {label}
+        </Button>
       </Dropdown>
       <SceneManageModal
         ref={manageModalRef}

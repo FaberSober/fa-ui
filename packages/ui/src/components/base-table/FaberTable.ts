@@ -103,6 +103,7 @@ namespace FaberTable {
   export interface BaseTableProps<RecordType extends object = any> extends BaseSimpleTableProps<RecordType> {
     showTableColConfigBtn?: boolean; // 是否展示自定义表格字段按钮
     columnConfigInToolbar?: boolean; // 将字段设置入口放在表格工具栏
+    scrollbarPosition?: 'bottom'; // 纵向高度为自动时，将横向滚动条放在表格区域底部
     showComplexQuery?: boolean; // 是否展示高级查询
     biz: string; // 业务模块：用于区分存储表格自定义配置的Key
     renderQuerySuffix?: () => ReactNode; // 自定义追加的查询条件后缀
