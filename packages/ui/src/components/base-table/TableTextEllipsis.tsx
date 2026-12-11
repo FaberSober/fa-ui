@@ -25,7 +25,15 @@ interface ExpandedText {
   text: string;
   top: number;
   left: number;
-  font: string;
+  fontFamily: string;
+  fontSize: string;
+  fontWeight: string;
+  fontStyle: string;
+  lineHeight: string;
+  fontVariantNumeric: string;
+  fontFeatureSettings: string;
+  fontVariationSettings: string;
+  letterSpacing: string;
   color: string;
 }
 
@@ -53,9 +61,9 @@ export function TableTextEllipsisProvider({ children }: { children: ReactNode })
       if (currentTarget.scrollWidth <= currentTarget.clientWidth) return;
 
       const { top, left } = currentTarget.getBoundingClientRect();
-      const { font, color } = window.getComputedStyle(currentTarget);
+      const { fontFamily, fontSize, fontWeight, fontStyle, lineHeight, color, fontVariantNumeric, fontFeatureSettings, fontVariationSettings, letterSpacing } = window.getComputedStyle(currentTarget);
       setExpanded((current) => current?.anchor === currentTarget ? current : {
-        anchor: currentTarget, text, top, left, font, color,
+        anchor: currentTarget, text, top, left, fontFamily, fontSize, fontWeight, fontStyle, lineHeight, color, fontVariantNumeric, fontFeatureSettings, fontVariationSettings, letterSpacing,
       });
     },
     onPointerLeave: ({ relatedTarget }) => {
@@ -104,7 +112,15 @@ export function TableTextEllipsisProvider({ children }: { children: ReactNode })
             if (!buttons && !hasTextSelection(overlayRef.current)) setExpanded(undefined);
           }}
           style={{
-            font: expanded.font,
+            fontFamily: expanded.fontFamily,
+            fontSize: expanded.fontSize,
+            fontWeight: expanded.fontWeight,
+            fontStyle: expanded.fontStyle,
+            lineHeight: expanded.lineHeight,
+            fontVariantNumeric: expanded.fontVariantNumeric,
+            fontFeatureSettings: expanded.fontFeatureSettings,
+            fontVariationSettings: expanded.fontVariationSettings,
+            letterSpacing: expanded.letterSpacing,
             color: expanded.color,
             paddingInline: expandedPaddingInline,
             paddingBlock: expandedPaddingBlock,
@@ -126,7 +142,7 @@ export function isTableEmptyValue(value: unknown) {
 
 export function TableEmptyValue() {
   const { tableEmptyDisplay } = useContext(TableTextEllipsisContext);
-  return tableEmptyDisplay === 'dash' ? <span className="fa-table-empty-value">—</span> : null;
+  return tableEmptyDisplay === 'dash' ? <span className="fa-table-empty-value">-</span> : null;
 }
 
 export function TableTextCell({ value, ellipsis }: { value: ReactNode; ellipsis?: boolean }) {

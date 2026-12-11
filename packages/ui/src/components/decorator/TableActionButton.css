@@ -33,6 +33,10 @@
   --fa-table-row-action-loading: #fff1f0;
 }
 
+[data-theme='dark'] .fa-table-row-action.ant-btn:not(.ant-btn-dangerous):not(.fa-table-row-action--neutral) {
+  --fa-table-row-action-text: #60a5fa;
+}
+
 [data-theme='dark'] .fa-table-row-action.ant-btn.ant-btn-dangerous {
   --fa-table-row-action-text: #ffb4ab;
   --fa-table-row-action-hover: #390f19;
