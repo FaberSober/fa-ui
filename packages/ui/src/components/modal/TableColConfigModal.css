@@ -153,7 +153,7 @@
 }
 
 .fa-table-col-list div[data-dragging='true']:has(> .fa-table-col-item) {
-  --fa-col-row-highlight: color-mix(in srgb, var(--fa-col-primary-text) 18%, var(--fa-col-surface));
+  --fa-col-row-highlight: var(--fa-col-row-drag-bg, color-mix(in srgb, var(--fa-col-primary-text) 18%, var(--fa-col-surface)));
   z-index: 1;
   border-radius: 4px;
   border-bottom-color: transparent;
@@ -170,16 +170,61 @@
 }
 
 [data-theme='dark'] .fa-table-col-drawer {
-  --fa-col-row-selected-bg: #1a233b;
+  --fa-col-row-selected-bg: #1b2333;
+  --fa-col-row-hover-bg: #222d42;
+  --fa-col-row-drag-bg: var(--fa-bg-selected);
+  --fa-col-input-bg: #13141c;
+  --fa-col-checkbox-border: #525866;
+  --fa-col-checkbox-checked-bg: #343946;
+  --fa-col-checkbox-hover-border: #7c8799;
+  --fa-col-checkbox-mark: #e5e7eb;
+  --fa-col-handle-color: #8892a3;
+  --fa-col-count-color: #93c5fd;
 }
 
-[data-theme='dark'] .fa-table-col-drawer .fa-table-col-list .ant-checkbox:is(.ant-checkbox-checked, .ant-checkbox-indeterminate):not(.ant-checkbox-disabled) {
-  background: #0d0e16;
-  border-color: #434655;
+[data-theme='dark'] .fa-table-col-list div:not([data-dragging='true']):has(> .fa-table-col-item) {
+  border-bottom-color: var(--fa-border-color);
 }
 
-[data-theme='dark'] .fa-table-col-drawer .fa-table-col-header .ant-checkbox-indeterminate:not(.ant-checkbox-disabled)::after {
-  background-color: #fff;
+@media (hover: hover) {
+  [data-theme='dark'] .fa-table-col-list div:not([data-dragging='true']):hover:has(> .fa-table-col-item) {
+    --fa-col-row-highlight: var(--fa-col-row-hover-bg);
+  }
+}
+
+[data-theme='dark'] .fa-table-col-drawer .fa-table-col-count {
+  color: var(--fa-col-count-color);
+  background: var(--fa-bg-selected);
+}
+
+[data-theme='dark'] .fa-table-col-drawer :is(.ant-input-outlined, .ant-select-outlined, .ant-input-number-outlined) {
+  --ant-color-bg-container: var(--fa-col-input-bg);
+  --ant-color-border: var(--fa-input-border-color);
+}
+
+[data-theme='dark'] .fa-table-col-drawer .fa-table-col-list .ant-checkbox:not(.ant-checkbox-disabled) {
+  --ant-color-bg-container: var(--fa-col-input-bg);
+  --ant-color-border: var(--fa-col-checkbox-border);
+  --ant-color-primary-border: var(--primary-color);
+
+  &:is(.ant-checkbox-checked, .ant-checkbox-indeterminate) {
+    background-color: var(--fa-col-checkbox-checked-bg);
+    border-color: var(--fa-col-checkbox-border);
+  }
+
+  &.ant-checkbox-checked::after {
+    border-color: var(--fa-col-checkbox-mark);
+  }
+
+  &.ant-checkbox-indeterminate::after {
+    background-color: var(--fa-col-checkbox-mark);
+  }
+}
+
+@media (hover: hover) {
+  [data-theme='dark'] .fa-table-col-drawer .fa-table-col-list .ant-checkbox-wrapper:hover .ant-checkbox:not(.ant-checkbox-disabled) {
+    border-color: var(--fa-col-checkbox-hover-border);
+  }
 }
 
 .fa-table-col-item {
@@ -231,7 +276,7 @@
   flex: 0 0 var(--fa-col-handle);
   height: var(--fa-col-handle-height);
   margin-inline-start: 8px;
-  color: var(--fa-col-text-secondary);
+  color: var(--fa-col-handle-color, var(--fa-col-text-secondary));
 }
 
 .fa-table-col-list .fa-drag-handle:hover {
@@ -244,7 +289,7 @@
   inset-inline: calc((var(--fa-col-handle) - var(--fa-col-handle-height)) / 2);
   z-index: -1;
   border-radius: 4px;
-  background: var(--fa-bg-color-hover);
+  background: var(--fa-col-row-hover-bg, var(--fa-bg-color-hover));
   pointer-events: none;
   content: '';
 }

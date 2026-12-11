@@ -467,7 +467,7 @@ function TableColConfigModalInner<T>(
           '--fa-col-border': token.colorBorderSecondary,
           '--fa-col-text-secondary': token.colorTextSecondary,
           '--fa-col-selected-bg': token.controlItemBgActive,
-          '--fa-col-surface': token.colorBgElevated,
+          '--fa-col-surface': `var(--fa-drawer-bg, ${token.colorBgElevated})`,
           '--fa-col-primary-text': token.colorPrimaryText,
           ...rootStyle,
         } as CSSProperties}

@@ -30,6 +30,7 @@ html {
     --fa-bg-tabs: #edf0f2;
     --fa-bg-list-controls: var(--fa-bg-color1);
     --fa-bg-elevated: #ffffff;
+    --fa-drawer-bg: var(--fa-bg-elevated);
     --fa-bg-table-header: #f0f3f7;
     --fa-table-header-bg: var(--fa-bg-table-header);
     --fa-table-header-color: var(--fa-text-color2);
@@ -156,6 +157,7 @@ html:not([data-theme='dark']) {
 html[data-theme='dark'] {
     --fa-link-color: var(--fa-color-info);
     --fa-table-header-color: var(--fa-subtitle-color);
+    --fa-drawer-bg: var(--fa-bg-color1);
 }
 
 body {
