@@ -1,8 +1,8 @@
 import { DeleteOutlined } from '@ant-design/icons';
 import { ShiroPermissionContainer } from '@ui/components/auth';
-import { Button, Popconfirm } from 'antd';
+import { Popconfirm } from 'antd';
 import { useRef, useState } from 'react';
-import './AuthDelBtn.css';
+import { TableActionButton } from './TableActionButton';
 
 export interface AuthDelBtnProps {
   /** 返回请求 Promise 时，按钮会等待请求结束。 */
@@ -44,17 +44,15 @@ export default function AuthDelBtn({
   return (
     <ShiroPermissionContainer permission={permission}>
       <Popconfirm title={confirmTitle} onConfirm={confirmDelete} placement="topRight" disabled={disabled || deleting}>
-        <Button
-          type="text"
+        <TableActionButton
           danger
-          size="small"
           className="fa-auth-del-btn"
           disabled={disabled}
           loading={deleting}
           icon={showIcon && !deleting ? <DeleteOutlined /> : undefined}
         >
           {deleting ? '删除中' : text}
-        </Button>
+        </TableActionButton>
       </Popconfirm>
     </ShiroPermissionContainer>
   );

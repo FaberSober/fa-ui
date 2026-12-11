@@ -1,0 +1,80 @@
+.fa-table-row-action.ant-btn {
+  --fa-table-row-action-text: var(--ant-color-primary-text, var(--primary-color));
+  --fa-table-row-action-hover: var(--ant-color-bg-text-hover, var(--fa-bg-color-hover));
+  --fa-table-row-action-active: var(--ant-color-bg-text-active, var(--fa-bg-color-hover));
+  --fa-table-row-action-loading: var(--fa-table-row-action-hover);
+
+  align-items: center;
+  justify-content: center;
+  height: var(--fa-control-height-sm);
+  padding-block: 0;
+  padding-inline: var(--fa-table-action-padding-inline, 4px);
+  font-size: var(--fa-control-font-size-sm, var(--fa-font-size-xs));
+  line-height: 1;
+  vertical-align: middle;
+  gap: 4px;
+  color: var(--fa-table-row-action-text);
+  box-shadow: none;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.fa-table-row-action.ant-btn.ant-btn-icon-only {
+  width: var(--fa-control-height-sm);
+}
+
+.fa-table-row-action--neutral.ant-btn {
+  --fa-table-row-action-text: var(--ant-color-text, var(--fa-text-color));
+}
+
+.fa-table-row-action.ant-btn.ant-btn-dangerous {
+  --fa-table-row-action-text: var(--ant-color-error-text, #a5222c);
+  --fa-table-row-action-hover: #fff1f0;
+  --fa-table-row-action-active: #ffd8d7;
+  --fa-table-row-action-loading: #fff1f0;
+}
+
+[data-theme='dark'] .fa-table-row-action.ant-btn.ant-btn-dangerous {
+  --fa-table-row-action-text: #ffb4ab;
+  --fa-table-row-action-hover: #390f19;
+  --fa-table-row-action-active: #530815;
+  --fa-table-row-action-loading: #2c111b;
+}
+
+.fa-table-row-action.ant-btn:not(:disabled):not(.ant-btn-loading):hover {
+  color: var(--fa-table-row-action-text);
+  background: var(--fa-table-row-action-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fa-table-row-action.ant-btn:not(:disabled):not(.ant-btn-loading):active {
+  color: var(--fa-table-row-action-text);
+  background: var(--fa-table-row-action-active);
+  transform: translateY(1px);
+}
+
+.fa-table-row-action.ant-btn:focus-visible {
+  outline: 2px solid var(--fa-table-row-action-text);
+  outline-offset: 2px;
+}
+
+.fa-table-row-action.ant-btn:disabled {
+  color: color-mix(in srgb, var(--fa-table-row-action-text) 48%, transparent);
+  background: transparent;
+}
+
+.fa-table-row-action.ant-btn.ant-btn-loading {
+  color: var(--fa-table-row-action-text);
+  background: var(--fa-table-row-action-loading);
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-table-row-action.ant-btn {
+    transition: none;
+  }
+
+  .fa-table-row-action.ant-btn:not(:disabled):not(.ant-btn-loading):active {
+    transform: none;
+  }
+}

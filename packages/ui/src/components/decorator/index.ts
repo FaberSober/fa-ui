@@ -6,3 +6,4 @@ import FaLink from './FaLink';
 import FaClickCopyLink from './FaClickCopyLink';
 
 export { AuthDelBtn, FaFullscreenBtn, FaHref, FaLabel, FaLink, FaClickCopyLink };
+export { TableActionButton, type TableActionButtonProps } from './TableActionButton';

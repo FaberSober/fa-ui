@@ -1,3 +1,4 @@
+import { TableActionButton } from '@ui/components/decorator/TableActionButton';
 import React, {useEffect, useRef, useState} from 'react';
 import {userApi} from "@ui/services/base";
 import {Admin} from "@ui/types";
@@ -112,30 +113,26 @@ export default function SelectedUserList({selectedUsers, onRemove}: SelectedUser
                 return (
                   <Tooltip title="该用户不可移除">
                     <span>
-                      <Button
+                      <TableActionButton
                         disabled
-                        type="text"
-                        size="small"
                         icon={<LockOutlined />}
                         aria-label={`用户${record.name || ''}不可移除`}
                       >
                         锁定
-                      </Button>
+                      </TableActionButton>
                     </span>
                   </Tooltip>
                 );
               }
               return (
                 <Space>
-                  <Button
+                  <TableActionButton
                     onClick={() => onRemove && onRemove(record)}
-                    type="dashed"
-                    size="small"
                     danger
                     aria-label={`删除用户${record.name || ''}`}
                   >
                     删除
-                  </Button>
+                  </TableActionButton>
                 </Space>
               );
             },
