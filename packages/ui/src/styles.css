@@ -28,6 +28,7 @@ html {
     --fa-bg-sidebar: #ffffff;
     --fa-bg-elevated: #ffffff;
     --fa-bg-table-header: #f8fafc;
+    --fa-table-header-bg: color-mix(in srgb, var(--fa-bg-color) 94%, var(--fa-text-color));
     --fa-bg-table-row: #ffffff;
     --fa-bg-table-hover: #f5f8ff;
 
