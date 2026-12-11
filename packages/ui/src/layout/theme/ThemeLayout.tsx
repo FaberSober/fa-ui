@@ -51,13 +51,15 @@ const ThemeConfig = {
     'fa-bg-menu': '#e8efff',
     'fa-bg-layout': '#f5f6fa',
     'fa-bg-header': '#ffffff',
-    'fa-bg-sidebar': '#ffffff',
+    'fa-bg-sidebar': '#f8fafc',
+    'fa-bg-tabs': '#eef1f5',
+    'fa-bg-list-controls': '#f5f7fa',
     'fa-bg-elevated': '#ffffff',
 
     // 表格背景
-    'fa-bg-table-header': '#f8fafc',
+    'fa-bg-table-header': '#f0f3f7',
     'fa-bg-table-row': '#ffffff',
-    'fa-bg-table-hover': '#f5f8ff',
+    'fa-bg-table-hover': '#f0f6ff',
 
     // 文字颜色
     'fa-text-color': '#1e293b',
@@ -76,10 +78,10 @@ const ThemeConfig = {
     'fa-color-info': '#2563eb',
 
     // 边框
-    'fa-border-color': '#e8ebf0',
+    'fa-border-color': '#e5e7eb',
     'fa-border-dark-color': '#d5dae3',
     'fa-border-darker-color': '#b8c0ce',
-    'separator-border': '#e8ebf0',
+    'separator-border': '#e5e7eb',
 
     // 阴影
     'fa-box-shadow':
@@ -119,6 +121,8 @@ const ThemeConfig = {
     'fa-bg-layout': '#0f1017',
     'fa-bg-header': '#0c0d14',
     'fa-bg-sidebar': '#101119',
+    'fa-bg-tabs': 'var(--fa-bg-color)',
+    'fa-bg-list-controls': 'color-mix(in srgb, var(--fa-bg-color) 97%, var(--fa-text-color))',
     'fa-bg-elevated': '#191a23',
 
     // 表格背景

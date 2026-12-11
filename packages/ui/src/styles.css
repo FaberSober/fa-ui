@@ -25,12 +25,14 @@ html {
     /* 新增：明确不同区域的背景色 */
     --fa-bg-layout: #f5f6fa;
     --fa-bg-header: #ffffff;
-    --fa-bg-sidebar: #ffffff;
+    --fa-bg-sidebar: #f8fafc;
+    --fa-bg-tabs: #eef1f5;
+    --fa-bg-list-controls: #f5f7fa;
     --fa-bg-elevated: #ffffff;
-    --fa-bg-table-header: #f8fafc;
-    --fa-table-header-bg: color-mix(in srgb, var(--fa-bg-color) 94%, var(--fa-text-color));
+    --fa-bg-table-header: #f0f3f7;
+    --fa-table-header-bg: var(--fa-bg-table-header);
     --fa-bg-table-row: #ffffff;
-    --fa-bg-table-hover: #f5f8ff;
+    --fa-bg-table-hover: #f0f6ff;
 
     /* ==================== 文字颜色 ==================== */
     --fa-text-color: #1e293b;
@@ -50,11 +52,11 @@ html {
     --fa-color-info: #2563eb;
 
     /* ==================== 边框颜色 ==================== */
-    --fa-border-color: #e8ebf0;
+    --fa-border-color: #e5e7eb;
     --fa-border-dark-color: #d5dae3;
     --fa-border-darker-color: #b8c0ce;
 
-    --separator-border: #e8ebf0;
+    --separator-border: #e5e7eb;
     --focus-border: var(--primary-color);
 
     /* ==================== 圆角 ==================== */
@@ -135,6 +137,10 @@ html {
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme='dark'] {
+    --fa-table-header-bg: color-mix(in srgb, var(--fa-bg-color) 94%, var(--fa-text-color));
 }
 
 body {

@@ -1,5 +1,5 @@
 .fa-table-row-action.ant-btn {
-  --fa-table-row-action-text: var(--ant-color-primary-text, var(--primary-color));
+  --fa-table-row-action-text: var(--fa-color-info, #2563eb);
   --fa-table-row-action-hover: var(--ant-color-bg-text-hover, var(--fa-bg-color-hover));
   --fa-table-row-action-active: var(--ant-color-bg-text-active, var(--fa-bg-color-hover));
   --fa-table-row-action-loading: var(--fa-table-row-action-hover);
@@ -27,18 +27,14 @@
 }
 
 .fa-table-row-action.ant-btn.ant-btn-dangerous {
-  --fa-table-row-action-text: var(--ant-color-error-text, #a5222c);
+  --fa-table-row-action-text: var(--fa-color-error, #dc2626);
   --fa-table-row-action-hover: #fff1f0;
   --fa-table-row-action-active: #ffd8d7;
   --fa-table-row-action-loading: #fff1f0;
 }
 
-[data-theme='dark'] .fa-table-row-action.ant-btn:not(.ant-btn-dangerous):not(.fa-table-row-action--neutral) {
-  --fa-table-row-action-text: #60a5fa;
-}
-
 [data-theme='dark'] .fa-table-row-action.ant-btn.ant-btn-dangerous {
-  --fa-table-row-action-text: #ffb4ab;
+  --fa-table-row-action-text: #f08080;
   --fa-table-row-action-hover: #390f19;
   --fa-table-row-action-active: #530815;
   --fa-table-row-action-loading: #2c111b;

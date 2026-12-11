@@ -25,7 +25,7 @@
   padding-block: 4px;
   padding-inline: var(--fa-system-list-inset) var(--fa-control-padding-inline);
   border-bottom: 1px solid var(--fa-border-color);
-  background: color-mix(in srgb, var(--fa-bg-color) 97%, var(--fa-text-color));
+  background: var(--fa-bg-list-controls);
 
   h5.ant-typography {
     margin: 0;
@@ -124,7 +124,7 @@
 
 .fa-system-list-footer {
   border-top: 1px solid var(--fa-border-color);
-  background: color-mix(in srgb, var(--fa-bg-color) 97%, var(--fa-text-color));
+  background: var(--fa-bg-list-controls);
 
   .ant-pagination {
     margin: 0;

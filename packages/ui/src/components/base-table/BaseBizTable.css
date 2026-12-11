@@ -186,7 +186,7 @@
     min-height: var(--fa-query-area-height); /* 与侧栏底部折叠栏对齐。 */
     padding: 4px var(--fa-control-padding-inline);
     border-top: 1px solid var(--fa-border-color);
-    background: color-mix(in srgb, var(--fa-bg-color) 97%, var(--fa-text-color));
+    background: var(--fa-bg-list-controls);
   }
 }
 
