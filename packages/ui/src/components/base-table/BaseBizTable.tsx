@@ -10,6 +10,7 @@ import type { TableRowSelection } from 'antd/es/table/interface';
 import TableColConfigModal, { type TableColConfigModalRef } from '../modal/TableColConfigModal';
 import { FaFlexRestLayout } from "@ui/components/base-layout";
 import ResizableHeaderCell, { DEFAULT_COLUMN_WIDTH } from './ResizableHeaderCell';
+import { isTableEmptyValue, TableEmptyValue } from './TableTextEllipsis';
 import './BaseBizTable.css';
 
 function resolveTableScrollValue<T extends number | string | true | undefined>(
@@ -176,7 +177,10 @@ export default function BaseBizTable<RecordType extends object = any>({
       const sizedColumn = column.minWidth === undefined
         ? { ...column, width }
         : { ...column, width: Math.max(width ?? column.minWidth, column.minWidth) };
-      if (sizedColumn.tcType !== 'menu') return sizedColumn;
+      if (sizedColumn.tcType !== 'menu') {
+        if (sizedColumn.render || !key) return sizedColumn;
+        return { ...sizedColumn, render: (value: any) => isTableEmptyValue(value) ? <TableEmptyValue /> : value };
+      }
       return {
         ...sizedColumn,
         className: [sizedColumn.className, 'fa-biz-table-actions'].filter(Boolean).join(' '),

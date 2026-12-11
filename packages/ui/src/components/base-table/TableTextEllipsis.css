@@ -29,3 +29,7 @@
   user-select: text;
   white-space: pre-wrap;
 }
+
+.fa-table-empty-value {
+  color: var(--fa-subtitle-color, var(--ant-color-text-tertiary, #6b7280));
+}

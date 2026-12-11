@@ -4,10 +4,14 @@ import { createPortal } from 'react-dom';
 import './TableTextEllipsis.css';
 
 export const DEFAULT_TABLE_TEXT_ELLIPSIS = true;
+export const DEFAULT_TABLE_EMPTY_DISPLAY = 'dash';
+export type TableEmptyDisplay = 'dash' | 'blank';
 
 export const TableTextEllipsisContext = createContext({
   tableTextEllipsis: DEFAULT_TABLE_TEXT_ELLIPSIS,
   setTableTextEllipsis: (_enabled: boolean) => {},
+  tableEmptyDisplay: DEFAULT_TABLE_EMPTY_DISPLAY as TableEmptyDisplay,
+  setTableEmptyDisplay: (_display: TableEmptyDisplay) => {},
 });
 
 type TextTriggerProps = Pick<ComponentPropsWithoutRef<'span'>, 'onPointerEnter' | 'onPointerLeave'>;
@@ -116,9 +120,19 @@ export function TableTextEllipsisProvider({ children }: { children: ReactNode })
   );
 }
 
+export function isTableEmptyValue(value: unknown) {
+  return value == null || (typeof value === 'string' && value.trim() === '');
+}
+
+export function TableEmptyValue() {
+  const { tableEmptyDisplay } = useContext(TableTextEllipsisContext);
+  return tableEmptyDisplay === 'dash' ? <span className="fa-table-empty-value">—</span> : null;
+}
+
 export function TableTextCell({ value, ellipsis }: { value: ReactNode; ellipsis?: boolean }) {
   const { tableTextEllipsis } = useContext(TableTextEllipsisContext);
   const bindHint = useContext(TableTextHintContext);
+  if (isTableEmptyValue(value)) return <TableEmptyValue />;
   if (typeof value !== 'string' && typeof value !== 'number') return value;
 
   return (ellipsis ?? tableTextEllipsis) ? (

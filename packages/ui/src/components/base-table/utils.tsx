@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
 import {getDateStr, optionsToLabel, toLine, tryToFixed} from '@ui/utils/utils';
 import { Badge } from 'antd';
-import { TableTextCell } from './TableTextEllipsis';
+import { isTableEmptyValue, TableEmptyValue, TableTextCell } from './TableTextEllipsis';
 import { find, isBoolean, isEmpty, isNil, trim } from 'lodash';
 import {
   renderDatePicker,
@@ -215,7 +215,7 @@ export function genNumSorterColumn(
     sortOrder: getSortOrder(sorter, dataIndex),
     tcChecked,
     width,
-    render: (val: any) => tryToFixed(val, fixNum),
+    render: (val: any) => isTableEmptyValue(val) ? <TableEmptyValue /> : tryToFixed(val, fixNum),
   } as FaberTable.ColumnsProp<any>;
 }
 
@@ -237,7 +237,9 @@ export function genBoolSorterColumn(
   return {
     title,
     dataIndex,
-    render: (val: any) => (val ? <Badge status="success" text="是" /> : <Badge status="default" text="否" />),
+    render: (val: any) => isTableEmptyValue(val)
+      ? <TableEmptyValue />
+      : <Badge status={val ? 'success' : 'default'} text={val ? '是' : '否'} />,
     sorter: !sorter ? sorter : true,
     sortOrder: getSortOrder(sorter, dataIndex),
     tcChecked,
