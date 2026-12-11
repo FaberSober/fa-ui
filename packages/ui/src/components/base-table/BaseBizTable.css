@@ -14,6 +14,14 @@
   padding: 5px var(--fa-table-cell-padding-inline, var(--fa-control-padding-inline));
 }
 
+:is(.fa-biz-table, .fa-system-list-table) .ant-table-thead > tr > th {
+  font-weight: 500;
+}
+
+:is(.fa-biz-table, .fa-system-list-table) th:not([aria-sort]) .ant-table-column-sorter {
+  display: none;
+}
+
 .fa-biz-table .ant-table-tbody > tr.ant-table-row > td.ant-table-cell {
   height: var(--fa-table-row-height);
   padding: 5px var(--fa-table-cell-padding-inline, var(--fa-control-padding-inline));
@@ -148,16 +156,11 @@
 
   .ant-table-thead > tr > th {
     font-size: var(--fa-control-font-size);
-    font-weight: 600;
   }
 
   .ant-table .ant-table-container :is(.ant-table-thead, .ant-table-tbody) > tr > .ant-table-selection-column {
     padding-inline-start: var(--fa-system-list-inset);
     text-align: start;
-  }
-
-  .ant-table-column-sorter {
-    opacity: 0.65;
   }
 
   &.fa-biz-table .ant-table-tbody > tr.ant-table-row > td.fa-biz-table-actions:has(.fa-table-row-action) {
