@@ -32,6 +32,8 @@ html {
     --fa-bg-elevated: #ffffff;
     --fa-bg-table-header: #f0f3f7;
     --fa-table-header-bg: var(--fa-bg-table-header);
+    --fa-table-header-color: var(--fa-text-color2);
+    --fa-table-header-font-weight: 500;
     --fa-bg-table-row: #ffffff;
     --fa-bg-table-hover: #f0f6ff;
 
@@ -153,6 +155,7 @@ html:not([data-theme='dark']) {
 
 html[data-theme='dark'] {
     --fa-link-color: var(--fa-color-info);
+    --fa-table-header-color: var(--fa-subtitle-color);
 }
 
 body {

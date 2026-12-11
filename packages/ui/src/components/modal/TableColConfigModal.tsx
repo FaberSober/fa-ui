@@ -385,6 +385,7 @@ function TableColConfigModalInner<T>(
 
   /** 保存配置 */
   function handleSave() {
+    if (!canApply) return;
     persistItems(items, scrollConfigRef.current, {close: true, notifyParent: true, showMessage: true});
   }
 
@@ -414,6 +415,20 @@ function TableColConfigModalInner<T>(
   const hasFixedColumns = columns.some((column) => column.fixed);
 
   const configurableItems = items.filter((item) => item.tcType !== 'menu');
+  const savedItems = (config ? parseItemsSorted(columns, config.data.columns) : columns).filter((item) => item.tcType !== 'menu');
+  const hasColumnChanges = configurableItems.length !== savedItems.length || configurableItems.some((item, index) => {
+    const savedItem = savedItems[index];
+    return dataIndexToString(item.dataIndex) !== dataIndexToString(savedItem.dataIndex)
+      || isColumnChecked(item) !== isColumnChecked(savedItem)
+      || (item.width || undefined) !== (savedItem.width || undefined);
+  });
+  const savedScrollConfig = normalizeScrollConfig(config?.data.scroll, initialScrollConfig);
+  const hasScrollChanges = (['x', 'y'] as const).some((axis) => {
+    const draft = scrollConfig[axis];
+    const saved = savedScrollConfig[axis];
+    return draft?.mode !== saved?.mode || (draft?.mode === 'fixed' && draft.value !== saved?.value);
+  });
+  const canApply = scrollConfigValid && (hasColumnChanges || hasScrollChanges);
   const selectedCount = configurableItems.filter(isColumnChecked).length;
   const keyword = search.trim().toLowerCase();
   const visibleItems = configurableItems.filter((item) => {
@@ -451,7 +466,6 @@ function TableColConfigModalInner<T>(
         rootStyle={{
           '--fa-col-border': token.colorBorderSecondary,
           '--fa-col-text-secondary': token.colorTextSecondary,
-          '--fa-col-heading-bg': token.colorFillQuaternary,
           '--fa-col-selected-bg': token.controlItemBgActive,
           '--fa-col-surface': token.colorBgElevated,
           '--fa-col-primary-text': token.colorPrimaryText,
@@ -464,7 +478,7 @@ function TableColConfigModalInner<T>(
             </Button>
             <Space>
               <Button onClick={handleClose}>取消</Button>
-              <Button type="primary" onClick={handleSave} loading={loading} disabled={!scrollConfigValid}>
+              <Button type="primary" onClick={handleSave} loading={loading} disabled={!canApply}>
                 应用更新
               </Button>
             </Space>

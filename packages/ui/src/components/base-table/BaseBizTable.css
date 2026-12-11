@@ -15,7 +15,7 @@
 }
 
 :is(.fa-biz-table, .fa-system-list-table) .ant-table-thead > tr > th {
-  font-weight: 500;
+  font-weight: var(--fa-table-header-font-weight);
 }
 
 :is(.fa-biz-table, .fa-system-list-table) th:not([aria-sort]) .ant-table-column-sorter {

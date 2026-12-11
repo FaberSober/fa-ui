@@ -11,9 +11,11 @@
 .fa-table-col-drawer .ant-drawer-footer {
   box-sizing: border-box;
   display: grid;
+  flex-shrink: 0;
   align-content: center;
   min-height: 44px;
   padding: 4px var(--fa-col-gutter);
+  border-top: 1px solid var(--fa-border-dark-color);
 }
 
 .fa-table-col-drawer .ant-drawer-body {
@@ -55,17 +57,26 @@
 }
 
 .fa-table-col-scroll-config {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 8px;
+}
+
+.fa-table-col-scroll-config > .ant-alert {
+  flex: 0 0 100%;
 }
 
 .fa-table-col-section-title {
   color: var(--fa-col-text-secondary);
   font-weight: 600;
+  line-height: var(--fa-control-height-sm, 24px);
 }
 
 .fa-table-col-axes {
   display: grid;
+  flex: 1 1 296px;
+  min-width: 0;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr));
   gap: 8px;
 }
@@ -110,10 +121,15 @@
   min-height: 34px;
   padding-inline: var(--fa-col-gutter);
   border-bottom: 1px solid var(--fa-col-border);
-  background: linear-gradient(var(--fa-col-heading-bg), var(--fa-col-heading-bg)), var(--fa-col-surface);
-  color: var(--fa-col-text-secondary);
+  background: var(--fa-table-header-bg);
+  color: var(--fa-table-header-color);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: var(--fa-table-header-font-weight);
+}
+
+.fa-table-col-header .ant-checkbox-wrapper {
+  color: inherit;
+  font: inherit;
 }
 
 .fa-table-col-header > span {
@@ -133,6 +149,7 @@
 
 .fa-table-col-list div:has(> .fa-table-col-item.is-selected) {
   --fa-col-row-highlight: var(--fa-col-row-selected-bg, var(--fa-col-selected-bg));
+  border-bottom-color: var(--fa-border-dark-color);
 }
 
 .fa-table-col-list div[data-dragging='true']:has(> .fa-table-col-item) {
@@ -146,6 +163,10 @@
 .fa-table-col-list div[data-dragging='true']:has(> .fa-table-col-item) > .fa-drag-handle {
   color: var(--fa-col-primary-text);
   cursor: grabbing;
+}
+
+[data-theme='light'] .fa-table-col-drawer {
+  --fa-col-row-selected-bg: #f5f9ff;
 }
 
 [data-theme='dark'] .fa-table-col-drawer {
@@ -203,11 +224,29 @@
 }
 
 .fa-table-col-list .fa-drag-handle {
+  --fa-col-handle-height: 26px;
+
+  position: relative;
+  isolation: isolate;
   flex: 0 0 var(--fa-col-handle);
-  height: 26px;
+  height: var(--fa-col-handle-height);
   margin-inline-start: 8px;
-  border-radius: 4px;
   color: var(--fa-col-text-secondary);
+}
+
+.fa-table-col-list .fa-drag-handle:hover {
+  background-color: transparent;
+}
+
+.fa-table-col-list .fa-drag-handle:hover::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc((var(--fa-col-handle) - var(--fa-col-handle-height)) / 2);
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--fa-bg-color-hover);
+  pointer-events: none;
+  content: '';
 }
 
 .fa-table-col-footer {
