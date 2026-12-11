@@ -1,0 +1,5 @@
+.fa-export-excel-button.ant-btn:not(.ant-btn-sm, .ant-btn-lg) {
+  height: var(--fa-control-height, 28px);
+  font-size: var(--fa-control-font-size, 13px);
+  padding-inline: var(--fa-export-button-padding-inline, 10px);
+}
