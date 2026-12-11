@@ -446,7 +446,8 @@ function TableColConfigModalInner<T>(
         size="min(500px, 100vw)"
         closable={{placement: 'end'}}
         destroyOnHidden
-        rootClassName={['fa-table-col-drawer fa-ant-drawer-body0', rootClassName].filter(Boolean).join(' ')}
+        styles={{ body: { padding: 0 } }}
+        rootClassName={['fa-table-col-drawer', rootClassName].filter(Boolean).join(' ')}
         rootStyle={{
           '--fa-col-border': token.colorBorderSecondary,
           '--fa-col-text-secondary': token.colorTextSecondary,

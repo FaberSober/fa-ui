@@ -1,0 +1,89 @@
+.fa-tree-table {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.fa-tree-table-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: var(--fa-tree-table-columns);
+  align-items: center;
+  column-gap: 8px;
+  min-width: var(--fa-tree-table-min-width);
+  min-height: var(--fa-table-row-height);
+  padding-inline: var(--fa-tree-table-inset) 16px;
+  border-bottom: 1px solid var(--fa-tree-table-border);
+  color: var(--fa-subtitle-color);
+  font-size: var(--fa-font-size-sm);
+  font-weight: 600;
+  background: var(--fa-tree-table-bg);
+}
+
+.fa-tree-table-head > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fa-tree-table-head > span:last-child {
+  text-align: end;
+}
+
+.fa-tree-table .ant-tree-switcher {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fa-tree-table .ant-tree-switcher::before {
+  content: none;
+}
+
+.fa-tree-table .ant-tree-switcher > .fa-tree-table-switcher-icon {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--fa-tree-table-switcher-size, 20px);
+  height: var(--fa-tree-table-switcher-size, 20px);
+  border: 1px solid var(--fa-border-color);
+  border-radius: 6px;
+  color: var(--fa-subtitle-color);
+  background: var(--fa-tree-table-bg);
+  font-size: 10px;
+  line-height: 1;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+
+  svg {
+    display: block;
+  }
+}
+
+.fa-tree-table .ant-tree-switcher:hover > .fa-tree-table-switcher-icon {
+  color: var(--fa-text-color);
+  border-color: color-mix(in srgb, var(--fa-border-color) 75%, var(--fa-subtitle-color));
+  background-color: var(--fa-bg-color-hover);
+}
+
+.fa-tree-table-branch::before {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--fa-tree-table-branch-offset);
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  border-inline-start: 1px solid var(--fa-border-color);
+  border-bottom: 1px solid var(--fa-border-color);
+  border-end-start-radius: 4px;
+  pointer-events: none;
+  content: '';
+}

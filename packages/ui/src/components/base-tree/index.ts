@@ -1,3 +1,4 @@
+import './TreeTable.css';
 import BaseTree, { BaseTreeContext, BaseTreeContextProps, BaseTreeProp } from './BaseTree';
 
 export { BaseTree, BaseTreeContext };

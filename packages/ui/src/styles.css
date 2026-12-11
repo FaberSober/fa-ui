@@ -123,7 +123,6 @@ html {
     --fa-tab-item-height: 28px;
     --fa-table-toolbar-height: 40px;
     --fa-query-area-height: 44px;
-    --fa-table-header-height: 36px;
     --fa-table-row-height: 36px;
     --fa-table-row-height-compact: 32px;
 
@@ -205,10 +204,6 @@ ul {
     margin: 0;
 }
 
-.ant-modal-content {
-    padding: 12px !important;
-}
-
 /* .ant-card-body {
     padding: 12px !important;
 } */
@@ -281,22 +276,8 @@ ul {
     font-weight: 600;
 }
 
-.ant-drawer-header {
-    padding: 11px 12px !important;
-}
-
 .ant-drawer-body {
-    padding: 12px !important;
     position: relative;
-}
-
-.fa-ant-drawer-body0 .ant-drawer-body {
-  padding: 0 !important;
-  position: relative;
-}
-
-.ant-pagination {
-    margin: 8px !important;
 }
 
 .ant-descriptions-item-label, .ant-descriptions-item-content {
@@ -1050,12 +1031,12 @@ ul {
 }
 
 .fa-text-same-width-only {
-  font-family: 'Consolas', 'Monaco', 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace; /* 优先使用系统内置等宽字体 */
+  font-family: var(--s-font-family-mono);
 }
 
 /* 等宽字体 */
 .fa-text-same-width {
-  font-family: 'Consolas', 'Monaco', 'Bitstream Vera Sans Mono', 'Courier New', Courier, monospace; /* 优先使用系统内置等宽字体 */
+  font-family: var(--s-font-family-mono);
   text-align: justify;         /* 分散对齐 */
   text-align-last: justify;    /* 最后一行也分散对齐 */
   word-spacing: -0.25em;       /* 微调单词间距（西文适用） */
@@ -1089,13 +1070,6 @@ ul {
 }
 
 .fa-spin-full .ant-spin-nested-loading, .fa-spin-full .ant-spin-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.fa-spin-full .ant-spin-nested-loading .ant-spin-container {
   width: 100%;
   height: 100%;
   display: flex;
@@ -1292,7 +1266,7 @@ ul {
   padding: 2px;
 }
 
-.fa-table-p4 td, .fa-table th {
+.fa-table-p4 td, .fa-table-p4 th {
   padding: 4px 6px;
 }
 

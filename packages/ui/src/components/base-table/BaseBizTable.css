@@ -10,7 +10,7 @@
 
 /* Override Ant Design's size-specific header padding while allowing selection column overrides. */
 .fa-biz-table.ant-table-wrapper .ant-table .ant-table-thead > :where(tr) > .ant-table-cell {
-  height: var(--fa-table-header-height);
+  height: var(--fa-table-row-height);
   padding: 5px var(--fa-table-cell-padding-inline, var(--fa-control-padding-inline));
 }
 
@@ -19,6 +19,7 @@
   padding: 5px var(--fa-table-cell-padding-inline, var(--fa-control-padding-inline));
 }
 
+.fa-biz-table.fa-biz-table-compact.ant-table-wrapper .ant-table .ant-table-thead > :where(tr) > .ant-table-cell,
 .fa-biz-table.fa-biz-table-compact .ant-table-tbody > tr.ant-table-row > td.ant-table-cell {
   height: var(--fa-table-row-height-compact);
   padding-block: 3px;
@@ -60,8 +61,8 @@
   min-height: 0;
 }
 
-.fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table,
-.fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container {
+:is(.fa-biz-table-scroll-bottom, .fa-system-list-native-table) > .ant-spin > .ant-spin-container > .ant-table,
+:is(.fa-biz-table-scroll-bottom, .fa-system-list-native-table) > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -69,16 +70,19 @@
 }
 
 .fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table-pagination.ant-pagination {
-  margin-block-start: 0 !important;
+  margin-block-start: 0;
 }
 
-.fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container > .ant-table-header {
+:is(.fa-biz-table-scroll-bottom, .fa-system-list-native-table) > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container > .ant-table-header {
   flex: none;
 }
 
-.fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container > .ant-table-body {
+:is(.fa-biz-table-scroll-bottom, .fa-system-list-native-table) > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container > .ant-table-body {
   flex: 1;
   min-height: 0;
+}
+
+.fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container > .ant-table-body {
   /* 表头按原生竖向滚动槽补偿宽度，空表同样保留滚动槽。 */
   overflow-y: scroll !important;
   scrollbar-width: thin;
@@ -117,5 +121,71 @@
 
   .fa-biz-table-scroll-bottom > .ant-spin > .ant-spin-container > .ant-table > .ant-table-container > .ant-table-body::-webkit-scrollbar-thumb:active {
     background-color: var(--fa-table-scrollbar-active);
+  }
+}
+
+.fa-system-list-table {
+  height: 100%;
+
+  > .ant-spin,
+  > .ant-spin > .ant-spin-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .ant-table {
+    flex: none;
+  }
+
+  .ant-table-thead > tr > th {
+    font-size: var(--fa-control-font-size);
+    font-weight: 600;
+  }
+
+  .ant-table .ant-table-container :is(.ant-table-thead, .ant-table-tbody) > tr > .ant-table-selection-column {
+    padding-inline-start: var(--fa-system-list-inset);
+    text-align: start;
+  }
+
+  .ant-table-column-sorter {
+    opacity: 0.65;
+  }
+
+  &.fa-biz-table .ant-table-tbody > tr.ant-table-row > td.fa-biz-table-actions:has(.fa-table-row-action) {
+    /* Keep the action text aligned with the header while preserving button padding. */
+    padding-inline-start: max(0px, calc(
+      var(--fa-table-cell-padding-inline, var(--fa-control-padding-inline))
+      - var(--fa-table-action-padding-inline, 4px)
+      - var(--ant-btn-border-width, 1px)
+    ));
+    white-space: nowrap;
+  }
+
+  td.fa-system-list-number {
+    font-family: var(--s-font-family-mono);
+    font-size: var(--fa-control-font-size);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ant-spin-container > .ant-table-pagination.ant-pagination {
+    flex: none;
+    margin: auto 0 0;
+    min-height: var(--fa-query-area-height); /* 与侧栏底部折叠栏对齐。 */
+    padding: 4px var(--fa-control-padding-inline);
+    border-top: 1px solid var(--fa-border-color);
+    background: color-mix(in srgb, var(--fa-bg-color) 97%, var(--fa-text-color));
+  }
+}
+
+:is(.fa-system-list-table, .fa-system-list-footer) {
+  .ant-pagination-total-text {
+    font-size: var(--fa-biz-table-total-font-size);
+
+    a {
+      margin-inline: 4px;
+      color: inherit;
+    }
   }
 }

@@ -54,7 +54,6 @@ const BaseDrawer = React.forwardRef<HTMLElement, BaseDrawerProps>(function BaseD
           resizable={{
             onResize: (newSize) => setSize(newSize),
           }}
-          className="fa-ant-drawer-body0"
           mask={{ enabled: true, blur: false }}
           {...props}
           styles={(info) => {
@@ -62,6 +61,7 @@ const BaseDrawer = React.forwardRef<HTMLElement, BaseDrawerProps>(function BaseD
 
             return {
               ...resolvedStyles,
+              body: { padding: 0, ...resolvedStyles?.body },
               dragger: {
                 ...resolvedStyles?.dragger,
                 zIndex: DRAWER_DRAGGER_Z_INDEX,

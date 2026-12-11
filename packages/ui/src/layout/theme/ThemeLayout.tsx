@@ -181,6 +181,7 @@ export default function ThemeLayout({ children, colorPrimary, initThemeDark, ove
 
     // calculate primary color variants - use chroma-js
     const colorPrimary = chroma(effectiveColor);
+    rootDom.setProperty('--fa-on-primary-color', chroma.contrast(colorPrimary, 'white') >= 4.5 ? '#fff' : '#000');
     if (effectiveDark) {
       rootDom.setProperty('--primary-color-dark100', colorPrimary.brighten(0.5).hex());
       rootDom.setProperty('--primary-color-dark200', colorPrimary.brighten(1.0).hex());
