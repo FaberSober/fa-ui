@@ -44,6 +44,11 @@
   width: var(--fa-control-height-sm);
 }
 
+.fa-biz-table.ant-table-wrapper .ant-table .ant-table-thead > :where(tr) > .fa-biz-table-actions,
+.fa-biz-table .ant-table-tbody > tr.ant-table-row > td.fa-biz-table-actions {
+  padding-inline-end: 4px;
+}
+
 [data-theme='dark'] .fa-biz-table.ant-table-wrapper:not(.ant-table-wrapper-rtl) .ant-table-cell-fix-start-shadow-show::after {
   box-shadow: inset 6px 0 5px -4px color-mix(in srgb, var(--fa-subtitle-color, #a1a5b5) 22%, transparent);
 }

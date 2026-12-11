@@ -1,12 +1,13 @@
 html {
     /* ==================== 品牌色 ==================== */
     --primary-color: #2563eb;
+    --fa-primary-selection-bg: var(--fa-bg-selected);
     --primary-dark: #1e40af;
     --primary-hover: #3b82f6;
 
     /* ==================== 背景色 ==================== */
     --fa-bg-color: #ffffff;
-    --fa-bg-color1: #f8fafc;
+    --fa-bg-color1: #f5f7fa;
     --fa-bg-color2: #f1f5f9;
 
     --fa-bg-color-hover: #f1f5f9;
@@ -18,7 +19,7 @@ html {
     --fa-bg-grey3: #e2e8f0;
     --fa-bg-grey-darker: #e2e8f0;
 
-    --fa-bg-selected: #e8efff;
+    --fa-bg-selected: #eff6ff;
     --fa-bg-menu: #e8efff;
     --fa-hover-bg: #f1f5f9;
 
@@ -26,8 +27,8 @@ html {
     --fa-bg-layout: #f5f6fa;
     --fa-bg-header: #ffffff;
     --fa-bg-sidebar: #f8fafc;
-    --fa-bg-tabs: #eef1f5;
-    --fa-bg-list-controls: #f5f7fa;
+    --fa-bg-tabs: #edf0f2;
+    --fa-bg-list-controls: var(--fa-bg-color1);
     --fa-bg-elevated: #ffffff;
     --fa-bg-table-header: #f0f3f7;
     --fa-table-header-bg: var(--fa-bg-table-header);
@@ -35,7 +36,7 @@ html {
     --fa-bg-table-hover: #f0f6ff;
 
     /* ==================== 文字颜色 ==================== */
-    --fa-text-color: #1e293b;
+    --fa-text-color: #1f2937;
     --fa-text-color2: #475569;
     --fa-text-color-hover: #0f172a;
     --fa-text-color-highlight: #ffffff;
@@ -44,15 +45,21 @@ html {
     --fa-text-color-light100: #64748b;
     --fa-text-color-disable: #94a3b8;
     --fa-subtitle-color: #64748b;
+    --fa-text-placeholder-color: #737b89;
+    --fa-table-empty-text-color: #9ca3af;
 
     /* ==================== 语义颜色 ==================== */
-    --fa-color-success: #16a34a;
-    --fa-color-warning: #d97706;
+    --fa-color-success: #15803d;
+    --fa-color-warning: #b45309;
     --fa-color-error: #dc2626;
     --fa-color-info: #2563eb;
+    --fa-color-info-emphasis: #1d4ed8;
+    --fa-link-color: var(--primary-color);
 
     /* ==================== 边框颜色 ==================== */
     --fa-border-color: #e5e7eb;
+    --fa-input-border-color: #cbd5e1;
+    --fa-checkbox-border-color: #818c9d;
     --fa-border-dark-color: #d5dae3;
     --fa-border-darker-color: #b8c0ce;
 
@@ -139,8 +146,13 @@ html {
     -moz-osx-font-smoothing: grayscale;
 }
 
+html:not([data-theme='dark']) {
+    --fa-bg-nav-selected: #dbeafe;
+    --fa-bg-side-menu-hover: #edf2f7;
+}
+
 html[data-theme='dark'] {
-    --fa-table-header-bg: color-mix(in srgb, var(--fa-bg-color) 94%, var(--fa-text-color));
+    --fa-link-color: var(--fa-color-info);
 }
 
 body {
@@ -204,7 +216,7 @@ html {
 }
 
 a {
-    color: var(--primary-color);
+    color: var(--fa-link-color);
 }
 
 ul {

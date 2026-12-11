@@ -117,9 +117,7 @@ export default function SelectedUserList({selectedUsers, onRemove}: SelectedUser
                         disabled
                         icon={<LockOutlined />}
                         aria-label={`用户${record.name || ''}不可移除`}
-                      >
-                        锁定
-                      </TableActionButton>
+                      />
                     </span>
                   </Tooltip>
                 );
@@ -136,7 +134,7 @@ export default function SelectedUserList({selectedUsers, onRemove}: SelectedUser
                 </Space>
               );
             },
-            width: 90,
+            width: 40,
           },
         ]}
         dataSource={array}

@@ -46,8 +46,8 @@
 [data-theme='dark'] .fa-system-list-query {
   .ant-input-outlined:not(.ant-input-disabled, [disabled]),
   .ant-select-outlined:not(.ant-select-disabled) {
-    --ant-color-border: var(--fa-border-darker-color);
-    --ant-color-text-placeholder: var(--fa-subtitle-color);
+    --ant-color-border: var(--fa-input-border-color);
+    --ant-color-text-placeholder: var(--fa-text-placeholder-color);
   }
 }
 

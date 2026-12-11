@@ -31,9 +31,5 @@
 }
 
 .fa-table-empty-value {
-  color: #9ca3af;
-}
-
-[data-theme='dark'] .fa-table-empty-value {
-  color: #626674;
+  color: var(--fa-table-empty-text-color);
 }
