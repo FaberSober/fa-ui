@@ -1,0 +1,129 @@
+import { theme } from 'antd';
+import { type ComponentPropsWithoutRef, createContext, type ReactNode, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import './TableTextEllipsis.css';
+
+export const DEFAULT_TABLE_TEXT_ELLIPSIS = true;
+
+export const TableTextEllipsisContext = createContext({
+  tableTextEllipsis: DEFAULT_TABLE_TEXT_ELLIPSIS,
+  setTableTextEllipsis: (_enabled: boolean) => {},
+});
+
+type TextTriggerProps = Pick<ComponentPropsWithoutRef<'span'>, 'onPointerEnter' | 'onPointerLeave'>;
+
+const TableTextHintContext = createContext<(text: string) => TextTriggerProps>(() => ({}));
+const expandedPaddingInline = 8;
+const expandedPaddingBlock = 2;
+
+interface ExpandedText {
+  anchor: HTMLSpanElement;
+  text: string;
+  top: number;
+  left: number;
+  font: string;
+  color: string;
+}
+
+function hasTextSelection(element: HTMLElement | null) {
+  const selection = window.getSelection();
+  return Boolean(selection && !selection.isCollapsed && element?.contains(selection.anchorNode));
+}
+
+export function TableTextEllipsisProvider({ children }: { children: ReactNode }) {
+  const { tableTextEllipsis } = useContext(TableTextEllipsisContext);
+  const { token } = theme.useToken();
+  const [expanded, setExpanded] = useState<ExpandedText>();
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const anchor = expanded?.anchor;
+
+  useLayoutEffect(() => {
+    if (!anchor) return;
+    anchor.classList.add('fa-table-text-ellipsis-active');
+    return () => anchor.classList.remove('fa-table-text-ellipsis-active');
+  }, [anchor]);
+
+  const bindHint = useMemo(() => (text: string): TextTriggerProps => ({
+    onPointerEnter: ({ currentTarget, pointerType }) => {
+      if (pointerType === 'touch' || hasTextSelection(overlayRef.current)) return;
+      if (currentTarget.scrollWidth <= currentTarget.clientWidth) return;
+
+      const { top, left } = currentTarget.getBoundingClientRect();
+      const { font, color } = window.getComputedStyle(currentTarget);
+      setExpanded((current) => current?.anchor === currentTarget ? current : {
+        anchor: currentTarget, text, top, left, font, color,
+      });
+    },
+    onPointerLeave: ({ relatedTarget }) => {
+      if (relatedTarget instanceof Node && overlayRef.current?.contains(relatedTarget)) return;
+      if (!hasTextSelection(overlayRef.current)) setExpanded(undefined);
+    },
+  }), []);
+
+  useEffect(() => {
+    const hide = () => setExpanded(undefined);
+    const hideOnOutsideClick = ({ target }: PointerEvent) => {
+      if (target instanceof Node && overlayRef.current?.contains(target)) return;
+      hide();
+    };
+    const hideOnEscape = ({ key }: KeyboardEvent) => {
+      if (key === 'Escape') hide();
+    };
+
+    hide();
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    window.addEventListener('pointerdown', hideOnOutsideClick, true);
+    window.addEventListener('keydown', hideOnEscape);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+      window.removeEventListener('pointerdown', hideOnOutsideClick, true);
+      window.removeEventListener('keydown', hideOnEscape);
+    };
+  }, [tableTextEllipsis]);
+
+  return (
+    <TableTextHintContext.Provider value={bindHint}>
+      {children}
+      {expanded && createPortal(
+        <div
+          className="fa-table-text-expanded"
+          ref={(element) => {
+            overlayRef.current = element;
+            if (!element) return;
+            const { width, height } = element.getBoundingClientRect();
+            element.style.left = `${Math.max(4, Math.min(expanded.left - expandedPaddingInline, window.innerWidth - width - 4))}px`;
+            element.style.top = `${Math.max(4, Math.min(expanded.top - expandedPaddingBlock, window.innerHeight - height - 4))}px`;
+          }}
+          onPointerLeave={({ buttons }) => {
+            if (!buttons && !hasTextSelection(overlayRef.current)) setExpanded(undefined);
+          }}
+          style={{
+            font: expanded.font,
+            color: expanded.color,
+            paddingInline: expandedPaddingInline,
+            paddingBlock: expandedPaddingBlock,
+            backgroundColor: token.colorBgElevated,
+            boxShadow: token.boxShadowTertiary,
+          }}
+        >
+          {expanded.text}
+        </div>,
+        document.body,
+      )}
+    </TableTextHintContext.Provider>
+  );
+}
+
+export function TableTextCell({ value, ellipsis }: { value: ReactNode; ellipsis?: boolean }) {
+  const { tableTextEllipsis } = useContext(TableTextEllipsisContext);
+  const bindHint = useContext(TableTextHintContext);
+  if (typeof value !== 'string' && typeof value !== 'number') return value;
+
+  return (ellipsis ?? tableTextEllipsis) ? (
+    <span className="fa-table-text-ellipsis" {...bindHint(String(value))}>{value}</span>
+  ) : (
+    <span className="fa-table-text-wrap">{value}</span>
+  );
+}

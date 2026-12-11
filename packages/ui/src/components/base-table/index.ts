@@ -4,3 +4,5 @@ import type FaberTable from './FaberTable'; // typescript目前无法使用这�
 
 export { BaseBizTable, BaseTableUtils };
 export type { FaberTable };
+export { CursorFollowCard, type CursorFollowTriggerProps, useCursorFollowCard } from './CursorFollowCard';
+export { DEFAULT_TABLE_TEXT_ELLIPSIS, TableTextEllipsisContext, TableTextEllipsisProvider } from './TableTextEllipsis';

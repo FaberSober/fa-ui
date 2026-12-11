@@ -1,0 +1,47 @@
+.popoverTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.popoverTitle .badge {
+  margin-inline-end: 0;
+}
+
+.popover {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 1030;
+  pointer-events: none;
+  box-sizing: border-box;
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: transform 75ms ease-out;
+  will-change: transform;
+}
+
+.popover dl {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.popover dl > div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.popover dt {
+  opacity: 0.7;
+}
+
+.popover dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

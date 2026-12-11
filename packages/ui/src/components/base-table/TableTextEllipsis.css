@@ -1,0 +1,31 @@
+.fa-table-text-ellipsis {
+  display: block;
+  contain: inline-size;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fa-table-text-wrap {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.fa-table-text-ellipsis-active {
+  color: transparent;
+}
+
+.fa-table-text-expanded {
+  position: fixed;
+  z-index: 1070;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 8px);
+  max-height: calc(100vh - 8px);
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: text;
+  overflow-wrap: anywhere;
+  user-select: text;
+  white-space: pre-wrap;
+}

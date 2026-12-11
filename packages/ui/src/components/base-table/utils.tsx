@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
 import {getDateStr, optionsToLabel, toLine, tryToFixed} from '@ui/utils/utils';
-import { Badge, Tooltip } from 'antd';
+import { Badge } from 'antd';
+import { TableTextCell } from './TableTextEllipsis';
 import { find, isBoolean, isEmpty, isNil, trim } from 'lodash';
 import {
   renderDatePicker,
@@ -157,6 +158,7 @@ export function genSimpleSorterColumn(
   sorter: boolean | Fa.Sorter,
   tcChecked = true,
   tcConditionHide = false,
+  ellipsis?: boolean,
 ): FaberTable.ColumnsProp<any> {
   return {
     title,
@@ -165,6 +167,7 @@ export function genSimpleSorterColumn(
     sortOrder: !sorter ? null : getSortOrder(sorter, dataIndex),
     tcChecked,
     tcConditionHide,
+    render: (value) => <TableTextCell value={value} ellipsis={ellipsis} />,
     width,
   } as FaberTable.ColumnsProp<any>;
 }
@@ -183,21 +186,9 @@ export function genEllipsisSorterColumn(
   width: number | undefined,
   sorter: boolean | Fa.Sorter,
   tcChecked = true,
+  ellipsis?: boolean,
 ): FaberTable.ColumnsProp<any> {
-  return {
-    title,
-    dataIndex,
-    sorter: !sorter ? sorter : true,
-    sortOrder: getSortOrder(sorter, dataIndex),
-    tcChecked,
-    width,
-    ellipsis: true,
-    render: (v) => (
-      <Tooltip placement="topLeft" title={<div className="fa-break-word">{v}</div>}>
-        {v}
-      </Tooltip>
-    ),
-  } as FaberTable.ColumnsProp<any>;
+  return genSimpleSorterColumn(title, dataIndex, width, sorter, tcChecked, false, ellipsis);
 }
 
 /**
