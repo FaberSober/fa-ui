@@ -43,6 +43,14 @@
   }
 }
 
+[data-theme='dark'] .fa-system-list-query {
+  .ant-input-outlined:not(.ant-input-disabled, [disabled]),
+  .ant-select-outlined:not(.ant-select-disabled) {
+    --ant-color-border: var(--fa-border-darker-color);
+    --ant-color-text-placeholder: var(--fa-text-color-light100);
+  }
+}
+
 .fa-system-list > div > .fa-full-content > .fa-biz-table-toolbar {
   padding-block: 0;
   padding-inline: var(--fa-system-list-inset) 12px;

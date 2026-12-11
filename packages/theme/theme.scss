@@ -1,4 +1,13 @@
 @use "sass:map";
+
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 // 所有主题样式
 $bg-color: (
   light: #fff,
