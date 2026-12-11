@@ -242,27 +242,27 @@ ul {
     translate: 0 1px;
 }
 
-:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn {
+.ant-btn {
     line-height: var(--fa-inline-btn-line-height, var(--ant-button-content-line-height, var(--fa-line-height)));
 }
 
-:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn-sm {
+.ant-btn-sm {
     --fa-inline-btn-line-height: var(--ant-button-content-line-height-sm, var(--fa-line-height));
 }
 
-:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn-lg {
+.ant-btn-lg {
     --fa-inline-btn-line-height: var(--ant-button-content-line-height-lg, var(--fa-line-height));
 }
 
-:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn > .ant-btn-icon {
+.ant-btn > .ant-btn-icon {
     display: inline-flex;
     align-items: center;
     line-height: 0;
 }
 
-/* 补偿中文字形相对行框的上偏，让文字与图标视觉对齐。 */
-:is(.ant-form-inline, .fa-biz-table-toolbar) .ant-btn > span:not(.ant-btn-icon) {
-    translate: 0 0.065em;
+/* 补偿中文字形相对行框的上偏（约 0.5px），让文字与图标视觉对齐。 */
+.ant-btn > span:not(.ant-btn-icon) {
+    translate: 0 0.04em;
 }
 
 .ant-input-number-group-wrapper {
