@@ -203,7 +203,12 @@ export default function ThemeLayout({ children, colorPrimary, initThemeDark, ove
 
     // calculate primary color variants - use chroma-js
     const colorPrimary = chroma(effectiveColor);
-    rootDom.setProperty('--fa-on-primary-color', chroma.contrast(colorPrimary, 'white') >= 4.5 ? '#fff' : '#000');
+    const useDarkSolidPalette = effectiveDark && effectiveColor.toLowerCase() === DARK_PRIMARY_COLOR;
+    const solidColor = useDarkSolidPalette ? DEFAULT_PRIMARY_COLOR : effectiveColor;
+    rootDom.setProperty('--fa-primary-solid-bg', solidColor);
+    rootDom.setProperty('--fa-primary-solid-hover-bg', useDarkSolidPalette ? ThemeConfig.light['primary-dark'] : '');
+    rootDom.setProperty('--fa-primary-solid-active-bg', useDarkSolidPalette ? '#1e3a8a' : '');
+    rootDom.setProperty('--fa-on-primary-color', chroma.contrast(solidColor, 'white') >= 4.5 ? '#fff' : '#000');
     if (effectiveDark) {
       rootDom.setProperty('--primary-color-dark100', colorPrimary.brighten(0.5).hex());
       rootDom.setProperty('--primary-color-dark200', colorPrimary.brighten(1.0).hex());
