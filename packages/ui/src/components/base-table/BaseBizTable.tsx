@@ -316,7 +316,7 @@ export default function BaseBizTable<RecordType extends object = any>({
       <div className="fa-flex-column fa-full-content" style={{ minHeight: 0, minWidth: 0, overflow: 'hidden' }}>
         {showTopDiv && (
           <div className='fa-flex-row-center fa-biz-table-toolbar'>
-            {topBtns}
+            {topBtns && <div className="fa-biz-table-actions-group">{topBtns}</div>}
             {/* 多选删除 */}
             {selectedRowKeys.length > 0 && (
               <div className='fa-flex-row-center' style={{padding: '0 8px', gap: 'var(--fa-control-gap)', lineHeight: '32px'}}>

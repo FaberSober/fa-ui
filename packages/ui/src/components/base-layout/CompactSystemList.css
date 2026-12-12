@@ -101,7 +101,7 @@
 .fa-system-list > div > .fa-full-content > .fa-biz-table-toolbar {
   flex-wrap: wrap;
 
-  > .ant-space {
+  > .fa-biz-table-actions-group {
     padding-block: 4px;
   }
 }

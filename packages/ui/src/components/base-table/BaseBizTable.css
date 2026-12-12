@@ -4,6 +4,19 @@
   font-size: var(--fa-control-font-size);
 }
 
+.fa-biz-table-actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fa-control-gap);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fa-biz-table-actions-group:empty {
+  display: none;
+}
+
 .fa-biz-table-query {
   padding-inline: 8px;
 }
@@ -174,6 +187,10 @@
   .ant-table .ant-table-container :is(.ant-table-thead, .ant-table-tbody) > tr > .ant-table-selection-column {
     padding-inline-start: var(--fa-system-list-inset);
     text-align: start;
+  }
+
+  .ant-table .ant-table-container :is(.ant-table-thead > tr:first-child, .ant-table-tbody > tr.ant-table-row):not(:has(> .ant-table-selection-column)) > .ant-table-cell:first-child {
+    padding-inline-start: var(--fa-system-list-inset, var(--fa-table-cell-padding-inline, var(--fa-control-padding-inline)));
   }
 
   &.fa-biz-table .ant-table-tbody > tr.ant-table-row > td.fa-biz-table-actions:has(.fa-table-row-action) {
