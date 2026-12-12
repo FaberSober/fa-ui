@@ -91,8 +91,7 @@ export default function BaseCascader<RecordType extends object = any, KeyType = 
 
   function setValuePath(v: any) {
     if (isNil(v)) {
-      setInnerValue([])
-      handleChange([], [])
+      setInnerValue([]);
       return;
     }
 
