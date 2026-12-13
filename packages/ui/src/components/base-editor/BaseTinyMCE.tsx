@@ -85,7 +85,7 @@ const BaseTinyMCE = React.forwardRef<HTMLElement, BaseTinyMCEProps>(function Bas
       <Editor
         apiKey="xxx"
         style={{ margin: -10, padding: 10 }}
-        tinymceScriptSrc="/plugins/tinymce/v6.2.0/tinymce.min.js"
+        tinymceScriptSrc="/plugins/tinymce/v6.8.6/tinymce.min.js"
         onInit={(_: any, editor: any) => {
           console.log('BaseTinyMCE#onInit')
           editorRef.current = editor;
@@ -118,11 +118,9 @@ const BaseTinyMCE = React.forwardRef<HTMLElement, BaseTinyMCEProps>(function Bas
             'insertdatetime',
             'media',
             'table',
-            'code',
             'help',
             'wordcount',
             'emoticons',
-            'paste',
             'save'
           ],
           toolbar: 'blocks fontsize lineheight fontfamily blockquote bold italic forecolor bullist numlist table link image media charmap emoticons codesample code fullscreen help',
@@ -136,6 +134,7 @@ const BaseTinyMCE = React.forwardRef<HTMLElement, BaseTinyMCEProps>(function Bas
           paste_webkit_styles: "all",
           paste_merge_formats: true,
           branding: false, //tiny技术支持信息是否显示
+          promotion: false, //隐藏升级促销按钮
           // 代码片段-语言类型
           codesample_languages: [
             { text: 'Bash', value: 'bash' },
