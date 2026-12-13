@@ -37,7 +37,6 @@ export default defineConfig({
         'react/jsx-runtime',
         'antd',
         '@ant-design/icons',
-        '@tinymce/tinymce-react',
         // 确保将 package.json 中的所有 peerDependencies 都列在这里
         // /@ant-design\/icons/,
         // /@tinymce\/tinymce-react/,

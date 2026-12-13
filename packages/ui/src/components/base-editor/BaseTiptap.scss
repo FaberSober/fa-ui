@@ -8,6 +8,23 @@
   min-height: 0;
   color: var(--fa-text-color);
   background: var(--fa-bg-color, transparent);
+
+  &.is-simple {
+    overflow: hidden;
+    border: 1px solid var(--fa-border-color);
+    border-radius: 6px;
+
+    .fa-tiptap-toolbar {
+      min-height: 34px;
+      padding: 4px 8px;
+    }
+
+    .fa-tiptap-prose {
+      max-width: none;
+      margin: 0;
+      padding: 12px 14px;
+    }
+  }
 }
 
 .fa-tiptap-toolbar {

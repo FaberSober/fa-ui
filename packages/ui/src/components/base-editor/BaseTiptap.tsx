@@ -74,6 +74,7 @@ export interface BaseTiptapProps {
   onHeadingsChange?: (headings: BaseTiptapHeading[], activeIndex: number) => void;
   placeholder?: string;
   readOnly?: boolean;
+  mode?: 'full' | 'simple';
   style?: CSSProperties;
   className?: string;
   loading?: boolean;
@@ -189,15 +190,19 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
     onSave,
     onReady,
     onHeadingsChange,
-    placeholder = '请输入内容，输入 / 快速插入块...',
+    placeholder,
     readOnly = false,
+    mode = 'full',
     style,
     className,
     loading = false,
-    showStatusBar = true,
+    showStatusBar,
   },
   ref,
 ) {
+  const isSimple = mode === 'simple';
+  const shouldShowStatusBar = showStatusBar ?? !isSimple;
+  const effectivePlaceholder = placeholder ?? (isSimple ? '请输入内容...' : '请输入内容，输入 / 快速插入块...');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const onChangeRef = useRef(onChange);
   const onSaveRef = useRef(onSave);
@@ -281,11 +286,11 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
         nested: true,
       }),
       Placeholder.configure({
-        placeholder,
+        placeholder: effectivePlaceholder,
       }),
       CharacterCount,
     ],
-    [placeholder],
+    [effectivePlaceholder],
   );
 
   const notifyOutline = useCallback((ed: Editor) => {
@@ -588,7 +593,7 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
   ];
 
   return (
-    <div className={`fa-tiptap ${className || ''}`} style={style}>
+    <div className={`fa-tiptap${isSimple ? ' is-simple' : ''} ${className || ''}`} style={style}>
       {!readOnly && (
         <div className="fa-tiptap-toolbar" role="toolbar" aria-label="富文本格式工具栏">
           <div className="fa-tiptap-group">
@@ -626,24 +631,28 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
               onChange={applyBlock}
               aria-label="段落格式"
             />
-            <Select
-              size="small"
-              className="fa-tiptap-select"
-              style={{ width: 96 }}
-              value={currentFontFamily}
-              options={FONT_OPTIONS}
-              onChange={applyFontFamily}
-              aria-label="字体"
-            />
-            <Select
-              size="small"
-              className="fa-tiptap-select"
-              style={{ width: 74 }}
-              value={currentFontSize}
-              options={FONT_SIZE_OPTIONS}
-              onChange={applyFontSize}
-              aria-label="字号"
-            />
+            {!isSimple && (
+              <>
+                <Select
+                  size="small"
+                  className="fa-tiptap-select"
+                  style={{ width: 96 }}
+                  value={currentFontFamily}
+                  options={FONT_OPTIONS}
+                  onChange={applyFontFamily}
+                  aria-label="字体"
+                />
+                <Select
+                  size="small"
+                  className="fa-tiptap-select"
+                  style={{ width: 74 }}
+                  value={currentFontSize}
+                  options={FONT_SIZE_OPTIONS}
+                  onChange={applyFontSize}
+                  aria-label="字号"
+                />
+              </>
+            )}
           </div>
 
           <div className="fa-tiptap-group">
@@ -677,26 +686,30 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
                 onClick={() => editor?.chain().focus().toggleUnderline().run()}
               />
             </Tooltip>
-            <Tooltip title="删除线">
-              <Button
-                type="text"
-                size="small"
-                aria-label="删除线"
-                className={`fa-tiptap-btn${editor?.isActive('strike') ? ' is-active' : ''}`}
-                icon={<StrikethroughOutlined />}
-                onClick={() => editor?.chain().focus().toggleStrike().run()}
-              />
-            </Tooltip>
-            <Tooltip title="行内代码">
-              <Button
-                type="text"
-                size="small"
-                aria-label="行内代码"
-                className={`fa-tiptap-btn${editor?.isActive('code') ? ' is-active' : ''}`}
-                icon={<CodeOutlined />}
-                onClick={() => editor?.chain().focus().toggleCode().run()}
-              />
-            </Tooltip>
+            {!isSimple && (
+              <>
+                <Tooltip title="删除线">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="删除线"
+                    className={`fa-tiptap-btn${editor?.isActive('strike') ? ' is-active' : ''}`}
+                    icon={<StrikethroughOutlined />}
+                    onClick={() => editor?.chain().focus().toggleStrike().run()}
+                  />
+                </Tooltip>
+                <Tooltip title="行内代码">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="行内代码"
+                    className={`fa-tiptap-btn${editor?.isActive('code') ? ' is-active' : ''}`}
+                    icon={<CodeOutlined />}
+                    onClick={() => editor?.chain().focus().toggleCode().run()}
+                  />
+                </Tooltip>
+              </>
+            )}
             <Popover
               open={colorOpen}
               onOpenChange={setColorOpen}
@@ -788,37 +801,41 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
                 onClick={() => editor?.chain().focus().toggleOrderedList().run()}
               />
             </Tooltip>
-            <Tooltip title="任务列表">
-              <Button
-                type="text"
-                size="small"
-                aria-label="任务列表"
-                className={`fa-tiptap-btn${editor?.isActive('taskList') ? ' is-active' : ''}`}
-                icon={<CheckSquareOutlined />}
-                onClick={() => editor?.chain().focus().toggleTaskList().run()}
-              />
-            </Tooltip>
-            <Tooltip title="引用块">
-              <Button
-                type="text"
-                size="small"
-                aria-label="引用块"
-                className={`fa-tiptap-btn${editor?.isActive('blockquote') ? ' is-active' : ''}`}
-                onClick={() => editor?.chain().focus().toggleBlockquote().run()}
-              >
-                &ldquo;
-              </Button>
-            </Tooltip>
-            <Tooltip title="提示块 (Callout)">
-              <Button
-                type="text"
-                size="small"
-                aria-label="提示块"
-                className={`fa-tiptap-btn${editor?.isActive('callout') ? ' is-active' : ''}`}
-                icon={<BulbOutlined />}
-                onClick={() => editor?.chain().focus().toggleCallout({ tone: 'info' }).run()}
-              />
-            </Tooltip>
+            {!isSimple && (
+              <>
+                <Tooltip title="任务列表">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="任务列表"
+                    className={`fa-tiptap-btn${editor?.isActive('taskList') ? ' is-active' : ''}`}
+                    icon={<CheckSquareOutlined />}
+                    onClick={() => editor?.chain().focus().toggleTaskList().run()}
+                  />
+                </Tooltip>
+                <Tooltip title="引用块">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="引用块"
+                    className={`fa-tiptap-btn${editor?.isActive('blockquote') ? ' is-active' : ''}`}
+                    onClick={() => editor?.chain().focus().toggleBlockquote().run()}
+                  >
+                    &ldquo;
+                  </Button>
+                </Tooltip>
+                <Tooltip title="提示块 (Callout)">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="提示块"
+                    className={`fa-tiptap-btn${editor?.isActive('callout') ? ' is-active' : ''}`}
+                    icon={<BulbOutlined />}
+                    onClick={() => editor?.chain().focus().toggleCallout({ tone: 'info' }).run()}
+                  />
+                </Tooltip>
+              </>
+            )}
           </div>
 
           <div className="fa-tiptap-group">
@@ -889,28 +906,32 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
               </Tooltip>
             </Dropdown>
 
-            <Tooltip title="代码块">
-              <Button
-                type="text"
-                size="small"
-                aria-label="代码块"
-                className={`fa-tiptap-btn${editor?.isActive('codeBlock') ? ' is-active' : ''}`}
-                onClick={() => editor?.chain().focus().toggleCodeBlock().run()}
-              >
-                {'</>'}
-              </Button>
-            </Tooltip>
+            {!isSimple && (
+              <>
+                <Tooltip title="代码块">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="代码块"
+                    className={`fa-tiptap-btn${editor?.isActive('codeBlock') ? ' is-active' : ''}`}
+                    onClick={() => editor?.chain().focus().toggleCodeBlock().run()}
+                  >
+                    {'</>'}
+                  </Button>
+                </Tooltip>
 
-            <Tooltip title="分隔线">
-              <Button
-                type="text"
-                size="small"
-                aria-label="分隔线"
-                className="fa-tiptap-btn"
-                icon={<MinusOutlined />}
-                onClick={() => editor?.chain().focus().setHorizontalRule().run()}
-              />
-            </Tooltip>
+                <Tooltip title="分隔线">
+                  <Button
+                    type="text"
+                    size="small"
+                    aria-label="分隔线"
+                    className="fa-tiptap-btn"
+                    icon={<MinusOutlined />}
+                    onClick={() => editor?.chain().focus().setHorizontalRule().run()}
+                  />
+                </Tooltip>
+              </>
+            )}
           </div>
 
           <input
@@ -1095,7 +1116,7 @@ const BaseTiptap = React.forwardRef<BaseTiptapRef, BaseTiptapProps>(function Bas
         </div>
       )}
 
-      {showStatusBar && (
+      {shouldShowStatusBar && (
         <div className="fa-tiptap-statusbar">
           <span>富文本编辑模式</span>
           <span>{charCount} 字</span>
