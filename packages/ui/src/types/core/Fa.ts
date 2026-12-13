@@ -113,8 +113,8 @@ namespace Fa {
     deleted?: boolean;
   }
 
-  export interface Option {
-    value: string;
+  export interface Option<Value = string> {
+    value: Value;
     label: string;
   }
 
