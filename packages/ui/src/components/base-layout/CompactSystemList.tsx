@@ -27,7 +27,7 @@ export default function CompactSystemList({
   className,
   'aria-label': ariaLabel = title,
 }: CompactSystemListProps) {
-  const heading = title && <Typography.Title level={5}>{title}</Typography.Title>;
+  const heading = title && <Typography.Title level={5} className={titleExtra ? undefined : 'fa-system-list-heading'}>{title}</Typography.Title>;
 
   return (
     <section
@@ -37,7 +37,7 @@ export default function CompactSystemList({
       {summary && <div className="fa-system-list-summary">{summary}</div>}
       {(title || titleExtra || query) && (
         <header className="fa-system-list-header">
-          {titleExtra ? <Space size={4}>{heading}{titleExtra}</Space> : heading}
+          {titleExtra ? <Space size={4} className="fa-system-list-heading">{heading}{titleExtra}</Space> : heading}
           {query}
         </header>
       )}

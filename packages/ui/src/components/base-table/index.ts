@@ -11,6 +11,7 @@ export {
   isTableEmptyValue,
   type TableEmptyDisplay,
   TableEmptyValue,
+  TableTextCell,
   TableTextEllipsisContext,
   TableTextEllipsisProvider,
 } from './TableTextEllipsis';

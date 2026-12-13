@@ -58,9 +58,16 @@ const BaseDrawer = React.forwardRef<HTMLElement, BaseDrawerProps>(function BaseD
           {...props}
           styles={(info) => {
             const resolvedStyles = typeof drawerStyles === 'function' ? drawerStyles(info) : drawerStyles;
+            const sideDrawer = !props.placement || props.placement === 'left' || props.placement === 'right';
 
             return {
               ...resolvedStyles,
+              header: sideDrawer ? {
+                boxSizing: 'border-box',
+                minHeight: 'var(--fa-app-header-height)',
+                paddingBlock: 8,
+                ...resolvedStyles?.header,
+              } : resolvedStyles?.header,
               body: { padding: 0, ...resolvedStyles?.body },
               dragger: {
                 ...resolvedStyles?.dragger,

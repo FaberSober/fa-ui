@@ -104,8 +104,12 @@ export function TableTextEllipsisProvider({ children }: { children: ReactNode })
           ref={(element) => {
             overlayRef.current = element;
             if (!element) return;
+            const left = Math.max(4, expanded.left - expandedPaddingInline);
+            const anchorWidth = expanded.anchor.clientWidth + expandedPaddingInline * 2;
+            const availableWidth = Math.max(anchorWidth, window.innerWidth - left - 4);
+            element.style.maxWidth = `min(480px, calc(100vw - 8px), ${availableWidth}px)`;
             const { width, height } = element.getBoundingClientRect();
-            element.style.left = `${Math.max(4, Math.min(expanded.left - expandedPaddingInline, window.innerWidth - width - 4))}px`;
+            element.style.left = `${Math.max(4, Math.min(left, window.innerWidth - width - 4))}px`;
             element.style.top = `${Math.max(4, Math.min(expanded.top - expandedPaddingBlock, window.innerHeight - height - 4))}px`;
           }}
           onPointerLeave={({ buttons }) => {
