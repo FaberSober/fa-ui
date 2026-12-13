@@ -1,4 +1,5 @@
 import BaseTinyMCE, { BaseTinyMCEProps } from "./BaseTinyMCE";
+import BaseTiptap, { BaseTiptapHeading, BaseTiptapProps, BaseTiptapRef } from "./BaseTiptap";
 
-export { BaseTinyMCE }
-export type { BaseTinyMCEProps }
+export { BaseTinyMCE, BaseTiptap }
+export type { BaseTinyMCEProps, BaseTiptapProps, BaseTiptapRef, BaseTiptapHeading }
