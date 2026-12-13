@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "postinstall": "rimraf /s/d .turbo",
-    "ncu": "ncu -u --timeout 120000 -x pdfjs-dist",
+    "ncu": "ncu -u --timeout 120000",
     "clean": "rimraf /s/d node_modules dist .turbo",
     "dev": "vite --debug hmr --port 9000",
     "dev:debug": "vite --debug hmr --port 9000",
@@ -16,11 +16,7 @@
   "dependencies": {
     "@ant-design/colors": "7.0.2",
     "@ant-design/icons": "6.2.3",
-    "@fa/icons": "workspace:*",
     "@fa/ui": "workspace:*",
-    "@react-pdf-viewer/core": "3.12.0",
-    "@react-pdf-viewer/default-layout": "3.12.0",
-    "@react-pdf-viewer/highlight": "3.12.0",
     "@tinymce/tinymce-react": "4.3.2",
     "ahooks": "3.7.8",
     "antd": "6.4.3",
@@ -33,7 +29,6 @@
     "html2canvas": "1.4.1",
     "keyboardjs": "2.7.0",
     "lodash": "4.17.21",
-    "pdfjs-dist": "3.3.122",
     "qs": "6.11.2",
     "react": "18.2.0",
     "react-contexify": "6.0.0",

@@ -67,13 +67,7 @@ export default defineConfig(({ mode }) => {
           manualChunks: {
             lodash: ['lodash'],
             'react-dom': ['react-dom'],
-            // fortawesome: [
-            //   '@fortawesome/fontawesome-svg-core',
-            //   '@fortawesome/free-solid-svg-icons',
-            //   '@fortawesome/free-regular-svg-icons',
-            // ],
             '@fa/ui': ['@fa/ui'],
-            '@fa/icons': ['@fa/icons'],
           },
           // manualChunks(id) {
           //   if (id.includes('node_modules')) {

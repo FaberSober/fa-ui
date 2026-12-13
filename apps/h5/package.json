@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "postinstall": "rimraf /s/d .turbo",
-    "ncu": "ncu -u --timeout 120000 -x pdfjs-dist",
+    "ncu": "ncu -u --timeout 120000",
     "clean": "rimraf /s/d node_modules dist .turbo",
     "dev:not": "vite --port 9002",
     "build:not": "vite build",
@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@ant-design/icons": "6.2.3",
-    "@fa/icons": "workspace:*",
     "@fa/tenant-types": "workspace:*",
     "@fa/ui": "workspace:*",
     "ahooks": "3.7.5",
