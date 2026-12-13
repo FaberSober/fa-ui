@@ -19,6 +19,17 @@
 }
 
 .fa-full-content-modal-heading { min-width: 0; }
+
+.fa-full-content-modal-icon-button.ant-btn {
+  border-color: var(--fa-border-color);
+  background: transparent;
+
+  &:not(:disabled):is(:hover, :active) {
+    border-color: var(--fa-text-placeholder-color);
+    background: transparent;
+  }
+}
+
 .fa-full-content-modal-actions { justify-content: flex-end; }
 
 @container (max-width: 840px) {

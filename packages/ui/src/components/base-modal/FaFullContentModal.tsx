@@ -240,7 +240,7 @@ export default function FaFullContentModal({
           >
             <div className={`fa-full-content-modal-header fa-flex-row-center fa-border-b fa-p12 ${headerCenter ? 'fa-full-content-modal-header--centered' : ''}`} style={{ flex: '0 0 auto', minWidth: 0 }}>
               <Space className="fa-full-content-modal-heading" style={{ flex: '0 0 auto' }}>
-                <Button color="default" variant="text" onClick={handleCancel} icon={<ArrowLeftOutlined />} aria-label="返回" />
+                <Button className="fa-full-content-modal-icon-button" color="default" variant="text" onClick={handleCancel} icon={<ArrowLeftOutlined />} aria-label="返回" />
                 <div className="fa-h3">{title}</div>
               </Space>
               <div className="fa-full-content-modal-center fa-flex-1 fa-flex-center" style={{ minWidth: 0 }}>
