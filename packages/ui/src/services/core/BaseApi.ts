@@ -1,22 +1,13 @@
 import type { Fa } from '@ui/types';
 import { trimObj } from '@ui/utils/utils';
-import BaseZeroApi from './BaseZeroApi';
+import BaseReadApi from './BaseReadApi';
 
-export default class BaseApi<T, KeyType, PageT = T> extends BaseZeroApi {
+export default class BaseApi<T, KeyType, PageT = T> extends BaseReadApi<T, KeyType, PageT> {
   /** 新增 */
   save = (params: any): Promise<Fa.Ret<T>> => this.post('save', params);
 
   /** 新增批量 */
   saveBatch = (params: any[]): Promise<Fa.Ret<T[]>> => this.post('saveBatch', params);
-
-  /** id查询 */
-  getById = (id: KeyType): Promise<Fa.Ret<T>> => this.get(`getById/${id}`);
-
-  /** id查询详情 */
-  getDetail = (id: KeyType): Promise<Fa.Ret<T>> => this.get(`getDetail/${id}`);
-
-  /** ids集合查询 */
-  getByIds = (ids: KeyType[]): Promise<Fa.Ret<T[]>> => this.post('getByIds', ids);
 
   /** 更新 */
   update = (id: KeyType, params: any): Promise<Fa.Ret> => this.post('update', { id, ...trimObj(params) });
@@ -50,30 +41,6 @@ export default class BaseApi<T, KeyType, PageT = T> extends BaseZeroApi {
 
   /** 限定当前用户通过查询条件删除 */
   removeMineByQuery = (params: Fa.BaseQueryParams): Promise<Fa.Ret<boolean>> => this.post('removeMineByQuery', params);
-
-  /** 获取所有List */
-  all = (): Promise<Fa.Ret<T[]>> => this.get('all');
-
-  /** 获取List，带过滤查询条件 */
-  list = (params: Fa.BaseQueryParams): Promise<Fa.Ret<T[]>> => this.post('list', params);
-
-  /** 获取List，带过滤查询条件 */
-  listN = (params: Fa.BaseQueryParams, topN: number): Promise<Fa.Ret<T[]>> => this.post(`listN?topN=${topN}`, params);
-
-  /** 查询已配置显示字段的下拉选项 */
-  options = (params: Fa.BaseQueryParams = {}): Promise<Fa.Ret<Fa.Option<KeyType>[]>> => this.post('options', params);
-
-  /** 获取List(限定登录用户创建)，带过滤查询条件 */
-  mineList = (params: Fa.BaseQueryParams): Promise<Fa.Ret<T[]>> => this.post('mineList', params);
-
-  /** 过滤条件统计数量 */
-  count = (params: Fa.BaseQueryParams): Promise<Fa.Ret<number>> => this.post('count', params);
-
-  /** 分页获取 */
-  page = (params: Fa.BasePageProps): Promise<Fa.Ret<Fa.Page<PageT>>> => this.post('page', params);
-
-  /** 个人分页查询 */
-  minePage = (params: Fa.BasePageProps): Promise<Fa.Ret<Fa.Page<PageT>>> => this.post('minePage', params);
 
   /** 过滤条件导出Excel */
   exportExcel = (params: Fa.BasePageProps): Promise<undefined> => this.download('exportExcel', params);
