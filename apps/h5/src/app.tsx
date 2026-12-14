@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 // import ReactDOM from "react-dom";
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter as Router, useRoutes } from 'react-router-dom';
-import { HelmetProvider } from "react-helmet-async";
 // import { AliveScope } from 'react-activation'
 
 import '@fa/ui/index.css';
@@ -29,20 +28,6 @@ const app = createRoot(document.getElementById('root')!);
 
 app.render(
   <Router>
-    <HelmetProvider>
-      <App />
-    </HelmetProvider>
+    <App />
   </Router>,
 );
-
-// 使用AliveScope，github建议使用ReactDOM.render
-// ReactDOM.render(
-//   <AliveScope>
-//     <Router>
-//       <HelmetProvider>
-//         <App />
-//       </HelmetProvider>
-//     </Router>
-//   </AliveScope>,
-//   document.getElementById('root')
-// )

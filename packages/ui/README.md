@@ -26,7 +26,6 @@
     "querystring": "0.2.1",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "react-helmet-async": "1.3.0",
     "react-intl": "6.2.5",
     "react-json-view": "1.21.3",
     "react-router-dom": "6.5.0",

@@ -68,9 +68,7 @@ importers:
       qs: 6.11.2
       react: 18.2.0
       react-dom: 18.2.0
-      react-favicon: 2.0.3
       react-grid-layout: 1.4.4
-      react-helmet-async: 2.0.4
       react-intl: 6.6.1
       react-router-dom: 6.21.3
       react-use: 17.4.3
@@ -103,9 +101,7 @@ importers:
       qs: 6.11.2
       react: registry.npmmirror.com/react/18.2.0
       react-dom: registry.npmmirror.com/react-dom/18.2.0_react@18.2.0
-      react-favicon: 2.0.3_react@18.2.0
       react-grid-layout: 1.4.4_biqbaboplfbrettd7655fr4n2y
-      react-helmet-async: 2.0.4_biqbaboplfbrettd7655fr4n2y
       react-intl: 6.6.1_frgc7sbb5azbs3rpfuyyqyyqpu
       react-router-dom: 6.21.3_biqbaboplfbrettd7655fr4n2y
       react-use: 17.4.3_biqbaboplfbrettd7655fr4n2y
@@ -166,8 +162,6 @@ importers:
       qs: 6.11.1
       react: 18.2.0
       react-dom: 18.2.0
-      react-favicon: 2.0.3
-      react-helmet-async: 1.3.0
       react-intl: 6.3.0
       react-router-dom: 6.9.0
       react-use: 17.4.0
@@ -194,8 +188,6 @@ importers:
       qs: 6.11.1
       react: 18.2.0
       react-dom: 18.2.0_react@18.2.0
-      react-favicon: 2.0.3_react@18.2.0
-      react-helmet-async: 1.3.0_biqbaboplfbrettd7655fr4n2y
       react-intl: 6.3.0_j5ip3o3v6sktjzl5cxtjyfbuo4
       react-router-dom: 6.9.0_biqbaboplfbrettd7655fr4n2y
       react-use: 17.4.0_biqbaboplfbrettd7655fr4n2y
@@ -5153,12 +5145,6 @@ packages:
       tslib: 2.4.1
     dev: false
 
-  /invariant/2.2.4:
-    resolution: {integrity: sha512-phJfQVBuaJM5raOpJjSfkiD6BpbCE4Ns//LaXl6wGYtUBY83nWS6Rf9tXm2e8VaK60JEjYldbPif/A2B1C2gNA==}
-    dependencies:
-      loose-envify: 1.4.0
-    dev: false
-
   /ip/2.0.0:
     resolution: {integrity: sha512-WKa+XuLG1A1R0UWhl2+1XQSi+fZWMsYKffMZTTYsiZaUD8k2yDAj5atimTUD2TZkyCkNEeYE5NhFZmupOGtjYQ==}
     dev: true
@@ -7995,24 +7981,6 @@ packages:
       react-dom: registry.npmmirror.com/react-dom/18.2.0_react@18.2.0
     dev: false
 
-  /react-fast-compare/3.2.0:
-    resolution: {integrity: sha512-rtGImPZ0YyLrscKI9xTpV8psd6I8VAtjKCzQDlzyDvqJA8XOW78TXYQwNRNd8g8JZnDu8q9Fu/1v4HPAVwVdHA==}
-    dev: false
-
-  /react-fast-compare/3.2.2:
-    resolution: {integrity: sha512-nsO+KSNgo1SbJqJEYRE9ERzo7YtYbou/OqjSQKxV7jcKox7+usiUVZOAC+XnDOABXggQTno0Y1CpVnuWEc1boQ==}
-    dev: false
-
-  /react-favicon/2.0.3_react@18.2.0:
-    resolution: {integrity: sha512-eKtog0JO29rxkSHwq48t9EtLLeLtL0YzJsWDrtGr30c/yRt6GQUgHZizjIVJ/24e/MAHKFZg5jVnca+lvcTSZA==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      react: ^16.0.0 || ^17.0.0 || ^18.0.0
-    dependencies:
-      prop-types: 15.8.1
-      react: registry.npmmirror.com/react/18.2.0
-    dev: false
-
   /react-grid-layout/1.4.4_biqbaboplfbrettd7655fr4n2y:
     resolution: {integrity: sha512-7+Lg8E8O8HfOH5FrY80GCIR1SHTn2QnAYKh27/5spoz+OHhMmEhU/14gIkRzJOtympDPaXcVRX/nT1FjmeOUmQ==}
     peerDependencies:
@@ -8027,34 +7995,6 @@ packages:
       react-draggable: 4.4.6_biqbaboplfbrettd7655fr4n2y
       react-resizable: 3.0.5_biqbaboplfbrettd7655fr4n2y
       resize-observer-polyfill: 1.5.1
-    dev: false
-
-  /react-helmet-async/1.3.0_biqbaboplfbrettd7655fr4n2y:
-    resolution: {integrity: sha512-9jZ57/dAn9t3q6hneQS0wukqC2ENOBgMNVEhb/ZG9ZSxUetzVIw4iAmEU38IaVg3QGYauQPhSeUTuIUtFglWpg==}
-    peerDependencies:
-      react: ^16.6.0 || ^17.0.0 || ^18.0.0
-      react-dom: ^16.6.0 || ^17.0.0 || ^18.0.0
-    dependencies:
-      '@babel/runtime': 7.20.6
-      invariant: 2.2.4
-      prop-types: 15.8.1
-      react: 18.2.0
-      react-dom: 18.2.0_react@18.2.0
-      react-fast-compare: 3.2.0
-      shallowequal: 1.1.0
-    dev: false
-
-  /react-helmet-async/2.0.4_biqbaboplfbrettd7655fr4n2y:
-    resolution: {integrity: sha512-yxjQMWposw+akRfvpl5+8xejl4JtUlHnEBcji6u8/e6oc7ozT+P9PNTWMhCbz2y9tc5zPegw2BvKjQA+NwdEjQ==}
-    peerDependencies:
-      react: ^16.6.0 || ^17.0.0 || ^18.0.0
-      react-dom: ^16.6.0 || ^17.0.0 || ^18.0.0
-    dependencies:
-      invariant: 2.2.4
-      react: registry.npmmirror.com/react/18.2.0
-      react-dom: registry.npmmirror.com/react-dom/18.2.0_react@18.2.0
-      react-fast-compare: 3.2.2
-      shallowequal: 1.1.0
     dev: false
 
   /react-intl/6.3.0_j5ip3o3v6sktjzl5cxtjyfbuo4:

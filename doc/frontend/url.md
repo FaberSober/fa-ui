@@ -72,9 +72,12 @@ function handleCloseTabInner() {
 ## helmet
 
 ```typescript jsx
-import { Helmet } from 'react-helmet-async';
+import { useTitle } from 'ahooks';
 
-<Helmet title={`title${systemConfig.title}`} />
+function PageTitle({ title }: { title: string }) {
+  useTitle(title, { restoreOnUnmount: true });
+  return null;
+}
 ```
 
 

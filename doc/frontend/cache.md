@@ -17,9 +17,7 @@ import { AliveScope } from 'react-activation'
 ReactDOM.render(
   <AliveScope>
     <Router>
-      <HelmetProvider>
-        <App />
-      </HelmetProvider>
+      <App />
     </Router>
   </AliveScope>,
   document.getElementById('root')
