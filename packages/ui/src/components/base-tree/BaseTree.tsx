@@ -1,6 +1,6 @@
 import React, { createContext, CSSProperties, ReactNode, useContext, useEffect, useImperativeHandle, useState } from 'react';
 import { each, find, get, isNil } from 'lodash';
-import { Modal, Space, Spin, Tooltip, Tree } from 'antd';
+import { Dropdown, type MenuProps, Modal, Spin, Tooltip, Tree } from 'antd';
 import { DeleteOutlined, EditOutlined, MinusCircleOutlined, PlusCircleOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import { showResponse } from '@ui/utils/utils';
 import BaseTreeProps from '@ui/types/core/BaseTreeProps';
@@ -8,8 +8,6 @@ import * as TreeUtils from './utils';
 import { Fa } from '@ui/types';
 import { TreeProps } from 'antd/es/tree';
 import { FaHref } from '@ui/components/decorator';
-import { Item, ItemParams, Menu, useContextMenu } from 'react-contexify';
-import 'react-contexify/ReactContexify.css';
 import useBus from 'use-bus';
 import './BaseTree.css';
 import { findTreePath } from "@ui/utils";
@@ -23,7 +21,6 @@ export const BaseTreeContext = createContext<BaseTreeContextProps>({
   renderCount: 1, updateRenderCount: () => {
   }
 });
-const MENU_ID = 'base-tree-menu';
 
 export interface BaseTreeProp<T, KeyType = number> extends TreeProps {
   showRoot?: boolean; // 是否展示操作按钮
@@ -69,8 +66,6 @@ export interface BaseTreeRef<KeyType = any> {
   expandAll: () => void;
   collapseAll: () => void;
 }
-
-let menuClickItem: any = undefined;
 
 /**
  * @author xu.pengfei
@@ -139,39 +134,7 @@ const BaseTree = React.forwardRef<BaseTreeRef, BaseTreeProp<any, any>>(function 
   }));
 
   // ------------------------------------------ context menu ------------------------------------------
-  const {show} = useContextMenu({
-    id: MENU_ID,
-  });
-
-  function handleContextMenu(event: any, props: BaseTreeProps.TreeNode<RecordType, KeyType>) {
-    // 默认根节点无右键菜单
-    // if (event) {
-    //   event.preventDefault()
-    //   event.stopPropagation()
-    // }
-    if (props.value === Fa.Constant.TREE_SUPER_ROOT_ID) return;
-    if (!showOprBtn) return;
-    setClickItem(props);
-    menuClickItem = props;
-    show({event, props});
-  }
-
-  // I'm using a single event handler for all items
-  // but you don't have too :)
-  const handleItemClick = ({id, props}: ItemParams) => {
-    const item = props as BaseTreeProps.TreeNode<RecordType, KeyType>;
-    switch (id) {
-      case 'add':
-        handleAddItem(item);
-        break;
-      case 'edit':
-        handleEditItem(item);
-        break;
-      case 'del':
-        confirmDelItem(item);
-        break;
-    }
-  };
+  const triggerEvent = React.useRef<React.MouseEvent<HTMLDivElement> | null>(null);
 
   function handleAddItem(item?: BaseTreeProps.TreeNode<RecordType, KeyType>) {
     setClickItem(item);
@@ -203,13 +166,6 @@ const BaseTree = React.forwardRef<BaseTreeRef, BaseTreeProp<any, any>>(function 
       cancelText: '取消',
     });
   }
-
-  const handleExtraItemClick = (e: ItemParams, extraMenu: BaseTreeProps.ExtraContextMenus) => {
-    const item = e.props as BaseTreeProps.TreeNode<RecordType>;
-    extraMenu.onMenuClick(e, item);
-  };
-
-  // ------------------------------------------ context menu ------------------------------------------
 
   function fetchTree() {
     setLoading(true);
@@ -328,10 +284,40 @@ const BaseTree = React.forwardRef<BaseTreeRef, BaseTreeProp<any, any>>(function 
     setExpandedKeys(flatTree.map((i) => i.key));
   }
 
-  function canShowAddBtn(): boolean {
-    if (isNil(maxLevel)) return true;
-    if (isNil(menuClickItem)) return false;
-    return menuClickItem.level < maxLevel;
+  function renderTitle(item: Fa.TreeNode<RecordType, KeyType> & BaseTreeProps.TreeNode<RecordType, KeyType>) {
+    const label = (
+      <div className="fa-base-tree-title-div" onContextMenuCapture={event => { triggerEvent.current = event; }}>
+        {renderTreeLabel ? renderTreeLabel(item) : item.name}
+      </div>
+    );
+    if (!showOprBtn || item.value === Fa.Constant.TREE_SUPER_ROOT_ID) return label;
+
+    const items: MenuProps['items'] = [];
+    if (showOprBtnAdd && (isNil(maxLevel) || item.level < maxLevel)) {
+      items.push({ key: 'add', icon: <PlusOutlined />, label: '新增', onClick: () => handleAddItem(item) });
+    }
+    if (showOprBtnEdit) {
+      items.push({ key: 'edit', icon: <EditOutlined />, label: '编辑', onClick: () => handleEditItem(item) });
+    }
+    for (const extra of extraContextMenus ?? []) {
+      items.push({
+        key: 'extra-' + extra.key,
+        icon: extra.icon,
+        label: extra.title,
+        onClick: ({ domEvent }) => extra.onMenuClick({
+          id: extra.key, props: item, event: domEvent, triggerEvent: triggerEvent.current,
+        }, item),
+      });
+    }
+    if (showOprBtnDel) {
+      items.push({ key: 'del', icon: <DeleteOutlined />, label: '删除', danger: true, onClick: () => confirmDelItem(item) });
+    }
+    if (!items.length) return label;
+    return (
+      <Dropdown trigger={['contextMenu']} menu={{ items, onClick: ({ domEvent }) => domEvent.stopPropagation() }}>
+        {label}
+      </Dropdown>
+    );
   }
 
   return (
@@ -372,21 +358,17 @@ const BaseTree = React.forwardRef<BaseTreeRef, BaseTreeProp<any, any>>(function 
       <div className="fa-base-tree-div" style={{flex: 1, overflowY: 'auto'}}>
         <div style={{...treeStyle}}>
           <Spin spinning={loading}>
-            <Tree
+            <Tree<any>
               key={treeRenderKey}
               blockNode
               showLine={{showLeafIcon: false}}
-              treeData={treeData as any[]}
+              treeData={treeData}
               draggable={{icon: false}}
               onDrop={onDrop}
               expandedKeys={expandedKeys}
               onExpand={(eks) => setExpandedKeys(eks)}
               fieldNames={{key: 'id', title: 'name'}}
-              titleRender={(item: any) => (
-                <div className="fa-base-tree-title-div" onContextMenu={(e) => handleContextMenu(e, item)}>
-                  {renderTreeLabel ? renderTreeLabel(item) : `${item.name}`}
-                </div>
-              )}
+              titleRender={renderTitle}
               {...props}
             />
 
@@ -411,33 +393,6 @@ const BaseTree = React.forwardRef<BaseTreeRef, BaseTreeProp<any, any>>(function 
           </Spin>
         </div>
       </div>
-
-      {/* context menu */}
-      <Menu id={MENU_ID} className="contextMenu">
-        {canShowAddBtn() && showOprBtnAdd && (
-          <Item id="add" onClick={handleItemClick}>
-            <PlusOutlined style={{width: 20}}/> 新增
-          </Item>
-        )}
-        {showOprBtnEdit && (
-          <Item id="edit" onClick={handleItemClick}>
-            <EditOutlined style={{width: 20}}/> 编辑
-          </Item>
-        )}
-        {extraContextMenus?.map((em) => (
-          <Item id={em.key} key={em.key} onClick={(e: any) => handleExtraItemClick(e, em)}>
-            <span style={{width: 20}}>{em.icon && em.icon}</span>
-            {em.title}
-          </Item>
-        ))}
-        {showOprBtnDel && (
-          <Item id="del" onClick={handleItemClick}>
-            <span style={{color: '#F00'}}>
-              <DeleteOutlined style={{width: 16}}/> 删除
-            </span>
-          </Item>
-        )}
-      </Menu>
 
       {showTips && <div style={{padding: 12, color: '#aaa'}} className="fa-bg-white">{tips}</div>}
     </div>

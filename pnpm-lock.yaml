@@ -67,7 +67,6 @@ importers:
       postcss: 8.4.33
       qs: 6.11.2
       react: 18.2.0
-      react-contexify: 6.0.0
       react-dom: 18.2.0
       react-favicon: 2.0.3
       react-grid-layout: 1.4.4
@@ -103,7 +102,6 @@ importers:
       lodash: registry.npmmirror.com/lodash/4.17.21
       qs: 6.11.2
       react: registry.npmmirror.com/react/18.2.0
-      react-contexify: registry.npmmirror.com/react-contexify/6.0.0_biqbaboplfbrettd7655fr4n2y
       react-dom: registry.npmmirror.com/react-dom/18.2.0_react@18.2.0
       react-favicon: 2.0.3_react@18.2.0
       react-grid-layout: 1.4.4_biqbaboplfbrettd7655fr4n2y
@@ -322,7 +320,6 @@ importers:
       postcss-scss: 4.0.9
       qs: 6.11.2
       react: 18.2.0
-      react-contexify: 6.0.0
       react-use: 17.4.3
       tailwindcss: 3.4.1
       tsup: 8.0.1
@@ -361,7 +358,6 @@ importers:
       postcss: 8.4.33
       postcss-scss: 4.0.9_postcss@8.4.33
       react: registry.npmmirror.com/react/18.2.0
-      react-contexify: registry.npmmirror.com/react-contexify/6.0.0_biqbaboplfbrettd7655fr4n2y
       react-use: 17.4.3_biqbaboplfbrettd7655fr4n2y
       tailwindcss: 3.4.1
       tsup: 8.0.1_lgrslf2l3qpqnpkzmtppzds4ay
@@ -10188,19 +10184,6 @@ packages:
     hasBin: true
     dependencies:
       js-tokens: registry.npmmirror.com/js-tokens/4.0.0
-
-  registry.npmmirror.com/react-contexify/6.0.0_biqbaboplfbrettd7655fr4n2y:
-    resolution: {integrity: sha512-jMhz6yZI81Jv3UDj7TXqCkhdkCFEEmvwGCPXsQuA2ZUC8EbCuVQ6Cy8FzKMXa0y454XTDClBN2YFvvmoFlrFkg==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/react-contexify/-/react-contexify-6.0.0.tgz}
-    id: registry.npmmirror.com/react-contexify/6.0.0
-    name: react-contexify
-    version: 6.0.0
-    peerDependencies:
-      react: '>=16'
-      react-dom: '>=16'
-    dependencies:
-      clsx: 1.2.1
-      react: registry.npmmirror.com/react/18.2.0
-      react-dom: registry.npmmirror.com/react-dom/18.2.0_react@18.2.0
 
   registry.npmmirror.com/react-dom/18.2.0_react@18.2.0:
     resolution: {integrity: sha512-6IMTriUmvsjHUjNtEDudZfuDQUoWXVxKHhlEGSk81n4YFS+r/Kl99wXiwlVXtPBtJenozv2P+hxDsw9eA7Xo6g==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/react-dom/-/react-dom-18.2.0.tgz}

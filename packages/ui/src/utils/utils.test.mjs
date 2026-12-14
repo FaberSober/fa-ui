@@ -8,11 +8,26 @@ const ts = createRequire(import.meta.url)('typescript');
 const source = readFileSync(new URL('./utils.ts', import.meta.url), 'utf8');
 const ast = ts.createSourceFile('utils.ts', source, ts.ScriptTarget.Latest, true);
 const functions = ast.statements.filter((node) =>
-  ts.isFunctionDeclaration(node) && ['copyToClipboard', 'handleClipboard'].includes(node.name?.text),
+  ts.isFunctionDeclaration(node) && ['copyToClipboard', 'handleClipboard', 'isMobile'].includes(node.name?.text),
 );
 const { outputText } = ts.transpileModule(functions.map((node) => node.getText(ast)).join('\n'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 });
+
+for (const [userAgent, maxTouchPoints, expected] of [
+  ['Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', 5, true],
+  ['Mozilla/5.0 (Linux; Android 14; Pixel 8) Mobile', 5, true],
+  ['Mozilla/5.0 (Linux; Android 13; Tablet)', 5, true],
+  ['Mozilla/5.0 (iPad; CPU OS 15_1 like Mac OS X)', 5, true],
+  ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15)', 5, true],
+  ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15)', 0, false],
+  ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 10, false],
+  ['Mozilla/5.0 (X11; Linux x86_64)', 0, false],
+]) {
+  const exports = {};
+  runInNewContext(outputText, { exports, navigator: { userAgent, maxTouchPoints } });
+  assert.equal(exports.isMobile(), expected, userAgent);
+}
 
 function setup(result = true, inDialog = false, clipboardApi) {
   const success = [];

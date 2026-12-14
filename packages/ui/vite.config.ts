@@ -45,7 +45,6 @@ export default defineConfig({
         'lodash',
         'axios',
         'fa-cron-react-editor',
-        'react-contexify',
         'react-use',
         'uuid',
         'use-bus',

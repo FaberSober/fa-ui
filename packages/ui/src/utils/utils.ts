@@ -374,6 +374,14 @@ export function isWindows() {
   return /windows|win32/i.test(navigator.userAgent);
 }
 
+/** 手机和平板使用移动端布局，桌面模式的 iPad 会报告 Macintosh。 */
+export function isMobile(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const { userAgent, maxTouchPoints } = navigator;
+  return /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(userAgent)
+    || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1);
+}
+
 /**
  * 判断str是否是json
  * @param input
