@@ -92,15 +92,17 @@ test('reader sends handles only in headers and releases each session once', asyn
   assert.ok(calls.every(c => !Object.keys(c.body).length));
 });
 
-test('legacy resources skip application and manual fallback requires approval', async () => {
-  const { api, calls } = setup(() => ({ engine: 'kk' }));
-  const { signal } = new AbortController();
-  assert.equal(await api.openReader({}, signal), null);
-  assert.equal(await api.openReader(pdf, signal, true), null);
+test('missing reader handle never requests a preview or uses the file stream', async () => {
+  const { api, calls } = setup();
+  await assert.rejects(api.openReader({ previewUrl: '/stream' }, new AbortController().signal));
+  assert.equal(calls.length, 0);
+});
+
+test('denied previews do not retry through a different endpoint', async () => {
+  const { api, calls } = setup(() => { throw new Error('Forbidden'); });
+  await assert.rejects(api.openReader(pdf, new AbortController().signal, true), /Forbidden/);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].config.params.legacy, true);
-  const denied = setup(() => { throw new Error('Forbidden'); });
-  await assert.rejects(denied.api.openReader(pdf, signal, true), /Forbidden/);
+  assert.equal(calls[0].config.params.hideDownload, true);
 });
 
 for (const reason of ['aborted', 'tenant', 'unsafe']) {

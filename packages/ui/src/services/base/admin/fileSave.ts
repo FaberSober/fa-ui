@@ -14,7 +14,7 @@ export interface FilePreviewResource {
   downloadAllowed: boolean;
 }
 
-type ReaderResult = { engine: 'kk' } | { engine: 'viewer'; entry: string; closeHandle: string };
+type ReaderResult = { engine: 'viewer'; entry: string; closeHandle: string };
 
 const previewContext = () => JSON.stringify([getToken(), getTnCorpId(), getTnTenantId()]);
 
@@ -47,29 +47,28 @@ class FileSaveApi extends BaseApi<Admin.FileSave, string> {
   };
 
   /** 取消时保留在途响应，以便释放已经创建的阅读会话。 */
-  openReader = async (resource: FilePreviewResource, signal: AbortSignal, legacy = false): Promise<string | null> => {
-    if (!resource.readerHandle || !resource.downloadAllowed) return null;
+  openReader = async (resource: FilePreviewResource, signal: AbortSignal, hideDownload = false): Promise<string> => {
+    if (!resource.readerHandle || !resource.downloadAllowed) throw new Error('当前文件暂不支持在线预览');
     const initial = previewContext();
     // 跳过 StrictMode 首次挂载后立即被清理的请求。
     await Promise.resolve();
     signal.throwIfAborted();
     if (initial !== previewContext()) throw new Error('登录或租户已切换');
     const { data } = await this.post<ReaderResult>('openReader', {}, {
-      params: { legacy },
+      params: { hideDownload },
       headers: { 'X-Reader-Handle': resource.readerHandle, hideErrorMsg: '1' },
       timeout: 35000,
     });
     if (data.engine === 'viewer' && data.closeHandle) {
       const release = () => { void this.closeReader(data.closeHandle).catch(() => {}); };
-      if (signal.aborted || initial !== previewContext() || legacy || !/^\/view\/[a-zA-Z0-9_-]{16,128}$/.test(data.entry)) {
+      if (signal.aborted || initial !== previewContext() || !/^\/view\/[a-zA-Z0-9_-]{16,128}$/.test(data.entry)) {
         release();
         throw new Error('阅读入口无效或已失效');
       }
       signal.addEventListener('abort', release, { once: true });
       return data.entry;
     }
-    if (data.engine !== 'kk' || signal.aborted || initial !== previewContext()) throw new Error('阅读授权无效');
-    return null;
+    throw new Error('阅读授权无效');
   };
 
   /** 获取七牛云上传token */
