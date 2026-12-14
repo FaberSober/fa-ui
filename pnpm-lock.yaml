@@ -222,7 +222,6 @@ importers:
       '@fa/tsconfig': workspace:*
       '@types/lodash': 4.14.202
       '@types/react': 18.2.48
-      '@types/uuid': 9.0.7
       axios: 1.6.5
       dayjs: 1.11.10
       eslint: 8.56.0
@@ -237,7 +236,6 @@ importers:
       '@fa/tsconfig': link:../tsconfig
       '@types/lodash': 4.14.202
       '@types/react': 18.2.48
-      '@types/uuid': 9.0.7
       axios: 1.6.5
       dayjs: 1.11.10
       eslint: 8.56.0
@@ -297,7 +295,6 @@ importers:
       '@types/lodash': 4.14.202
       '@types/qs': 6.9.11
       '@types/react': 18.2.48
-      '@types/uuid': 9.0.7
       ahooks: 3.7.8
       antd: 5.13.1
       autoprefixer: 10.4.17
@@ -312,12 +309,10 @@ importers:
       postcss-scss: 4.0.9
       qs: 6.11.2
       react: 18.2.0
-      react-use: 17.4.3
       tailwindcss: 3.4.1
       tsup: 8.0.1
       typescript: 5.3.3
       use-bus: 2.5.2
-      uuid: 9.0.1
     dependencies:
       '@fa/core':
         specifier: workspace:*
@@ -326,7 +321,6 @@ importers:
       '@dnd-kit/sortable': 8.0.0_sm3txfnl76aqlmpp73hvpv5hze
       '@dnd-kit/utilities': 3.2.2_react@18.2.0
       qs: 6.11.2
-      uuid: 9.0.1
     devDependencies:
       '@ant-design/icons': 5.2.6_biqbaboplfbrettd7655fr4n2y
       '@fa/eslint-config-custom': link:../eslint-config-custom
@@ -336,7 +330,6 @@ importers:
       '@types/lodash': 4.14.202
       '@types/qs': 6.9.11
       '@types/react': 18.2.48
-      '@types/uuid': 9.0.7
       ahooks: 3.7.8_react@18.2.0
       antd: 5.13.1_biqbaboplfbrettd7655fr4n2y
       autoprefixer: 10.4.17_postcss@8.4.33
@@ -350,7 +343,6 @@ importers:
       postcss: 8.4.33
       postcss-scss: 4.0.9_postcss@8.4.33
       react: registry.npmmirror.com/react/18.2.0
-      react-use: 17.4.3_biqbaboplfbrettd7655fr4n2y
       tailwindcss: 3.4.1
       tsup: 8.0.1_lgrslf2l3qpqnpkzmtppzds4ay
       typescript: 5.3.3

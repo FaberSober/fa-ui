@@ -1,7 +1,7 @@
 import React, { CSSProperties, ReactNode, useEffect, useRef, useState } from 'react';
 import { get, remove, trim } from 'lodash';
 import { Alert, Button, Empty, Select, SelectProps, Space, Spin } from 'antd';
-import { useDebounce } from 'react-use';
+import { useDebounceEffect } from 'ahooks';
 import { Fa } from '@ui/types';
 import { SearchOutlined } from "@ant-design/icons";
 import { BizUserSelect, SelectedUser } from '../biz-user-select';
@@ -198,12 +198,12 @@ export default function BaseUserSearchSelect<RecordType extends object = any, Ke
     return <div aria-live="polite">{content}</div>;
   }
 
-  const [,] = useDebounce(
+  useDebounceEffect(
     () => {
       searchNow();
     },
-    500,
     [search],
+    { wait: 500 },
   );
 
   function handleValueChange(v: any, item: any) {

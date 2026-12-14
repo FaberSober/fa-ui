@@ -4,8 +4,7 @@ import { Button, Input, Segmented, Select } from 'antd';
 import { each, find, remove } from 'lodash';
 import { CloseOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { BaseTableUtils, FaberTable } from '@ui/components/base-table';
-import { v4 as uuidv4 } from 'uuid';
-import {optionsToLabel} from "@ui/utils/utils";
+import { optionsToLabel, uuid } from "@ui/utils/utils";
 import { needValue } from "@ui/components/condition-query/utils";
 import "./CondGroupEdit.css";
 
@@ -74,7 +73,7 @@ export default function CondGroupEdit<T>({ label, condGroup, columns, onChange, 
 
   /** 添加筛选条件 */
   function handleAddCondition() {
-    setConditionList([...condGroup.condList, { id: uuidv4(), opr: ConditionQuery.CondOpr.equal }]);
+    setConditionList([...condGroup.condList, { id: uuid(), opr: ConditionQuery.CondOpr.equal }]);
   }
 
   function setConditionList(condList: ConditionQuery.Cond[]) {

@@ -15,7 +15,6 @@ export default defineConfig({
     'dayjs',
     'lodash',
     'react',
-    'uuid',
     'use-bus',
   ],
 });

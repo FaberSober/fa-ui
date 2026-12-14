@@ -1,6 +1,6 @@
 import React, { createContext, useEffect } from 'react';
 import { Fa } from '@ui/types';
-import { useLocalStorage } from "react-use";
+import { useLocalStorageState } from "ahooks";
 import { each } from "lodash";
 import chroma from 'chroma-js';
 
@@ -184,10 +184,10 @@ export interface ThemeLayoutProps extends Fa.BaseChildProps {
  */
 export default function ThemeLayout({ children, colorPrimary, initThemeDark, overrideColorPrimary, overrideThemeDark }: ThemeLayoutProps) {
   const defaultColor = colorPrimary ?? DEFAULT_PRIMARY_COLOR;
-  const [legacyColor] = useLocalStorage<string>('colorPrimary');
+  const [legacyColor] = useLocalStorageState<string>('colorPrimary');
   const initialColor = legacyColor && legacyColor.toLowerCase() !== LEGACY_PRIMARY_COLOR ? legacyColor : undefined;
-  const [colorPrimaryInner, setColorPrimaryInner] = useLocalStorage<string>('fa-color-primary', initialColor);
-  const [themeDark, setThemeDark] = useLocalStorage<boolean>('themeDark', document.body.getAttribute('data-theme') === 'dark' || initThemeDark);
+  const [colorPrimaryInner, setColorPrimaryInner] = useLocalStorageState<string>('fa-color-primary', { defaultValue: initialColor });
+  const [themeDark, setThemeDark] = useLocalStorageState<boolean>('themeDark', { defaultValue: document.body.getAttribute('data-theme') === 'dark' || initThemeDark });
   const effectiveDark = overrideThemeDark ?? themeDark ?? false;
   const defaultThemeColor = effectiveDark && defaultColor.toLowerCase() === DEFAULT_PRIMARY_COLOR ? DARK_PRIMARY_COLOR : defaultColor;
   const userColor = colorPrimaryInner?.toLowerCase() === DEFAULT_PRIMARY_COLOR ? undefined : colorPrimaryInner;

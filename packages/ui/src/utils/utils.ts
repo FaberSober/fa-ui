@@ -3,7 +3,6 @@ import {Fa, FaEnums} from '@ui/types';
 import {findIndex, isNil, isUndefined, map, trim} from 'lodash';
 import dayjs, { Dayjs } from "dayjs";
 import {filesize} from "filesize";
-import { v4 as uuidv4 } from 'uuid';
 import {dispatch} from 'use-bus'
 
 
@@ -788,8 +787,15 @@ export function range(end: number) {
 /**
  * uuid
  */
-export function uuid() {
-  return uuidv4();
+export function uuid(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+
+  // 内网 HTTP 环境可能没有 randomUUID，按 UUID v4 设置版本位和变体位。
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
 }
 
 /**

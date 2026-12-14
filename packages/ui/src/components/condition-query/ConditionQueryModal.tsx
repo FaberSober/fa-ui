@@ -1,12 +1,11 @@
 import React, { ReactNode, useRef, useState } from 'react';
 import { trim } from 'lodash';
-import { v4 as uuidv4 } from 'uuid';
 import { Button, Checkbox, Divider, Input, message, theme } from 'antd';
 import { DragModal } from '@ui/components/base-modal';
 import ConditionQuery from '@ui/types/core/ConditionQuery';
 import {configSceneApi} from '@ui/services/base';
 import { Admin } from '@ui/types';
-import { showResponse } from '@ui/utils/utils';
+import { showResponse, uuid } from '@ui/utils/utils';
 import { FaberTable } from '@ui/components/base-table';
 import CondGroupShow from '@ui/components/condition-query/CondGroupShow';
 import CondGroupEdit from '@ui/components/condition-query/CondGroupEdit';
@@ -25,9 +24,9 @@ export interface ConditionQueryModalProps<T> {
 
 function genOneEmptyCondGroup(): ConditionQuery.CondGroup {
   return {
-    id: uuidv4(),
+    id: uuid(),
     type: ConditionQuery.Type.AND,
-    condList: [{ id: uuidv4(), opr: ConditionQuery.CondOpr.equal }],
+    condList: [{ id: uuid(), opr: ConditionQuery.CondOpr.equal }],
   };
 }
 

@@ -2,7 +2,7 @@ import { Fa } from '@ui/types';
 import { Select, SelectProps } from 'antd';
 import { get, remove, trim } from 'lodash';
 import { CSSProperties, ReactNode, useEffect, useState } from 'react';
-import { useDebounce } from 'react-use';
+import { useDebounceEffect } from 'ahooks';
 
 export interface BaseSearchSelectProps<T, KeyType = number> extends SelectProps<T> {
   labelKey?: string | ((record: T) => string | ReactNode);
@@ -133,12 +133,12 @@ export default function BaseSearchSelect<RecordType extends object = any, KeyTyp
       .catch(() => setLoading(false));
   }
 
-  const [,] = useDebounce(
+  useDebounceEffect(
     () => {
       searchNow();
     },
-    500,
     [search],
+    { wait: 500 },
   );
 
   function handleValueChange(v: any, item: any) {

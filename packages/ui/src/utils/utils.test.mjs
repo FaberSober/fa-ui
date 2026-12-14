@@ -1,4 +1,5 @@
 // Run: node frontend/fa-ui/packages/ui/src/utils/utils.test.mjs
+import { webcrypto } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -8,11 +9,26 @@ const ts = createRequire(import.meta.url)('typescript');
 const source = readFileSync(new URL('./utils.ts', import.meta.url), 'utf8');
 const ast = ts.createSourceFile('utils.ts', source, ts.ScriptTarget.Latest, true);
 const functions = ast.statements.filter((node) =>
-  ts.isFunctionDeclaration(node) && ['copyToClipboard', 'handleClipboard', 'isMobile'].includes(node.name?.text),
+  ts.isFunctionDeclaration(node) && ['copyToClipboard', 'handleClipboard', 'isMobile', 'uuid'].includes(node.name?.text),
 );
 const { outputText } = ts.transpileModule(functions.map((node) => node.getText(ast)).join('\n'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 });
+
+function loadUuid(crypto) {
+  const exports = {};
+  runInNewContext(outputText, { exports, crypto });
+  return exports.uuid;
+}
+
+const nativeId = webcrypto.randomUUID();
+assert.equal(loadUuid({ randomUUID: () => nativeId })(), nativeId);
+const fallbackUuid = loadUuid({ getRandomValues: webcrypto.getRandomValues.bind(webcrypto) });
+const ids = new Set(Array.from({ length: 1000 }, fallbackUuid));
+assert.equal(ids.size, 1000);
+for (const id of ids) {
+  assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+}
 
 for (const [userAgent, maxTouchPoints, expected] of [
   ['Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', 5, true],

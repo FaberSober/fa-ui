@@ -1,5 +1,5 @@
 import React, { CSSProperties, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { uuid } from '@ui/utils/utils';
 import { Tooltip } from 'antd';
 import { FullscreenExitOutlined, FullscreenOutlined } from '@ant-design/icons';
 import './index.css'
@@ -34,7 +34,7 @@ export default function ScaleContainer({
   topStyle,
   containerStyle,
 }: ScaleContainerProps) {
-  const topId = useRef(uuidv4()).current;
+  const [topId] = useState(uuid);
   const [fullscreen, setFullscreen] = useState(defaultFullscreen);
   // 关键：用 ref 存比例，避免每次渲染都变
   const ratioRef = useRef({ ratioX: 1, ratioY: 1 });

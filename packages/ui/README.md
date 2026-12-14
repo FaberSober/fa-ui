@@ -30,8 +30,6 @@
     "react-json-view": "1.21.3",
     "react-router-dom": "6.5.0",
     "react-split-pane": "0.1.92",
-    "react-use": "17.4.0",
-    "use-bus": "2.5.2",
-    "uuid": "9.0.0"
+    "use-bus": "2.5.2"
   },
 ```
