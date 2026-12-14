@@ -1,0 +1,213 @@
+.fa-cron-react-editor-main,
+.fa-cron-preview {
+  color: var(--fa-text-color);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+
+.fa-cron-react-editor-main {
+  border: 1px solid var(--fa-border-color);
+  border-radius: var(--fa-border-radius);
+}
+
+.fa-cron-fields {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--fa-bg-table-header);
+  border-bottom: 1px solid var(--fa-border-color);
+}
+
+.fa-cron-react-editor-main button {
+  cursor: pointer;
+  color: var(--fa-text-color2);
+  font: inherit;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+}
+
+.fa-cron-fields button {
+  padding: 7px 4px;
+}
+
+.fa-cron-fields code {
+  display: block;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fa-text-color);
+  font-size: 14px;
+}
+
+.fa-cron-react-editor-main button:hover {
+  background: var(--fa-bg-color-hover);
+  color: var(--fa-link-color);
+}
+
+.fa-cron-fields button[aria-pressed='true'] {
+  background: var(--fa-bg-selected);
+  box-shadow: inset 0 -2px var(--primary-color);
+  color: var(--fa-link-color);
+  font-weight: 600;
+}
+
+.fa-cron-fields button[aria-pressed='true'] code {
+  color: inherit;
+}
+
+.fa-cron-react-editor-content {
+  padding: 10px 12px;
+}
+
+.fa-cron-react-editor-panel-item,
+.fa-cron-react-editor-panel-label,
+.fa-cron-radio,
+.fa-cron-expression {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fa-cron-react-editor-panel-item {
+  min-height: 28px;
+}
+
+.fa-cron-react-editor-panel-item + .fa-cron-react-editor-panel-item {
+  margin-top: 6px;
+}
+
+.fa-cron-radio {
+  min-width: 64px;
+  min-height: 28px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fa-cron-radio input {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  accent-color: var(--primary-color);
+}
+
+html[data-theme='dark'] .fa-cron-radio input {
+  color-scheme: dark;
+}
+
+.fa-cron-radio:has(:checked) {
+  color: var(--fa-link-color);
+  font-weight: 600;
+}
+
+.fa-cron-react-editor-panel-label {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  color: var(--fa-text-color2);
+}
+
+.fa-cron-react-editor-input,
+.fa-cron-expression input {
+  background: var(--fa-bg-color);
+  border: 1px solid var(--fa-border-dark-color);
+  border-radius: var(--fa-border-radius-sm);
+  color: var(--fa-text-color);
+  height: 28px;
+  width: 56px;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.fa-cron-react-editor-main :is(input, button):focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 1px;
+}
+
+.fa-cron-react-editor-panel-checkbox-group {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.fa-cron-react-editor-panel-checkbox-group:has(> :last-child:nth-child(12)),
+.fa-cron-react-editor-panel-checkbox-group:has(> :last-child:nth-child(24)) {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.fa-cron-react-editor-panel-checkbox-group:has(> :last-child:nth-child(7)) {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.fa-cron-react-editor-panel-checkbox-group button {
+  height: 26px;
+  padding: 0;
+  border-radius: var(--fa-border-radius-sm);
+  border: 1px solid var(--fa-border-color);
+}
+
+.fa-cron-react-editor-panel-checkbox-group button:hover {
+  border-color: var(--primary-color);
+}
+
+.fa-cron-react-editor-panel-checkbox-group button[aria-pressed='true'] {
+  background: var(--primary-color);
+  color: var(--fa-text-color-highlight);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.fa-cron-expression {
+  border-top: 1px solid var(--fa-border-color);
+  background: var(--fa-bg-grey);
+  padding: 10px 12px;
+  font-weight: 500;
+}
+
+.fa-cron-expression input {
+  flex: 1;
+  text-align: left;
+  font: 14px Consolas, monospace;
+  padding-inline: 10px;
+}
+
+.fa-cron-preview {
+  margin-top: 12px;
+}
+
+.fa-cron-preview ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  padding: 0;
+  margin: 6px 0 0;
+  list-style: none;
+  background: var(--fa-bg-grey);
+  border-radius: var(--fa-border-radius);
+}
+
+.fa-cron-preview li {
+  text-align: center;
+  padding: 6px;
+  color: var(--fa-text-color2);
+  font-size: 12px;
+}
+
+.fa-cron-preview time {
+  display: block;
+  color: var(--fa-text-color);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fa-cron-preview [role='alert'] {
+  color: var(--fa-color-error);
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 540px) {
+  .fa-cron-react-editor-panel-label .fa-cron-react-editor-panel-checkbox-group {
+    grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));
+  }
+}

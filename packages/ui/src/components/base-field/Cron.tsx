@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { CronEditor } from 'fa-cron-react-editor';
-import {jobApi} from '@ui/services/base';
-
-import 'fa-cron-react-editor/dist/index.css';
+import CronPreview from './cron-editor/CronPreview';
+import CronEditor from './cron-editor/CronEditor';
+import { jobApi } from '@ui/services/base';
 
 /**
  * @author xu.pengfei
@@ -35,14 +34,7 @@ export default function Cron() {
   return (
     <div>
       <CronEditor value={cron} onChange={setCron} />
-
-      <div>最近5次运行时间</div>
-      <div>
-        {times.map((i) => (
-          <div key={i}>{i}</div>
-        ))}
-      </div>
-      {errorMsg && <div>{errorMsg}</div>}
+      <CronPreview times={times} error={errorMsg} />
     </div>
   );
 }

@@ -6,7 +6,6 @@
     "baseUrl": "./",
     "moduleResolution": "bundler",
     "paths": {
-      "fa-cron-react-editor": ["./node_modules/fa-cron-react-editor/dist/index.d.ts"],
       "react": ["./node_modules/@types/react"],
       "react/*": ["./node_modules/@types/react/*"],
       "@ui/*": ["./src/*"]

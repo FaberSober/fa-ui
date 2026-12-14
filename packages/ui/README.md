@@ -20,7 +20,6 @@
     "axios": "1.2.1",
     "clsx": "1.2.1",
     "dayjs": "1.11.7",
-    "fa-cron-react-editor": "0.0.13",
     "filesize": "10.0.5",
     "lodash": "4.17.21",
     "querystring": "0.2.1",

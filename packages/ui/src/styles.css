@@ -1369,21 +1369,6 @@ ul {
   user-select: none;          /* Standard */
 }
 
-  /*----------------------------------------- fa-corn -----------------------------------------*/
-.fa-cron-react-editor-tab {
-    background-color: var(--fa-bg-grey) !important;
-}
-
-.fa-cron-react-editor-tab-item {
-    background-color: var(--fa-bg-color) !important;
-    color: var(--fa-text-color);
-}
-
-.fa-cron-react-editor-tab-item-active {
-    background-color: var(--fa-bg-color-highlight) !important;
-    color: var(--fa-text-color);
-}
-
 /*----------------------------------------- prism -----------------------------------------*/
 pre[class*=language-] {
     background: var(--fa-bg-color2);

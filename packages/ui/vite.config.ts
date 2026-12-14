@@ -44,7 +44,6 @@ export default defineConfig({
         'dayjs',
         'lodash',
         'axios',
-        'fa-cron-react-editor',
         'use-bus',
         'qs',
         'crypto-js',

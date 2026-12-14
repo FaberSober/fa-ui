@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { DragModal, DragModalProps } from '@ui/components/base-modal';
 import { trim } from 'lodash';
-import { CronEditor } from 'fa-cron-react-editor';
-import {jobApi} from '@ui/services/base';
-import 'fa-cron-react-editor/dist/index.css';
+import CronPreview from './cron-editor/CronPreview';
+import CronEditor from './cron-editor/CronEditor';
+import { jobApi } from '@ui/services/base';
 
 export interface CronModalProps extends DragModalProps {
   initialValue?: string;
@@ -42,26 +42,19 @@ export default function CronModal({ children, initialValue, onChange, ...props }
 
   return (
     <span>
-      <span onClick={() => setOpen(true)}>{children || <a>cron表达式编辑</a>}</span>
+      <span onClick={() => setOpen(true)}>{children || <a>编辑 Cron 表达式</a>}</span>
       <DragModal
-        title="cron表达式编辑"
+        title="编辑 Cron 表达式"
         open={open}
         onOk={() => onFinish()}
         onCancel={() => setOpen(false)}
-        width={844}
+        width={760}
         style={{ top: 44 }}
         {...props}
       >
         <div>
           <CronEditor value={cron} onChange={setCron} />
-
-          <div>最近5次运行时间</div>
-          <div>
-            {times.map((i) => (
-              <div key={i}>{i}</div>
-            ))}
-          </div>
-          {errorMsg && <div>{errorMsg}</div>}
+          <CronPreview times={times} error={errorMsg} />
         </div>
       </DragModal>
     </span>
