@@ -78,8 +78,17 @@
   box-shadow: inset -6px 0 5px -4px color-mix(in srgb, var(--fa-subtitle-color, #a1a5b5) 22%, transparent);
 }
 
-.fa-biz-table-scroll-bottom {
+:is(.fa-biz-table, .fa-system-list-table) {
   --fa-table-scrollbar-size: 6px;
+}
+
+/* 空表表头没有滚动条对应的 col，避免占位单元格独占剩余宽度，导致固定列错位。 */
+:is(.fa-biz-table, .fa-system-list-table).ant-table-wrapper .ant-table-empty .ant-table-thead > tr > .ant-table-cell-scrollbar {
+  width: var(--fa-table-scrollbar-size);
+  padding-inline: 0;
+}
+
+.fa-biz-table-scroll-bottom {
   --fa-table-scrollbar-radius: 4px;
   --fa-table-scrollbar-track: #f0f1f3;
   --fa-table-scrollbar-thumb: #c5c9d0;

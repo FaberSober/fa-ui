@@ -64,6 +64,20 @@ function render(props = {}, widths = {}, config) {
   return tree.props.children.props.children[1].props.children[0].props;
 }
 
+const selectable = render({ showTableColConfigBtn: false });
+assert.equal(selectable.rowSelection.columnWidth, 32);
+assert.equal(selectable.columns[0].width, undefined, 'a business column takes the available space');
+assert.equal(selectable.scroll.x, 812, 'keeps the original business widths plus selection width');
+const customSelection = render({ rowSelection: { columnWidth: 48 } });
+assert.equal(customSelection.rowSelection.columnWidth, 48);
+assert.equal(customSelection.scroll.x, 828);
+const plain = render({ showCheckbox: false });
+assert.equal(plain.columns[0].width, 180);
+assert.equal(plain.scroll.x, 780);
+const resized = render({}, { name: 200 });
+assert.equal(resized.columns[0].width, 200);
+assert.equal(resized.columns[1].width, undefined);
+
 const table = render({}, { description: 340 });
 const header = (index) => table.columns[index].onHeaderCell(table.columns[index]);
 assert.equal(header(1).onResize, undefined, 'covered handle moves to the fixed header');

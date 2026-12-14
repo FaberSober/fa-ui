@@ -13,6 +13,8 @@ import ResizableHeaderCell, { DEFAULT_COLUMN_WIDTH } from './ResizableHeaderCell
 import { isTableEmptyValue, TableEmptyValue } from './TableTextEllipsis';
 import './BaseBizTable.css';
 
+const SELECTION_COLUMN_WIDTH = 32;
+
 function resolveTableScrollValue<T extends number | string | true | undefined>(
   config: FaberTable.TableScrollAxisConfig | undefined,
   autoValue: number | undefined,
@@ -213,11 +215,18 @@ export default function BaseBizTable<RecordType extends object = any>({
       };
     });
 
-    // 计算table滚动width
-    const scrollWidthX = sumBy(resizedColumns, (n) => Number(n.width) || DEFAULT_COLUMN_WIDTH);
+    // 固定布局会按比例拉伸所有定宽列，留一个非固定业务列吸收剩余空间。
+    if (showCheckbox && tableColumns.every((column) => column.width != null)) {
+      const isFlexible = (column: FaberTable.ColumnsProp<RecordType>) => !column.fixed && column.tcType !== 'menu';
+      let index = tableColumns.findIndex((column) => isFlexible(column) && columnWidths[dataIndexToString(column.dataIndex)] == null);
+      if (index < 0) index = tableColumns.findIndex(isFlexible);
+      if (index >= 0) tableColumns[index] = { ...tableColumns[index], width: undefined };
+    }
+    const selectionWidth = showCheckbox ? Number(rowSelection?.columnWidth ?? SELECTION_COLUMN_WIDTH) || 0 : 0;
+    const scrollWidthX = selectionWidth + sumBy(resizedColumns, (n) => Number(n.width) || DEFAULT_COLUMN_WIDTH);
 
     return { parseColumns: tableColumns, scrollWidthX };
-  }, [biz, columns, config, columnWidths, handleColumnResize, handleColumnResizeStop, showRowNum, showTableColConfigBtn]);
+  }, [biz, columns, config, columnWidths, handleColumnResize, handleColumnResizeStop, showRowNum, showTableColConfigBtn, showCheckbox, rowSelection?.columnWidth]);
 
   /** 表格配置变更 */
   function handleTableColConfigChange(tableConfig: FaberTable.TableConfigData<RecordType>) {
@@ -254,12 +263,12 @@ export default function BaseBizTable<RecordType extends object = any>({
 
   const myRowSelection: TableRowSelection<RecordType> = {
     fixed: true,
+    columnWidth: SELECTION_COLUMN_WIDTH,
     selectedRowKeys,
     onChange: (rowKeys) => {
       updateRowKeys(rowKeys);
     },
     ...rowSelection,
-    // columnWidth: 30,
   };
 
   function updateRowKeys(rowKeys: any[]) {
