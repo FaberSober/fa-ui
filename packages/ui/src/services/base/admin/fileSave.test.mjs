@@ -18,7 +18,8 @@ function setup(onPost = () => {}) {
     getUrl = (path) => `/api/base/admin/fileSave/${path}`;
     async post(path, body, config) {
       calls.push({ path, body, config });
-      await onPost(path, context);
+      const result = await onPost(path, context);
+      if (result) return { data: result };
       return { data: path === 'createPreviewTicket' ? { ticket: `ticket-${++count}` } : {
         fileId: 'file-1', filename: '中文 文件.doc', previewUrl: `/api/base/admin/fileSave/getPreviewFile/session-${count}`,
         downloadUrl: `/api/base/admin/fileSave/getPreviewDownload/session-${count}`, downloadAllowed: true,
@@ -76,3 +77,42 @@ test('failed ticket creation never falls back to an anonymous file URL', async (
   await assert.rejects(api.getPreviewResource('file-1'), /Unauthorized/);
   assert.equal(calls.length, 1);
 });
+
+const pdf = { readerHandle: 'open-handle', downloadAllowed: true };
+const viewer = { engine: 'viewer', entry: '/view/0123456789abcdef', closeHandle: 'close-handle' };
+
+test('reader sends handles only in headers and releases each session once', async () => {
+  const { api, calls } = setup(() => viewer);
+  const controller = new AbortController();
+  assert.equal(await api.openReader(pdf, controller.signal), viewer.entry);
+  controller.abort();
+  controller.abort();
+  assert.deepEqual(calls.map(c => c.path), ['openReader', 'closeReader']);
+  assert.deepEqual(calls.map(c => c.config.headers['X-Reader-Handle']), ['open-handle', 'close-handle']);
+  assert.ok(calls.every(c => !Object.keys(c.body).length));
+});
+
+test('legacy resources skip application and manual fallback requires approval', async () => {
+  const { api, calls } = setup(() => ({ engine: 'kk' }));
+  const { signal } = new AbortController();
+  assert.equal(await api.openReader({}, signal), null);
+  assert.equal(await api.openReader(pdf, signal, true), null);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].config.params.legacy, true);
+  const denied = setup(() => { throw new Error('Forbidden'); });
+  await assert.rejects(denied.api.openReader(pdf, signal, true), /Forbidden/);
+});
+
+for (const reason of ['aborted', 'tenant', 'unsafe']) {
+  test('discard and close reader after ' + reason, async () => {
+    const controller = new AbortController();
+    const { api, calls } = setup((path, context) => {
+      if (path !== 'openReader') return;
+      if (reason === 'aborted') controller.abort();
+      if (reason === 'tenant') context.tenant = 'another';
+      return reason === 'unsafe' ? { ...viewer, entry: '//example.org/view/0123456789abcdef' } : viewer;
+    });
+    await assert.rejects(api.openReader(pdf, controller.signal));
+    assert.deepEqual(calls.map(c => c.path), ['openReader', 'closeReader']);
+  });
+}

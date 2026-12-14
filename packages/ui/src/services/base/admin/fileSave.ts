@@ -9,9 +9,14 @@ export interface FilePreviewResource {
   fileId: string;
   filename: string;
   previewUrl: string;
+  readerHandle?: string;
   downloadUrl: string;
   downloadAllowed: boolean;
 }
+
+type ReaderResult = { engine: 'kk' } | { engine: 'viewer'; entry: string; closeHandle: string };
+
+const previewContext = () => JSON.stringify([getToken(), getTnCorpId(), getTnTenantId()]);
 
 interface UploadToken {
   token: string;
@@ -26,16 +31,45 @@ const serviceModule = 'fileSave';
 class FileSaveApi extends BaseApi<Admin.FileSave, string> {
   /** 外部预览使用短效会话，不传递登录 Token，也不缓存资源凭证。 */
   getPreviewResource = async (fileId: string, config?: AxiosRequestConfig): Promise<FilePreviewResource> => {
-    const context = () => JSON.stringify([getToken(), getTnCorpId(), getTnTenantId()]);
-    const initialContext = context();
+    const initialContext = previewContext();
     const checkContext = () => {
-      if (config?.signal?.aborted || context() !== initialContext) throw new Error('登录或租户已切换，请重新打开文件');
+      if (config?.signal?.aborted || previewContext() !== initialContext) throw new Error('登录或租户已切换，请重新打开文件');
     };
     const ticket = await this.post<{ ticket: string }>('createPreviewTicket', { fileId }, config);
     checkContext();
     const resource = await this.post<FilePreviewResource>('exchangePreviewTicket', { ticket: ticket.data.ticket }, config);
     checkContext();
     return resource.data;
+  };
+
+  private closeReader = async (handle: string) => {
+    await this.post<boolean>('closeReader', {}, { headers: { 'X-Reader-Handle': handle, hideErrorMsg: '1' } });
+  };
+
+  /** 取消时保留在途响应，以便释放已经创建的阅读会话。 */
+  openReader = async (resource: FilePreviewResource, signal: AbortSignal, legacy = false): Promise<string | null> => {
+    if (!resource.readerHandle || !resource.downloadAllowed) return null;
+    const initial = previewContext();
+    // 跳过 StrictMode 首次挂载后立即被清理的请求。
+    await Promise.resolve();
+    signal.throwIfAborted();
+    if (initial !== previewContext()) throw new Error('登录或租户已切换');
+    const { data } = await this.post<ReaderResult>('openReader', {}, {
+      params: { legacy },
+      headers: { 'X-Reader-Handle': resource.readerHandle, hideErrorMsg: '1' },
+      timeout: 35000,
+    });
+    if (data.engine === 'viewer' && data.closeHandle) {
+      const release = () => { void this.closeReader(data.closeHandle).catch(() => {}); };
+      if (signal.aborted || initial !== previewContext() || legacy || !/^\/view\/[a-zA-Z0-9_-]{16,128}$/.test(data.entry)) {
+        release();
+        throw new Error('阅读入口无效或已失效');
+      }
+      signal.addEventListener('abort', release, { once: true });
+      return data.entry;
+    }
+    if (data.engine !== 'kk' || signal.aborted || initial !== previewContext()) throw new Error('阅读授权无效');
+    return null;
   };
 
   /** 获取七牛云上传token */
