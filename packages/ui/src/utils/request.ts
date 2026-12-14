@@ -213,8 +213,9 @@ async function sendJson<T>(api: string, method: string, body: object, config?: F
 
 export function requestDownload(api: string, body: object, config?: FaRequestConfig): Promise<undefined> {
   return sendJson<Blob>(api, 'POST', body, { responseType: 'blob', timeout: 60 * 60000, ...config }).then((res) => {
+    const contentType = res.headers['content-type'];
     const blob = new Blob([res.data], {
-      type: res.headers['content-type'] || 'application/octet-stream',
+      type: typeof contentType === 'string' && contentType ? contentType : 'application/octet-stream',
     });
     const a = document.createElement('a');
     const url1 = window.URL.createObjectURL(blob);

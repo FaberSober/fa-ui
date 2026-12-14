@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
-import { resolve } from 'path'
+import { resolve } from 'node:path'
 import dts from 'vite-plugin-dts'
-import path from 'path';
 
 export default defineConfig({
   plugins: [
@@ -23,14 +22,15 @@ export default defineConfig({
   build: {
     // 启用库模式
     lib: {
-      entry: path.resolve(__dirname, 'src/index.ts'),
-      name: 'faUi', // 全局变量名称，用于 UMD/IIFE 格式
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
+      name: 'faUi',
+      cssFileName: 'index', // 全局变量名称，用于 UMD/IIFE 格式
       fileName: (format) => `index.${format}.js`, // 输出文件名格式 (index.es.js, index.umd.js)
       formats: ['es', 'cjs'],
     },
     // 配置输出目录
     outDir: 'dist',
-    rollupOptions: {
+    rolldownOptions: {
       external: [
         'react',
         'react-dom',
@@ -68,13 +68,12 @@ export default defineConfig({
     },
     target: 'es2022',
     sourcemap: true,
-    minify: 'esbuild',
-    cssCodeSplit: true,
+    cssCodeSplit: false,
   },
 
   resolve: {
     alias: {
-      '@ui': resolve(__dirname, 'src'),
+      '@ui': resolve(import.meta.dirname, 'src'),
     },
   },
 })

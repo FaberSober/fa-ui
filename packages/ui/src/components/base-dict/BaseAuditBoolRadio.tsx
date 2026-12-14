@@ -1,6 +1,4 @@
-import React from 'react';
-import { Radio } from 'antd';
-import { RadioProps } from 'antd/es/radio';
+import { Radio, type RadioGroupProps } from 'antd';
 
 
 /**
@@ -8,7 +6,7 @@ import { RadioProps } from 'antd/es/radio';
  * @author xu.pengfei
  * @date 2021/3/11
  */
-export default function BaseAuditBoolRadio(props: RadioProps) {
+export default function BaseAuditBoolRadio(props: RadioGroupProps) {
   const options: any[] = [
     { label: '通过', value: true },
     { label: '不通过', value: false },

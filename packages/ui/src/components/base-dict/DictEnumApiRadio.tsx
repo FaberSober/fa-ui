@@ -1,10 +1,8 @@
-import React from 'react';
-import {Radio} from 'antd';
-import {RadioProps} from "antd/es/radio";
+import { Radio, type RadioGroupProps } from 'antd';
 import {useEnum} from "@ui/components/base-dict/hooks";
 
 
-interface IProps extends RadioProps  {
+interface IProps extends RadioGroupProps  {
   enumName: string; // 枚举名称
   transValue?: (v: any) => any; // value类型转换
 }

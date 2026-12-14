@@ -1,10 +1,8 @@
-import React from 'react';
-import {Radio} from 'antd';
-import {RadioProps} from 'antd/es/radio';
+import { Radio, type RadioGroupProps } from 'antd';
 import {useDict} from "@ui/components/base-dict/hooks";
 
 
-export interface IProps extends RadioProps {
+export interface IProps extends RadioGroupProps {
   dictLabel: string; // 字典分组编码
   transValue?: (v: any) => any; // value类型转换
 }
