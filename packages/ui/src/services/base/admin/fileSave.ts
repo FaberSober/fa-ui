@@ -10,6 +10,9 @@ export interface FilePreviewResource {
   filename: string;
   previewUrl: string;
   readerHandle?: string;
+  ext?: string;
+  contentType?: string;
+  size?: number;
   downloadUrl: string;
   downloadAllowed: boolean;
 }
