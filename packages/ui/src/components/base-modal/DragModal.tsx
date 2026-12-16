@@ -4,6 +4,12 @@ import { Button, Modal } from 'antd';
 import { ModalProps } from 'antd/es/modal';
 import React, { useCallback, useState } from 'react';
 
+export const DragModalFullScreenContext = React.createContext(false);
+
+export function useDragModalFullScreen() {
+  return React.useContext(DragModalFullScreenContext);
+}
+
 export interface DragModalProps extends ModalProps {
   children?: JSX.Element;
   defaultFullScreen?: boolean;
@@ -18,7 +24,7 @@ export interface DragModalProps extends ModalProps {
 export default function DragModal({ defaultFullScreen, width, bodyStyle, style, ...props }: DragModalProps) {
   const [disabled, setDisabled] = useState(true);
   const [fullScreen, setFullScreen] = useState(defaultFullScreen || false);
-  const { title, ...restProps } = props;
+  const { title, children, ...restProps } = props;
 
   // 切换全屏状态的函数 <--- 关键逻辑
   const toggleFullScreen = useCallback(() => {
@@ -91,6 +97,8 @@ export default function DragModal({ defaultFullScreen, width, bodyStyle, style, 
         closable: !fullScreen, // 全屏时通常不希望点击蒙层关闭
       }}
       {...restProps}
-    />
+    >
+      <DragModalFullScreenContext.Provider value={fullScreen}>{children}</DragModalFullScreenContext.Provider>
+    </Modal>
   );
 }

@@ -1492,7 +1492,35 @@ code[class*=language-], pre[class*=language-] {
 
 /* 覆盖 Modal Body 的样式，使其占据剩余空间并可滚动 */
 .fa-full-screen-modal-wrap .ant-modal-body {
+    display: flex;
+    flex-direction: column;
     flex: 1; /* 占据剩余垂直空间 */
     min-height: 0;
     overflow-y: auto; /* 允许内容区垂直滚动 */
+}
+
+/* 弹窗内部自适应撑满布局（非全屏按需限高，全屏自动撑满 body 100%） */
+.fa-modal-fill-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-height: 0;
+}
+
+.fa-modal-scroll-area {
+    max-height: var(--fa-modal-scroll-max-h, 52vh);
+    overflow: auto;
+}
+
+.fa-full-screen-modal-wrap .fa-modal-fill-body {
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+}
+
+.fa-full-screen-modal-wrap .fa-modal-scroll-area {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
 }

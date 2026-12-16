@@ -1,6 +1,6 @@
 import BaseModal, { BaseModalProps, CommonModalProps, CommonViewIdModalProps } from './BaseModal';
-import DragModal, { DragModalProps } from './DragModal';
+import DragModal, { DragModalFullScreenContext, DragModalProps, useDragModalFullScreen } from './DragModal';
 import FaFullContentModal, { FaFullContentModalProps } from './FaFullContentModal';
 
-export { DragModal, BaseModal, FaFullContentModal };
+export { DragModal, DragModalFullScreenContext, useDragModalFullScreen, BaseModal, FaFullContentModal };
 export type { DragModalProps, CommonModalProps, CommonViewIdModalProps, BaseModalProps, FaFullContentModalProps };
