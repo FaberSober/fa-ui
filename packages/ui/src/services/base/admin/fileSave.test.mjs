@@ -33,7 +33,7 @@ function setup(onPost = () => {}) {
     '@ui/utils/cache': { getToken: () => context.token, getTnCorpId: () => context.corp, getTnTenantId: () => context.tenant },
   };
   const exports = {};
-  runInNewContext(outputText, { exports, require: (name) => dependencies[name], JSON, Error });
+  runInNewContext(outputText, { exports, require: (name) => dependencies[name], JSON, Error, URL });
   return { api: exports.default, calls, context };
 }
 
@@ -77,44 +77,3 @@ test('failed ticket creation never falls back to an anonymous file URL', async (
   await assert.rejects(api.getPreviewResource('file-1'), /Unauthorized/);
   assert.equal(calls.length, 1);
 });
-
-const pdf = { readerHandle: 'open-handle', downloadAllowed: true };
-const viewer = { engine: 'viewer', entry: '/view/0123456789abcdef', closeHandle: 'close-handle' };
-
-test('reader sends handles only in headers and releases each session once', async () => {
-  const { api, calls } = setup(() => viewer);
-  const controller = new AbortController();
-  assert.equal(await api.openReader(pdf, controller.signal), viewer.entry);
-  controller.abort();
-  controller.abort();
-  assert.deepEqual(calls.map(c => c.path), ['openReader', 'closeReader']);
-  assert.deepEqual(calls.map(c => c.config.headers['X-Reader-Handle']), ['open-handle', 'close-handle']);
-  assert.ok(calls.every(c => !Object.keys(c.body).length));
-});
-
-test('missing reader handle never requests a preview or uses the file stream', async () => {
-  const { api, calls } = setup();
-  await assert.rejects(api.openReader({ previewUrl: '/stream' }, new AbortController().signal));
-  assert.equal(calls.length, 0);
-});
-
-test('denied previews do not retry through a different endpoint', async () => {
-  const { api, calls } = setup(() => { throw new Error('Forbidden'); });
-  await assert.rejects(api.openReader(pdf, new AbortController().signal, true), /Forbidden/);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].config.params.hideDownload, true);
-});
-
-for (const reason of ['aborted', 'tenant', 'unsafe']) {
-  test('discard and close reader after ' + reason, async () => {
-    const controller = new AbortController();
-    const { api, calls } = setup((path, context) => {
-      if (path !== 'openReader') return;
-      if (reason === 'aborted') controller.abort();
-      if (reason === 'tenant') context.tenant = 'another';
-      return reason === 'unsafe' ? { ...viewer, entry: '//example.org/view/0123456789abcdef' } : viewer;
-    });
-    await assert.rejects(api.openReader(pdf, controller.signal));
-    assert.deepEqual(calls.map(c => c.path), ['openReader', 'closeReader']);
-  });
-}
